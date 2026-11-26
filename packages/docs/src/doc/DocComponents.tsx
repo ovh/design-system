@@ -15,6 +15,7 @@ import { TEXT_PRESET, Text } from '../../../ods-react/src/components/text/src';
 import { Heading } from './Heading';
 import { HelperSpecification } from './HelperSpecification';
 import { previousMajorDocUrl } from './previousMajorDocUrl';
+import downloadSizes from 'virtual:ods-downloads';
 import { DemoCanvas, buildSandboxSnippet } from '../demo/DemoCanvas';
 import { extractStorySources } from '../demo/extractSource';
 import { usePageStories } from './PageStories';
@@ -141,6 +142,23 @@ const ExternalLink = ({ children, href, ...prop }: LinkProp) => (
   <Link href={ href?.startsWith('/') ? deployPath(href) : href } target="_blank" { ...prop }>{ children } <Icon name={ ICON_NAME.externalLink } /></Link>
 );
 
+/* A file vite-plugin-downloads serves, with its size, as the Link accessibility guideline asks for
+   a download. */
+const DownloadLink = ({ children, file, type }: { children: ReactNode, file: string, type: string }) => {
+  const bytes = downloadSizes[file];
+  // Fail the page, which the sweep test catches, rather than show a link with no size.
+  if (bytes === undefined) {
+    throw new Error(`DownloadLink: ${file} is not in the DOWNLOADS of vite-plugin-downloads`);
+  }
+  // Never "0 KB": a file under 512 bytes still reads 1 KB.
+  const size = `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return (
+    <Link download={ file.split('/').pop() } href={ new URL(file, APP_ROOT).href }>
+      <Icon name={ ICON_NAME.download } /> { children } ({ type }, { size })
+    </Link>
+  );
+};
+
 /* Fenced code blocks (```tsx) come out of MDX as <pre><code class="language-x">. */
 const CodeFence = ({ children }: { children?: ReactNode }) => {
   const codeEl = children as ReactElement<{ children: string, className?: string }> | undefined;
@@ -206,6 +224,7 @@ const MDX_COMPONENTS = {
   ChartColorCards,
   DesignTokens,
   DocLink,
+  DownloadLink,
   ExternalLink,
   Heading,
   HelperSpecification,

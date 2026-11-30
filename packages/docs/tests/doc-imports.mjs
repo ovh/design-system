@@ -50,7 +50,12 @@ async function suite() {
 
   const quoted = new Map();
   for (const path of pageFiles()) {
-    for (const [, specifier] of readFileSync(path, 'utf8').matchAll(/['"`](?:pkg:)?(@ovhcloud\/[a-z0-9-]+(?:\/[\w./-]+)?)(?:\?[\w&=]+)?['"`]/g)) {
+    for (const [quote, specifier] of readFileSync(path, 'utf8').matchAll(/['"`](?:pkg:)?(@ovhcloud\/[a-z0-9-]+(?:\/[\w./-]+)?)(?:\?[\w&=]+)?['"`]/g)) {
+      // Inline code naming a package ('`@ovhcloud/ods-themes` ships four themes') is prose:
+      // nothing imports it, and a package without a root entry is still named that way.
+      if (quote.startsWith('`') && specifier.split('/').length === 2) {
+        continue;
+      }
       quoted.set(specifier, [...(quoted.get(specifier) ?? []), path.slice(contentRoot.length + 1)]);
     }
   }

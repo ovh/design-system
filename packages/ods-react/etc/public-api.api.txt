@@ -1137,7 +1137,7 @@ type ComboboxRootProp = Omit<ComponentPropsWithRef<'div'>, 'defaultValue' | 'onS
      */
     multiple?: boolean;
     /**
-     * The name of the form element. Useful for form submission.
+     * The name under which a form submits the values of the selected options.
      */
     name?: string;
     /**

@@ -135,16 +135,7 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
         }
         break;
       case 'Enter':
-        if (selection.length && focusedTagIndex >= 0) {
-          e.preventDefault();
-          removeTag(selection[focusedTagIndex]);
-          break;
-        }
-
-        if (highlightedOptionValue) {
-          e.preventDefault();
-          selectHighlightedItem();
-        }
+        handleEnter(e);
         break;
       case 'Escape':
         e.preventDefault();
@@ -153,6 +144,19 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
         break;
       default:
         break;
+    }
+  }
+
+  function handleEnter(e: KeyboardEvent<HTMLInputElement>): void {
+    if (selection.length && focusedTagIndex >= 0) {
+      e.preventDefault();
+      removeTag(selection[focusedTagIndex]);
+    } else if (highlightedOptionValue) {
+      e.preventDefault();
+      selectHighlightedItem();
+    } else if (required && !multiple && !selection.length && inputValue) {
+      // The typed text is not submitted, so a required field without a selection must not submit the form.
+      e.preventDefault();
     }
   }
 
@@ -225,7 +229,6 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
           onClick={ () => setIsOpen(true) }
           onFocus={ () => setIsFocused(true) }
           onKeyDown={ handleInputKeyDown }
-          name={ name }
           placeholder={ placeholder }
           readOnly={ readOnly }
           ref={ inputRef }
@@ -255,6 +258,20 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
             name={ ICON_NAME.chevronDown } />
         </button>
       </div>
+
+      {
+        // The input shows the label: these submit the selected values, as a native select would.
+        // Disabled with the field, they are left out of the form data, as the options of a disabled select.
+        // Rendered last, so that the first input of the control stays the visible one.
+        name && selection.map((item) => (
+          <input
+            disabled={ disabled }
+            key={ item.value }
+            name={ name }
+            type="hidden"
+            value={ item.value } />
+        ))
+      }
     </div>
   );
 });

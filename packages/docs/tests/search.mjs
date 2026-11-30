@@ -84,13 +84,13 @@ async function suite(browser, { base, version }) {
   ok('a heading-only term finds its section ("textarea placement")', placementHint === 'Placement', placementHint ?? '(no content hit)');
 
   // The Roadmap page is retired: gone from the index and the palette, while other
-  // pages mentioning the roadmap (What's new) are still found.
+  // pages mentioning the roadmap (the v19 release notes) are still found.
   await page.locator('[data-ods="command-filter"]').fill('roadmap');
   await page.waitForTimeout(900);
   const hitTitles = await page.locator('.shell__search-option--content > span:not([class])').allTextContents();
   const roadmapHits = hitTitles.filter((title) => title === 'Roadmap').length;
   ok('the retired Roadmap is out of the index and the palette', !index.some((entry) => entry.r.startsWith('/guides/roadmap')) && roadmapHits === 0, `${roadmapHits} hit(s)`);
-  ok('the pages mentioning the roadmap are still found', hitTitles.some((title) => title.trim() === "What's new"), hitTitles.join(', ') || '(no content hit)');
+  ok('the pages mentioning the roadmap are still found', hitTitles.some((title) => title.trim() === "What's new in v19"), hitTitles.join(', ') || '(no content hit)');
 
   // Mixed-language query: the strict all-terms pass finds nothing, the
   // any-term fallback must still surface the cognate ("validation").

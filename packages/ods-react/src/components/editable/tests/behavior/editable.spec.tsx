@@ -56,6 +56,26 @@ describe('Editable behavior', () => {
     });
   });
 
+  describe('asChild trigger', () => {
+    it('should open the field and call the onClick of the child', () => {
+      const onClick = jest.fn();
+      render(
+        <Editable>
+          <EditableDisplay>Label</EditableDisplay>
+          <EditableInput><input /></EditableInput>
+          <EditableEditTrigger asChild>
+            <button onClick={ onClick }>Change</button>
+          </EditableEditTrigger>
+        </Editable>,
+      );
+
+      act(() => fireEvent.click(screen.getByText('Change')));
+
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(isInputShown()).toBe(true);
+    });
+  });
+
   describe('uncontrolled', () => {
     it('should call onEditChange when the trigger opens it, not on mount', () => {
       const onEditChange = jest.fn();

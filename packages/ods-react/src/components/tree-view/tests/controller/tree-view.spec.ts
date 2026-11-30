@@ -1,4 +1,5 @@
-import { getNodeAriaChecked, getNodeCheckedDataState, normalizeSelectedOnChange, withoutVendorAttributes } from '../../src/controller/tree-view';
+import { type KeyboardEvent } from 'react';
+import { getNodeAriaChecked, getNodeCheckedDataState, normalizeSelectedOnChange, toggleNodeCheckboxOnSpace, withoutVendorAttributes } from '../../src/controller/tree-view';
 
 describe('TreeView controller', () => {
   describe('getNodeAriaChecked', () => {
@@ -28,6 +29,35 @@ describe('TreeView controller', () => {
 
     it('should return array when multiple and selected is array', () => {
       expect(normalizeSelectedOnChange(['a', 'b'], true)).toEqual(['a', 'b']);
+    });
+  });
+
+  describe('toggleNodeCheckboxOnSpace', () => {
+    function press(key: string, multiple: boolean, isDisabled: boolean): { click: jest.Mock, event: KeyboardEvent<Element> } {
+      const click = jest.fn();
+      const event = { key, preventDefault: jest.fn(), stopPropagation: jest.fn() } as unknown as KeyboardEvent<Element>;
+      toggleNodeCheckboxOnSpace(event, multiple, isDisabled, { current: { click } as unknown as HTMLSpanElement });
+      return { click, event };
+    }
+
+    it('should click the checkbox of a multiple tree on Space, and keep the key from the tree', () => {
+      const { click, event } = press(' ', true, false);
+
+      expect(click).toHaveBeenCalledTimes(1);
+      expect(event.preventDefault).toHaveBeenCalled();
+      expect(event.stopPropagation).toHaveBeenCalled();
+    });
+
+    it('should leave the other keys to the tree', () => {
+      const { click, event } = press('Enter', true, false);
+
+      expect(click).not.toHaveBeenCalled();
+      expect(event.preventDefault).not.toHaveBeenCalled();
+    });
+
+    it('should do nothing in a single selection tree or on a disabled node', () => {
+      expect(press(' ', false, false).click).not.toHaveBeenCalled();
+      expect(press(' ', true, true).click).not.toHaveBeenCalled();
     });
   });
 

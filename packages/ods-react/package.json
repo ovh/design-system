@@ -41,6 +41,7 @@
     "doc": "rimraf documentation && typedoc",
     "lint:scss": "stylelint 'src/style/*.scss'",
     "lint:ts": "eslint 'src/{helpers,hooks,style,utils}/**/*.{ts,tsx}' 'tests/**/*.{ts,tsx}'",
+    "test:e2e:ci": "pnpm run test:ssr && bash ../../scripts/api-snapshot.sh --no-build",
     "test:spec": "jest --passWithNoTests",
     "test:spec:ci": "npm run test:spec",
     "test:ssr": "node scripts/test-ssr.mjs"

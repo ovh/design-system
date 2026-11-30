@@ -132,6 +132,14 @@ for (const helper of ['formatPrice', 'formatRelativeTime']) {
 const shortGuide = await callRaw({ arguments: { slug: 'a' }, name: 'get_guide' });
 check('get_guide refuses a 1-letter partial match', shortGuide.isError, shortGuide.text.slice(0, 120));
 
+// A filter or a name that matches nothing is a business error, not an empty success.
+const noIcon = await callRaw({ arguments: { filter: 'zzz-no-such-icon' }, name: 'list_icons' });
+check('list_icons with no match → error flagged isError', noIcon.isError && /No icon matching/.test(noIcon.text), noIcon.text.slice(0, 120));
+const noToken = await callRaw({ arguments: { filter: 'zzz-no-such-token' }, name: 'get_tokens' });
+check('get_tokens with no match → error flagged isError', noToken.isError && /No token matching/.test(noToken.text), noToken.text.slice(0, 120));
+const noRecipe = await callRaw({ arguments: { name: 'zzz-no-such-recipe' }, name: 'get_recipe' });
+check('get_recipe unknown → error listing the recipes', noRecipe.isError && /Unknown recipe/.test(noRecipe.text) && /Available: /.test(noRecipe.text), noRecipe.text.slice(0, 120));
+
 // Clients may omit `arguments` entirely when every parameter is optional.
 for (const name of ['list_components', 'get_guide', 'list_icons', 'get_tokens', 'get_recipe']) {
   const res = await callRaw({ name });

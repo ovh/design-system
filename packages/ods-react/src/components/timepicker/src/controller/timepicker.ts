@@ -9,12 +9,11 @@ function getBrowserTimezone(): string {
   return browserTimezone >= 0 ? `+${browserTimezone}` : browserTimezone.toString();
 }
 
-function getCurrentTimezone(timezone?: Timezone, timezones?: Timezone[] | TimezonesPreset): Timezone {
+function getCurrentTimezone(timezone?: Timezone, timezones?: Timezone[] | TimezonesPreset, browserTimezone = getBrowserTimezone()): Timezone {
   if (timezone && TIMEZONES.indexOf(timezone as TIMEZONE) >= 0) {
     return timezone;
   }
 
-  const browserTimezone = getBrowserTimezone();
   const timezoneList = getTimezoneList(timezones);
   const defaultValue = timezones === TIMEZONES_PRESET.all ? FALLBACK_TIMEZONE : timezoneList[0];
 

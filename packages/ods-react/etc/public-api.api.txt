@@ -2071,10 +2071,11 @@ export { type DatepickerContextType, type DatepickerFormatterArg, type Datepicke
 import { DateValue } from '@ark-ui/react/date-picker';
 import { DatepickerView } from '../constants/datepicker-view';
 declare function getDefaultView(defaultView?: DatepickerView, maxView?: DatepickerView, minView?: DatepickerView): DatepickerView | undefined;
+declare function getWeekDay(value: DateValue): number;
 declare function isSameAsDateValue(date: Date, dateValue: DateValue): boolean;
 declare function toDate(value: DateValue): Date;
 declare function toDateValue(value?: Date | string | null): DateValue | null | undefined;
-export { getDefaultView, isSameAsDateValue, toDate, toDateValue, };
+export { getDefaultView, getWeekDay, isSameAsDateValue, toDate, toDateValue, };
 
 // ==================== components/datepicker/src/index.d.ts ====================
 import { DatepickerProp } from './components/datepicker/Datepicker';
@@ -6561,7 +6562,7 @@ import { TimezonesPreset } from '../constants/timepicker-timezone-preset';
 import { TIMEZONE, Timezone } from '../constants/timepicker-timezones';
 declare const FALLBACK_TIMEZONE = TIMEZONE.UTC;
 declare function getBrowserTimezone(): string;
-declare function getCurrentTimezone(timezone?: Timezone, timezones?: Timezone[] | TimezonesPreset): Timezone;
+declare function getCurrentTimezone(timezone?: Timezone, timezones?: Timezone[] | TimezonesPreset, browserTimezone?: string): Timezone;
 declare function getTimezoneList(timezones?: Timezone[] | TimezonesPreset): readonly Timezone[];
 export { FALLBACK_TIMEZONE, getBrowserTimezone, getCurrentTimezone, getTimezoneList, };
 

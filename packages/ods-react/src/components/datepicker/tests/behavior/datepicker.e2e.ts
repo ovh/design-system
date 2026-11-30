@@ -27,7 +27,7 @@ describe('Datepicker behavior', () => {
     });
   });
 
-  describe.only('clearable', () => {
+  describe('clearable', () => {
     describe('uncontrolled', () => {
       beforeEach(async() => {
         await gotoStory(page, 'behavior/clearable');

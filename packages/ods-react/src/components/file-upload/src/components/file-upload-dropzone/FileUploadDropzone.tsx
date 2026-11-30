@@ -8,6 +8,7 @@ import style from './fileUploadDropzone.module.scss';
 
 interface FileUploadDropzoneProp {
   acceptedFileLabel?: string,
+  describedBy?: string,
   dropzoneLabel: string,
   error?: string,
   invalid?: boolean,
@@ -21,6 +22,7 @@ interface FileUploadDropzoneProp {
 
 const FileUploadDropzone: FC<FileUploadDropzoneProp> = ({
   acceptedFileLabel,
+  describedBy,
   dropzoneLabel,
   error,
   invalid,
@@ -84,9 +86,12 @@ const FileUploadDropzone: FC<FileUploadDropzoneProp> = ({
           { dropzoneLabel }
         </span>
 
+        { /* The file input is hidden from assistive technologies: the trigger is the control they
+             reach, so it carries the description and the state of the field. */ }
         <FileUpload.Trigger asChild>
           <Button
-            aria-describedby={ hasRule ? ruleBlockId : '' }
+            aria-describedby={ [hasRule ? ruleBlockId : '', describedBy].filter(Boolean).join(' ') || undefined }
+            aria-invalid={ invalid || undefined }
             emphasis={ BUTTON_EMPHASIS.low }
             size={ BUTTON_SIZE.md }>
             <Icon name={ ICON_NAME.upload } /> { triggerLabel }

@@ -2551,6 +2551,7 @@ import { FC } from 'react';
 import { FileUploadVariant } from '../../constants/file-upload-variant';
 interface FileUploadDropzoneProp {
     acceptedFileLabel?: string;
+    describedBy?: string;
     dropzoneLabel: string;
     error?: string;
     invalid?: boolean;

@@ -12,6 +12,14 @@ import style from './phoneNumberCountryList.module.scss';
 
 interface PhoneNumberCountryListProp extends Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> {}
 
+function safeSupportedLocales(locale: string): string[] {
+  try {
+    return Intl.DisplayNames.supportedLocalesOf(locale);
+  } catch {
+    return [];
+  }
+}
+
 const PhoneNumberCountryList: FC<PhoneNumberCountryListProp> = forwardRef(({
   children,
   className,
@@ -36,7 +44,11 @@ const PhoneNumberCountryList: FC<PhoneNumberCountryListProp> = forwardRef(({
   const { translate } = useI18n(TRANSLATION, locale, i18n);
 
   const countryItems = useMemo(() => {
-    const regionLocalized = new Intl.DisplayNames(locale, { type: 'region' });
+    // The country names follow the locale, regional variants included. Intl.DisplayNames throws
+    // on a malformed locale: one Intl cannot parse or does not support falls back to the locale
+    // of the runtime, as when no locale is given.
+    const displayLocale = locale && safeSupportedLocales(locale).length ? locale : undefined;
+    const regionLocalized = new Intl.DisplayNames(displayLocale, { type: 'region' });
 
     return getIsoCodeList(countries)
       .map<SelectOptionItem>((isoCode) => ({

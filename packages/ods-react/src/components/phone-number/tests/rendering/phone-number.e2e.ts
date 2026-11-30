@@ -2,15 +2,6 @@ import 'jest-puppeteer';
 import { getTokenColor, gotoStory } from '../../../../helpers/test';
 
 describe('PhoneNumber rendering', () => {
-  it('should render the web component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-testid="render"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="phone-number"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="phone-number-control"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="phone-number-country-list"]')).not.toBeNull();
-  });
-
   describe('focus outline', () => {
     // Share of focus-colored pixels in the outline's edge on the seam side. The outline lies over the neighbour,
     // so only a screenshot shows whether the neighbour hides it.

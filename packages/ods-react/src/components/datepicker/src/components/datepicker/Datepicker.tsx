@@ -119,6 +119,7 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
         fixedWeeks={ true }
         format={ dateFormatter ? formatDate : undefined }
         id={ id || fieldContext?.id }
+        invalid={ invalid || fieldContext?.invalid }
         isDateUnavailable={ isDateUnavailable }
         // Without a locale, the dates follow the language of the translations.
         locale={ locale || translationLocale }

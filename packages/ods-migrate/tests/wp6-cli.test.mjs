@@ -695,17 +695,23 @@ describe('cli: package.json', () => {
 });
 
 describe('cli: performance', () => {
-  it('migrates a 1.3 MB file in under 20 s', { timeout: 60_000 }, async () => {
-    let source = "import { Badge } from '@ovhcloud/ods-react';\nexport const A = () => (<>\n";
-    for (let i = 0; i < 27_000; i++) {
-      source += i % 2 ? '  <Badge color="primary">a</Badge>\n' : '  <b style={{ boxShadow: "var(--ods-color-primary-500)" }} />\n';
-    }
-    source += '</>);\n';
-    assert.ok(source.length > 1_300_000, `${source.length}`);
-    const dir = project({ 'big.tsx': source });
-    const start = Date.now();
-    const { code } = cli(['.'], dir);
-    assert.equal(code, 0);
-    assert.ok(Date.now() - start < 20_000, `${Date.now() - start} ms`);
+  /* A pass that turns quadratic takes 16 times longer on 4 times the lines; a linear one about 4
+     times. The ratio holds on a loaded CI worker, where an absolute bound did not. */
+  it('migrates 4 times the lines of a file in less than 8 times the time', { timeout: 120_000 }, () => {
+    const time = (lines) => {
+      let source = "import { Badge } from '@ovhcloud/ods-react';\nexport const A = () => (<>\n";
+      for (let i = 0; i < lines; i++) {
+        source += i % 2 ? '  <Badge color="primary">a</Badge>\n' : '  <b style={{ boxShadow: "var(--ods-color-primary-500)" }} />\n';
+      }
+      source += '</>);\n';
+      const dir = project({ 'big.tsx': source });
+      const start = Date.now();
+      const { code } = cli(['.'], dir);
+      assert.equal(code, 0);
+      return Date.now() - start;
+    };
+    const quarter = time(6_750);
+    const full = time(27_000);
+    assert.ok(full < 8 * quarter, `${quarter} ms, then ${full} ms`);
   });
 });

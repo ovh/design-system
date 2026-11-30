@@ -1,10 +1,10 @@
-import { type ComponentPropsWithRef, type JSX, type ReactNode, createContext, useState } from 'react';
+import { type ComponentPropsWithRef, type JSX, type ReactNode, createContext, useState, useSyncExternalStore } from 'react';
 import { useContext } from '../../../../utils/context';
 import { type Locale } from '../../../../utils/locales';
 import { type TIMEPICKER_I18N } from '../constants/timepicker-i18n';
 import { type TimezonesPreset } from '../constants/timepicker-timezone-preset';
 import { type Timezone } from '../constants/timepicker-timezones';
-import { getCurrentTimezone } from '../controller/timepicker';
+import { getBrowserTimezone, getCurrentTimezone } from '../controller/timepicker';
 
 interface TimepickerTimezoneChangeDetail {
   /** @type=TIMEZONE */
@@ -93,8 +93,23 @@ type TimepickerContextType = Omit<TimepickerProviderProp, 'children'> & {
 
 const TimepickerContext = createContext<TimepickerContextType | undefined>(undefined);
 
+// The time zone of the browser is read at each render, not watched: a change shows at the next one.
+function subscribe(): () => void {
+  return () => {};
+}
+
+// A time zone no list holds: the server and the first hydration render fall back to the default.
+function getServerTimezone(): string {
+  return '';
+}
+
+/* Without a time zone, the server and the first hydration render both select the default one, so
+   that their markup matches; React then renders again with the time zone of the browser. */
 function TimepickerProvider({ children, timezone, timezones, ...prop }: TimepickerProviderProp): JSX.Element {
-  const [currentTimezone, setCurrentTimezone] = useState(getCurrentTimezone(timezone, timezones));
+  const browserTimezone = useSyncExternalStore(subscribe, getBrowserTimezone, getServerTimezone);
+  // Undefined until the user picks one: until then, the time zone follows the props and the browser.
+  const [selectedTimezone, setCurrentTimezone] = useState<Timezone>();
+  const currentTimezone = selectedTimezone || getCurrentTimezone(timezone, timezones, browserTimezone);
 
   return (
     <TimepickerContext.Provider value={{

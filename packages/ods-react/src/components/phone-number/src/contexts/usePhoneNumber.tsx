@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 
-import { type ComponentPropsWithRef, type JSX, type ReactNode, createContext, useEffect, useState } from 'react';
+import { type ComponentPropsWithRef, type JSX, type ReactNode, createContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { useContext } from '../../../../utils/context';
 import { type INPUT_I18N } from '../../../input/src';
 import { type PhoneNumberCountryIsoCode } from '../constants/phone-number-country-iso-code';
@@ -105,21 +105,31 @@ type PhoneNumberContextType = Omit<PhoneNumberProviderProp, 'children'> & {
 
 const PhoneNumberContext = createContext<PhoneNumberContextType | undefined>(undefined);
 
+// The browser languages are read at each render, not watched: a change shows at the next one.
+function subscribe(): () => void {
+  return () => {};
+}
+
+// A string, compared by value: some environments return a new languages array at each read.
+function getBrowserLanguages(): string {
+  return navigator.languages.join(',');
+}
+
+function getServerLanguages(): undefined {
+  return undefined;
+}
+
+/* Without a country, the server and the first hydration render both use the fallback country, so
+   that their markup matches; React then renders again with the country of the browser languages. */
 function PhoneNumberProvider({ children, countries, country, ...prop }: PhoneNumberProviderProp): JSX.Element {
   const [hasCountries, setHasCountries] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [inputValue, setInputValue] = useState(prop.value || prop.defaultValue);
-  const [isoCode, setIsoCode] = useState(getCurrentIsoCode(country, navigator?.languages, countries));
-
-  useEffect(() => {
-    if (country) {
-      const newIsoCode = getCurrentIsoCode(country, navigator?.languages, countries);
-
-      if (newIsoCode !== isoCode) {
-        setIsoCode(newIsoCode);
-      }
-    }
-  }, [countries, country, isoCode]);
+  const browserLanguages = useSyncExternalStore(subscribe, getBrowserLanguages, getServerLanguages);
+  const languages = useMemo(() => browserLanguages?.split(','), [browserLanguages]);
+  const [selectedIsoCode, setIsoCode] = useState<PhoneNumberCountryIsoCode>();
+  // A country prop controls the selection, the user one only applies without it.
+  const isoCode = country ? getCurrentIsoCode(country, languages, countries) : selectedIsoCode || getCurrentIsoCode(undefined, languages, countries);
 
   useEffect(() => {
     if (inputValue) {

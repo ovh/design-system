@@ -30,6 +30,12 @@ function getViewValue(view?: DatepickerView): number {
   }
 }
 
+/* The day of the week of a calendar date (0 for Sunday), whatever the time zone of the browser:
+   the date at midnight in Paris, read in local time, is the day before west of Paris. */
+function getWeekDay(value: DateValue): number {
+  return new Date(Date.UTC(value.year, value.month - 1, value.day)).getUTCDay();
+}
+
 function isSameAsDateValue(date: Date, dateValue: DateValue): boolean {
   const dateAsString = `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
 
@@ -52,6 +58,7 @@ function toDateValue(value?: Date | string | null): DateValue | null | undefined
 
 export {
   getDefaultView,
+  getWeekDay,
   isSameAsDateValue,
   toDate,
   toDateValue,

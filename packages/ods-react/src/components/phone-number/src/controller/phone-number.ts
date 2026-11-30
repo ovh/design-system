@@ -35,12 +35,12 @@ function getCurrentIsoCode(isoCode?: PhoneNumberCountryIsoCode, languages?: read
     return isoCode;
   }
 
-  if (!languages) {
-    return FALLBACK_ISO_CODE;
-  }
-
   const isoCodeList = getIsoCodeList(countries);
   const defaultValue = countries === PHONE_NUMBER_COUNTRIES_PRESET.all ? FALLBACK_ISO_CODE : (countries || [])[0];
+
+  if (!languages) {
+    return defaultValue || FALLBACK_ISO_CODE;
+  }
 
   return getBrowserIsoCodes(languages).find((browserIsoCode): browserIsoCode is PhoneNumberCountryIsoCode => {
     return isoCodeList.indexOf(browserIsoCode as PHONE_NUMBER_COUNTRY_ISO_CODE) >= 0 &&

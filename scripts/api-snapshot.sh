@@ -63,7 +63,8 @@ if [ ! -f "$REF" ]; then
   exit 0
 fi
 
-DIFF_FILE="$(mktemp -t api-snapshot-diff)"
+# GNU mktemp needs a template ending in X, where macOS takes a bare prefix.
+DIFF_FILE="$(mktemp "${TMPDIR:-/tmp}/api-snapshot-diff.XXXXXX")"
 if diff -u "$REF" "$CURRENT" > "$DIFF_FILE" 2>&1; then
   rm -f "$CURRENT" "$DIFF_FILE"
   echo "✓ Public API unchanged."

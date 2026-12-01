@@ -42,7 +42,7 @@ export default defineConfig({
     libInjectCss(),
     dts({
       tsconfigPath: 'tsconfig.json',
-      include: ['src'],
+      include: ['src', 'modules.d.ts'],
       exclude: ['**/*.spec.tsx'],
     }),
   ],

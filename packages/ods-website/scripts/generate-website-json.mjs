@@ -7,6 +7,7 @@
  *
  * Usage: node scripts/generate-website-json.mjs   (from packages/ods-website, after vite build)
  */
+import { register } from 'node:module';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -140,7 +141,17 @@ export async function buildWebsiteJson(srcDir, entries) {
   return json;
 }
 
+// The bundle imports its stylesheet: Node cannot load CSS, so it is neutralized as a server bundler would do.
+const cssHook = `
+export async function load(url, context, nextLoad) {
+  if (url.endsWith('.css')) {
+    return { format: 'module', shortCircuit: true, source: '' };
+  }
+  return nextLoad(url, context);
+}`;
+
 async function main() {
+  register(`data:text/javascript,${encodeURIComponent(cssHook)}`);
   const { WEBSITE_ENTRIES } = await import(pathToFileURL(join(PACKAGE_ROOT, 'dist/index.js')).href);
   const json = await buildWebsiteJson(join(PACKAGE_ROOT, 'src'), WEBSITE_ENTRIES);
   await writeFile(join(PACKAGE_ROOT, 'dist/ods-website.json'), JSON.stringify(json));

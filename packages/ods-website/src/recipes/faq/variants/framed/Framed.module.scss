@@ -4,6 +4,8 @@
   @include layout.container;
 
   padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .framed__title {

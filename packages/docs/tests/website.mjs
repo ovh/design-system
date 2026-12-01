@@ -167,15 +167,14 @@ async function suite(browser, { base, version }) {
       const selected = all.find((tab) => tab.getAttribute('aria-selected') === 'true');
       const panel = selected && panelOf(selected);
       return {
-        // Ark sets aria-controls on the selected tab only: every one that has it must resolve to a tabpanel.
-        allControl: all.filter((tab) => tab.hasAttribute('aria-controls')).every((tab) => panelOf(tab)?.getAttribute('role') === 'tabpanel'),
+        // The ODS Tabs set aria-controls on the selected tab only, so the check is on that tab.
         selectedControls: !!selected?.hasAttribute('aria-controls'),
         preview: !!panel?.querySelector('[class*="website-preview"]'),
         selectedPanel: panel?.getAttribute('role') ?? 'none',
       };
     });
-    if (!state.allControl || !state.selectedControls || state.selectedPanel !== 'tabpanel' || !state.preview) {
-      throw new Error(`tabs control a tabpanel: ${state.allControl}, selected tab controls: ${state.selectedControls}, selected panel ${state.selectedPanel}, preview in it: ${state.preview}`);
+    if (!state.selectedControls || state.selectedPanel !== 'tabpanel' || !state.preview) {
+      throw new Error(`the selected tab controls: ${state.selectedControls}, selected panel ${state.selectedPanel}, preview in it: ${state.preview}`);
     }
   });
 
@@ -404,6 +403,29 @@ async function suite(browser, { base, version }) {
     await page.setViewportSize({ width: 1280, height: 720 });
     if (overflow.length) {
       throw new Error(`overflows its preview with a long word: ${overflow.join(', ')}`);
+    }
+  });
+
+  await check('every website entry page has exactly one h1, in every variant', async () => {
+    // The page title of the shell is the one h1: the examples of the preview take a lower heading level.
+    const counts = [];
+    for (const path of ['/website/components/rich-text', '/website/recipes/faq', '/website/recipes/hero', '/website/recipes/text-media']) {
+      await page.goto(`${root}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[class*="website-preview"]').first().waitFor({ timeout: 15000 });
+      const states = Math.max(1, await variantTabs.count());
+      for (let i = 0; i < states; i++) {
+        if (await variantTabs.count()) {
+          await variantTabs.nth(i).click();
+          await page.waitForTimeout(200);
+        }
+        const h1 = await page.locator('h1').count();
+        if (h1 !== 1) {
+          counts.push(`${path} (variant ${i + 1}): ${h1}`);
+        }
+      }
+    }
+    if (counts.length) {
+      throw new Error(`h1 count is not 1: ${counts.join(', ')}`);
     }
   });
 

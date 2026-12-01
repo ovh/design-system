@@ -99,9 +99,15 @@ describe('Faq', () => {
       const { items: exampleItems, ...props } = FaqEntry.examples.plain;
       const html = renderToStaticMarkup(<Faq {...props} items={exampleItems} />);
 
-      expect(html.match(/<details/g)).toHaveLength(exampleItems.length);
-      exampleItems.forEach((item) => {
-        expect(html).toContain(String(item.answer));
+      const answers = [
+        'Getting started is easy: create an account and follow the guide.',
+        'We accept the major credit cards, PayPal and bank transfers.',
+        'Yes, you can cancel your subscription at any time from your account settings.',
+      ];
+      expect(exampleItems).toHaveLength(answers.length);
+      expect(html.match(/<details/g)).toHaveLength(answers.length);
+      answers.forEach((answer) => {
+        expect(html).toContain(answer);
       });
     });
 

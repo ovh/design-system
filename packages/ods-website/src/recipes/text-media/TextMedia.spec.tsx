@@ -96,7 +96,9 @@ describe('TextMedia', () => {
 
   describe('stacked', () => {
     it('renders no link, even when the props of another variant are given', () => {
-      render(<TextMedia media={media} title="Case study" variant="stacked" />);
+      // The actions belong to the split variant: they are passed to the stacked render on purpose.
+      const splitOnlyProps = { primaryAction, secondaryAction };
+      render(<TextMedia {...splitOnlyProps} media={media} title="Case study" variant="stacked" />);
 
       expect(screen.queryByRole('link')).not.toBeInTheDocument();
     });

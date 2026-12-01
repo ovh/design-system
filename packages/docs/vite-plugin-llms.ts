@@ -101,6 +101,17 @@ function readJson(path: string): unknown | null {
   return existsSync(abs) ? JSON.parse(readFileSync(abs, 'utf8')) : null;
 }
 
+/* A workspace package whose build is missing contributes nothing to the llms files, and nothing says so: warn once. */
+const warnedBuilds = new Set<string>();
+function readBuild<T>(path: string, pkg: string): T | null {
+  const json = readJson(path) as T | null;
+  if (json === null && !warnedBuilds.has(path)) {
+    warnedBuilds.add(path);
+    console.warn(`llms: ${path} is missing, so the ${pkg} entries are left out of the llms files (run pnpm --filter ${pkg} run build:prod)`);
+  }
+  return json;
+}
+
 /* ------------------------------------------------------------------ *
  * Build-time invariants over the component inventory. Two silent-drift
  * traps become hard build failures here:
@@ -572,7 +583,7 @@ interface RecipeData {
 }
 
 function readRecipes(): Record<string, RecipeData> | null {
-  return (readJson('../ods-recipes/dist/ods-recipes.json') as { component?: Record<string, RecipeData> } | null)?.component ?? null;
+  return readBuild<{ component?: Record<string, RecipeData> }>('../ods-recipes/dist/ods-recipes.json', '@ovhcloud/ods-recipes')?.component ?? null;
 }
 
 /* Types and constants (BUTTON_SIZE, type Foo) are not components. */
@@ -618,7 +629,7 @@ interface WebsiteJson {
 }
 
 function readWebsite(): WebsiteJson | null {
-  return readJson('../ods-website/dist/ods-website.json') as WebsiteJson | null;
+  return readBuild<WebsiteJson>('../ods-website/dist/ods-website.json', '@ovhcloud/ods-website');
 }
 
 // The first paragraph of the README after its title: the one-sentence summary of the entry README shape.

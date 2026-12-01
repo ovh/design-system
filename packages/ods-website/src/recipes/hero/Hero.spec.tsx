@@ -232,8 +232,27 @@ describe('Hero', () => {
       Object.values(HeroEntry.examples).forEach((props) => {
         const html = renderToStaticMarkup(<Hero {...props} />);
 
-        expect(html).toContain('<h1');
+        expect(html).toContain(`<h${props.headingLevel ?? 1}`);
       });
+    });
+
+    it('renders the search form with its method, action and named input, and the data attribute of the media', () => {
+      const html = renderToStaticMarkup(
+        <Hero
+          action="/search"
+          inputName="query"
+          media={{ alt: 'A domain', 'data-dam-id': '7', src: 'domain.png' }}
+          searchLabel="Search for a domain"
+          submitLabel="Search"
+          title="Find your domain"
+          variant="search"
+        />,
+      );
+
+      expect(html).toMatch(/<form[^>]* method="get"/);
+      expect(html).toContain('action="/search"');
+      expect(html).toMatch(/<input[^>]* name="query"/);
+      expect(html).toContain('data-dam-id="7"');
     });
   });
 });

@@ -4,10 +4,10 @@ import { WEBSITE_TAG } from '../../constants/tag';
 
 // A neutral placeholder image, inline and without text, so that the examples need no file.
 const PLACEHOLDER_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">'
-  + '<rect width="640" height="400" fill="#ffffff" fill-opacity="0.12"/>'
-  + '<rect x="150" y="120" width="340" height="160" rx="16" fill="#ffffff" fill-opacity="0.9"/>'
-  + '<rect x="190" y="160" width="260" height="16" rx="8" fill="#0050d7"/>'
-  + '<rect x="190" y="192" width="180" height="16" rx="8" fill="#4bb2f6"/>'
+  + '<rect width="640" height="400" fill="#d9d9d9"/>'
+  + '<rect x="150" y="120" width="340" height="160" rx="16" fill="#f5f5f5"/>'
+  + '<rect x="190" y="160" width="260" height="16" rx="8" fill="#7d7d7d"/>'
+  + '<rect x="190" y="192" width="180" height="16" rx="8" fill="#a6a6a6"/>'
   + '</svg>';
 const PLACEHOLDER_SRC = `data:image/svg+xml,${encodeURIComponent(PLACEHOLDER_SVG)}`;
 
@@ -18,6 +18,7 @@ const HeroEntry: WebsiteEntry<HeroProp> = {
       badge: 'Case study',
       description: 'How the platform moved its catalogue to a single hosting plan, in three months.',
       descriptionPlacement: 'content',
+      headingLevel: 2,
       media: { alt: 'Logo of the project', src: PLACEHOLDER_SRC },
       title: 'Hosting for a growing online shop',
       variant: 'card',
@@ -25,6 +26,7 @@ const HeroEntry: WebsiteEntry<HeroProp> = {
     search: {
       action: '/search',
       description: 'Find the domain name that fits your project, and register it in a few clicks.',
+      headingLevel: 2,
       media: { alt: 'Illustration of a domain name', src: PLACEHOLDER_SRC },
       searchLabel: 'Search for a domain name',
       searchPlaceholder: 'example.com',
@@ -36,6 +38,7 @@ const HeroEntry: WebsiteEntry<HeroProp> = {
       description: 'Dedicated servers on bare metal, with the hardware you choose and an expert behind every order.',
       eyebrow: 'Infrastructure as a service',
       features: ['Dedicated hardware', 'Unlimited traffic', 'Backup included'],
+      headingLevel: 2,
       media: { alt: 'Illustration of a dedicated server', src: PLACEHOLDER_SRC },
       primaryAction: { href: '#order', label: 'Order a server' },
       secondaryAction: { href: '#learn-more', label: 'Learn more' },

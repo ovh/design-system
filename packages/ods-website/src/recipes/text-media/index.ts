@@ -4,11 +4,11 @@ import { WEBSITE_TAG } from '../../constants/tag';
 
 // A neutral placeholder image, inline and without text, so that the examples need no file.
 const PLACEHOLDER_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">'
-  + '<rect width="640" height="400" fill="#e6faff"/>'
-  + '<rect x="120" y="110" width="400" height="180" rx="16" fill="#ffffff" stroke="#0050d7" stroke-width="4"/>'
-  + '<circle cx="230" cy="200" r="48" fill="#4bb2f6"/>'
-  + '<rect x="310" y="170" width="170" height="16" rx="8" fill="#0050d7"/>'
-  + '<rect x="310" y="202" width="120" height="16" rx="8" fill="#4bb2f6"/>'
+  + '<rect width="640" height="400" fill="#ececec"/>'
+  + '<rect x="120" y="110" width="400" height="180" rx="16" fill="#f5f5f5" stroke="#7d7d7d" stroke-width="4"/>'
+  + '<circle cx="230" cy="200" r="48" fill="#a6a6a6"/>'
+  + '<rect x="310" y="170" width="170" height="16" rx="8" fill="#7d7d7d"/>'
+  + '<rect x="310" y="202" width="120" height="16" rx="8" fill="#a6a6a6"/>'
   + '</svg>';
 const PLACEHOLDER_SRC = `data:image/svg+xml,${encodeURIComponent(PLACEHOLDER_SVG)}`;
 

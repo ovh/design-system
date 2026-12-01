@@ -9,18 +9,12 @@
  *
  * Usage: node scripts/test-ssr.mjs   (from packages/ods-website, after build:prod)
  */
-import { register } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const cssHook = `
-export async function load(url, context, nextLoad) {
-  if (url.endsWith('.css')) {
-    return { format: 'module', shortCircuit: true, source: '' };
-  }
-  return nextLoad(url, context);
-}`;
-register(`data:text/javascript,${encodeURIComponent(cssHook)}`);
+import { registerCssHook } from './register-css-hook.mjs';
+
+registerCssHook();
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
 

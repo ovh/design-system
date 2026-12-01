@@ -753,11 +753,12 @@ function generate(outDir: string, withRootSummary = true): number {
     ...discoverGuides().map(guideDoc),
     ...HELPERS.flatMap(helperDocs),
     ...(recipesDoc() ? [recipesDoc() as Doc] : []),
-    ...(websiteDoc('component') ? [websiteDoc('component') as Doc] : []),
-    ...(websiteDoc('recipe') ? [websiteDoc('recipe') as Doc] : []),
   ];
+  // The website documents are written and served (the "Markdown" link of its pages) but left out of
+  // llms-index.json: packages/mcp copies that index, with its entries, into its published bundle.
+  const websiteFiles = [websiteDoc('component'), websiteDoc('recipe')].filter((doc): doc is Doc => doc !== null);
 
-  for (const doc of [...componentFiles, ...genericFiles]) {
+  for (const doc of [...componentFiles, ...genericFiles, ...websiteFiles]) {
     writeFileSync(resolve(outDir, doc.filename), render(doc), 'utf8');
   }
 
@@ -782,7 +783,7 @@ function generate(outDir: string, withRootSummary = true): number {
     '',
     'This document contains the complete OVHcloud Design System documentation including all components, styling, theming, guides, and tools.',
     '',
-    [...componentFiles, ...genericFiles].map((doc) => `## ${doc.title}\n\n${doc.body}`).join('\n\n'),
+    [...componentFiles, ...genericFiles, ...websiteFiles].map((doc) => `## ${doc.title}\n\n${doc.body}`).join('\n\n'),
     '',
   ].join('\n');
 
@@ -816,7 +817,7 @@ function generate(outDir: string, withRootSummary = true): number {
     writeFileSync(resolve(outDir, '..', 'llms.txt'), summary(), 'utf8');
   }
 
-  return componentFiles.length + genericFiles.length + 7;
+  return componentFiles.length + genericFiles.length + websiteFiles.length + 7;
 }
 
 /* ------------------------------------------------------------------ *

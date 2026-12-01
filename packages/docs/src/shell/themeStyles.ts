@@ -3,6 +3,8 @@
 import aluminiumDarkCss from '@ovhcloud/ods-themes/aluminium-dark/css?inline';
 import blueJeansDarkCss from '@ovhcloud/ods-themes/blue-jeans-dark/css?inline';
 import blueJeansCss from '@ovhcloud/ods-themes/blue-jeans/css?inline';
+import kimsufiDarkCss from '@ovhcloud/ods-themes/kimsufi-dark/css?inline';
+import kimsufiCss from '@ovhcloud/ods-themes/kimsufi/css?inline';
 import whiteLabelDarkCss from '@ovhcloud/ods-themes/white-label-dark/css?inline';
 import whiteLabelCss from '@ovhcloud/ods-themes/white-label/css?inline';
 import { BRAND_KEY, type Brand, type Scheme, readStoredTheme } from './themeBoot';
@@ -12,6 +14,7 @@ import { BRAND_KEY, type Brand, type Scheme, readStoredTheme } from './themeBoot
 const THEMES: Record<Brand, Record<Scheme, string>> = {
   'blue-jeans': { dark: blueJeansDarkCss, light: blueJeansCss },
   default: { dark: aluminiumDarkCss, light: '' },
+  kimsufi: { dark: kimsufiDarkCss, light: kimsufiCss },
   'white-label': { dark: whiteLabelDarkCss, light: whiteLabelCss },
 };
 

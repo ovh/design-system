@@ -43,15 +43,20 @@
 }
 
 .hero__actions {
+  // The focus ring takes the on-brand solid colour, to stand out from the brand band.
+  --ods-semantic-color-focus: var(--ods-semantic-color-content-on-brand-solid);
+
   display: flex;
   flex-wrap: wrap;
   gap: var(--ods-semantic-size-space-gap-inline);
 
-  // The buttons sit on a brand surface, where the default brand emphasis would vanish. The primary one is white,
-  // the secondary one outlined in white; the ODS mixins read these variables, so they are overridden here.
+  // The buttons sit on a brand surface, where the default brand emphasis would vanish. The primary one is filled
+  // with the control surface, the inverse of the band, and labelled in the brand content colour. The secondary one
+  // is outlined in the on-brand solid content colour. The ODS mixins read these variables, so they are overridden
+  // here.
   .hero__action--primary {
-    --ods-button-background-color-brand-high: var(--ods-semantic-color-surface-raised);
-    --ods-button-border-color-brand-high: var(--ods-semantic-color-surface-raised);
+    --ods-button-background-color-brand-high: var(--ods-semantic-color-surface-control);
+    --ods-button-border-color-brand-high: var(--ods-semantic-color-surface-control);
     --ods-button-text-color-brand-high: var(--ods-semantic-color-content-brand);
     --ods-button-background-color-brand-high-hover: var(--ods-semantic-color-interaction-highlight);
     --ods-button-border-color-brand-high-hover: var(--ods-semantic-color-interaction-highlight);

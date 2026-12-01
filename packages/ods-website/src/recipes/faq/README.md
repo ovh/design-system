@@ -30,4 +30,5 @@ The questions are native `details` and `summary` elements, so every answer is in
 - The source's slide-down animation of an opening answer is not ported: the chevron still turns, with the design system's fast motion duration.
 - The `plain` layout follows the generic source: each question is a bordered row. The baremetal source has no row borders, a background band and an indented list; it is not reproduced.
 - The source spacing values are replaced by the nearest design system spacing tokens (for example the 30px row padding becomes 32px).
+- The side gutter of both layouts is 16px (`--ods-semantic-size-space-gap-group`) on every width. The source's `container` class pads 1rem (16px) on each side, through its `responsive-container` mixin, but its `mobile-flush` modifier removes that padding below the tablet breakpoint, so the source FAQ runs edge to edge on a phone. The port keeps the 16px gutter there.
 - The source's tracking hooks and CMS attributes are not built in: they are passed through `attributes`.

@@ -53,7 +53,8 @@ const WebsitePage = ({ entryKey, kind }: { entryKey: string, kind: WebsiteKind }
     <DocArticle>
       <RecipeReadme name={ json.name } odsComponents={ json.odsComponents } readme={ json.readme }>
         { variants.length > 1 ? (
-          // Each tab controls its own panel, so every aria-controls resolves; only the selected panel holds the example.
+          // The selected tab controls its panel, and only the selected panel holds the example. The ODS Tabs set
+          // aria-controls on the selected trigger only.
           <Tabs className={ styles['website-page__variants'] } onValueChange={ (event) => setSelected(event.value) } size={ TABS_SIZE.xs } value={ selected }>
             <TabList>
               { variants.map((variant) => <Tab key={ variant.name } value={ variant.name }>{ capitalise(variant.name) }</Tab>) }

@@ -1,7 +1,7 @@
 import odsWebsiteJson from '@ovhcloud/ods-website/json';
 import { WEBSITE_ENTRIES, type WebsiteKind, type WebsiteMetadata } from '@ovhcloud/ods-website';
 import { useState } from 'react';
-import { TABS_SIZE, Tab, TabList, Tabs } from '../../../../../ods-react/src/components/tabs/src';
+import { TABS_SIZE, Tab, TabContent, TabList, Tabs } from '../../../../../ods-react/src/components/tabs/src';
 import { DocArticle } from '../../DocArticle';
 import { Heading } from '../../Heading';
 import { SourceTabs } from '../recipes/RecipeCard';
@@ -37,24 +37,34 @@ const WebsitePage = ({ entryKey, kind }: { entryKey: string, kind: WebsiteKind }
   const description = variants.find((variant) => variant.name === selected)?.description;
   const files = { ...json.source, ...json.variantSource?.[selected] };
 
+  const example = (
+    <>
+      <div className={ styles['website-page__block'] }>
+        <div className={ styles['website-page__canvas'] }>
+          <WebsitePreview entry={ entry } variant={ selected } />
+        </div>
+      </div>
+
+      { description && <p>{ description }</p> }
+    </>
+  );
+
   return (
     <DocArticle>
       <RecipeReadme name={ json.name } odsComponents={ json.odsComponents } readme={ json.readme }>
-        { variants.length > 1 && (
+        { variants.length > 1 ? (
+          // Each tab controls its own panel, so every aria-controls resolves; only the selected panel holds the example.
           <Tabs className={ styles['website-page__variants'] } onValueChange={ (event) => setSelected(event.value) } size={ TABS_SIZE.xs } value={ selected }>
             <TabList>
               { variants.map((variant) => <Tab key={ variant.name } value={ variant.name }>{ capitalise(variant.name) }</Tab>) }
             </TabList>
+            { variants.map((variant) => (
+              <TabContent key={ variant.name } value={ variant.name }>
+                { variant.name === selected && example }
+              </TabContent>
+            )) }
           </Tabs>
-        ) }
-
-        <div className={ styles['website-page__block'] }>
-          <div className={ styles['website-page__canvas'] }>
-            <WebsitePreview entry={ entry } variant={ selected } />
-          </div>
-        </div>
-
-        { description && <p>{ description }</p> }
+        ) : example }
       </RecipeReadme>
 
       <ComponentsUsed odsComponents={ json.odsComponents } />

@@ -56,6 +56,29 @@ $website-display-line-height: 1.15;
   }
 }
 
+/// Full-width box whose content is centred in the website container. The box keeps its own background
+/// across the page, and its inline padding steps with the breakpoints, like the max-width of the container.
+@mixin full-width-container {
+  @include from-tablet {
+    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-container-max-width-tablet) / 2));
+  }
+
+  @include from-desktop {
+    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-container-max-width-desktop) / 2));
+  }
+
+  @include from-large-screen {
+    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-container-max-width-large-screen) / 2));
+  }
+
+  @include from-widescreen {
+    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-content-max-width) / 2));
+  }
+
+  padding-inline: var(--ods-semantic-size-space-inset-inline);
+  width: 100%;
+}
+
 /// Centred content box of the website, stepping its max-width with the breakpoints, with the
 /// inline padding of the design system.
 @mixin container {

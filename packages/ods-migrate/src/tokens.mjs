@@ -1750,8 +1750,8 @@ function planScriptTokens(source, rawMapping, filename = 'file.tsx', options = {
   };
   const note = (index, message) => plan.notes.push({ line: lineOf(index), message });
 
-  // A Tailwind theme (a tailwind.config, a preset): its keys are renamed to the documented v20 names
-  // (`tailwindKeys`), and the utilities that follow them, in this file or in the run (`options.tailwindKeys`).
+  // A Tailwind theme (a tailwind.config, a preset): its keys are renamed to the v20 names of the ODS
+  // preset (`tailwindKeys`), and the utilities that follow them, in this file or in the run (`options.tailwindKeys`).
   const themeKeys = new Set(options.tailwindKeys ?? []);
   for (const { inner, key, name, to } of tailwindThemePairs(root, mapping)) {
     // A key of the v19 guide with no v20 name: its utilities are marked where they are used, its definition here.

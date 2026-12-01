@@ -5,7 +5,7 @@
     "file": "packages/themes/scripts/repoint-tokens.js",
     "from": "v19.7.3",
     "ref": "origin/master",
-    "sha": "454a6ccba"
+    "sha": "127816b25"
   },
   "hints": {
     "badge-mixin": "`ods-badge()` now draws a 1px solid border (coloured by `ods-badge-color()`, `currentColor` without it) and a full radius: to keep the v19 look, add `border: 0` and `--ods-badge-border-radius: var(--ods-semantic-size-radius-control)` after the include.",
@@ -3718,7 +3718,7 @@
     "ods-border-radius-xs": null,
     "ods-border-radius-sm": "ods-control",
     "ods-border-radius-md": "ods-container",
-    "ods-border-radius-lg": null,
+    "ods-border-radius-lg": "ods-pill",
     "ods-color-primary-500": null,
     "ods-color-success-500": null,
     "ods-color-warning-700": null,

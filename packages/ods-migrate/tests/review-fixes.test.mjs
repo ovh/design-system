@@ -172,8 +172,8 @@ describe('failures that used to be silent', () => {
     assert.equal(readFileSync(join(v4, 'tw.css'), 'utf8'), '@theme {\n  --radius-ods-container: 8px;\n}\n');
     assert.match(readFileSync(join(v4, 'src/a.tsx'), 'utf8'), /className="rounded-ods-container"/);
     // The theme of the same stylesheet counts for its @apply, in the codemod and in stylelint.
-    const css = '@theme {\n  --radius-ods-border-radius-md: 8px;\n}\n.a { @apply rounded-ods-border-radius-md; }\n';
-    const expected = '@theme {\n  --radius-ods-container: 8px;\n}\n.a { @apply rounded-ods-container; }\n';
+    const css = '@theme {\n  --radius-ods-border-radius-md: 8px;\n  --radius-ods-border-radius-lg: 16px;\n}\n.a { @apply rounded-ods-border-radius-md; }\n.b { @apply rounded-ods-border-radius-lg; }\n';
+    const expected = '@theme {\n  --radius-ods-container: 8px;\n  --radius-ods-pill: 16px;\n}\n.a { @apply rounded-ods-container; }\n.b { @apply rounded-ods-pill; }\n';
     assert.equal(transformStyles(css, tokenMapping, 'a.css').output, expected);
     assert.equal((await stylelintFix(css)).output, expected);
   });

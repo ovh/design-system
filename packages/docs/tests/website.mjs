@@ -11,8 +11,11 @@ async function suite(browser, { base, version }) {
   const pageErrors = [];
   page.on('pageerror', (err) => pageErrors.push(String(err)));
 
-  // The page's own h1 (the topbar carries the same title, outside the article).
-  const heading = (name) => page.locator('article.doc').getByRole('heading', { level: 1, name, exact: true });
+  // The page's h1 is the topbar title rendered by the Shell, not a heading of the article body.
+  const heading = (name) => page.getByRole('heading', { level: 1, name, exact: true });
+  // The variant tabs of the entry page, and the source block that follows its "Source code" heading.
+  const variantTabs = page.locator('[class*="website-page__variants"] [role="tab"]');
+  const sourceBlock = () => page.locator('#source-code').locator('xpath=ancestor::div[contains(@class, "doc__heading-row")][1]/following-sibling::*[1]');
   // A sidebar branch and its sub-sections: a branch's wrapper holds its control and its children.
   const branch = (name) => page.locator('.shell__sidebar [data-ods="tree-view-node-branch"]')
     .filter({ has: page.getByRole('treeitem', { name, exact: true }) });
@@ -56,6 +59,109 @@ async function suite(browser, { base, version }) {
     await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
     await branch('Website').getByRole('treeitem', { name: 'Components', exact: true }).click();
     await page.waitForURL('**/website/components', { timeout: 10000 });
+  });
+
+  await check('the Website Recipes gallery shows three cards, and Hero opens its page', async () => {
+    await page.goto(`${root}/website/recipes`, { waitUntil: 'domcontentloaded' });
+    const titles = page.locator('[class*="website-gallery__card-title"] a');
+    await titles.first().waitFor({ timeout: 15000 });
+    const count = await titles.count();
+    if (count !== 3) {
+      throw new Error(`${count} card(s)`);
+    }
+    await page.locator('[class*="website-gallery__card-title"] a', { hasText: 'Hero' }).click();
+    await page.waitForURL('**/website/recipes/hero', { timeout: 10000 });
+  });
+
+  await check('the Website Components gallery shows one card (rich-text)', async () => {
+    await page.goto(`${root}/website/components`, { waitUntil: 'domcontentloaded' });
+    const titles = page.locator('[class*="website-gallery__card-title"] a');
+    await titles.first().waitFor({ timeout: 15000 });
+    const count = await titles.count();
+    if (count !== 1) {
+      throw new Error(`${count} card(s)`);
+    }
+  });
+
+  await check('the gallery previews are inert: no focusable control in a card (recipes)', async () => {
+    await page.goto(`${root}/website/recipes`, { waitUntil: 'domcontentloaded' });
+    await page.locator('[class*="website-gallery__preview"]').first().waitFor({ timeout: 15000 });
+    const frames = await page.locator('[class*="website-gallery__preview"]').evaluateAll((all) => all.map((el) => el.inert));
+    // Each control of the previews is focused in turn: an inert one never becomes the active element.
+    const focused = await page.locator('[class*="website-gallery__preview"] a, [class*="website-gallery__preview"] button, [class*="website-gallery__preview"] input')
+      .evaluateAll((all) => all.filter((el) => { el.focus(); return document.activeElement === el; }).length);
+    if (frames.some((inert) => !inert) || focused) {
+      throw new Error(`inert ${frames.join(',')}, ${focused} control(s) take focus`);
+    }
+  });
+
+  await check('the hero page has three variant tabs, Split selected, and its source', async () => {
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await variantTabs.first().waitFor({ timeout: 15000 });
+    const names = await variantTabs.allTextContents();
+    const selected = await variantTabs.evaluateAll((all) => all.map((tab) => tab.getAttribute('aria-selected')));
+    if (names.map((n) => n.trim()).join() !== 'Split,Card,Search' || selected[0] !== 'true') {
+      throw new Error(`tabs ${names.join(',')}, selected ${selected.join(',')}`);
+    }
+    await sourceBlock().locator('[role="tab"]').first().waitFor({ timeout: 15000 });
+    const source = await sourceBlock().textContent();
+    if (!source.includes('Split.module.scss')) {
+      throw new Error('the source of Split is not shown');
+    }
+  });
+
+  await check('selecting Search shows its search landmark and its source (hero)', async () => {
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await variantTabs.first().waitFor({ timeout: 15000 });
+    await variantTabs.filter({ hasText: 'Search' }).click();
+    await page.locator('article.doc').getByRole('search').first().waitFor({ timeout: 5000 });
+    await page.waitForTimeout(300);
+    const source = await sourceBlock().textContent();
+    if (!source.includes('Search.module.scss') || source.includes('Split.module.scss')) {
+      throw new Error('the source block still shows the Split variant');
+    }
+  });
+
+  await check('submitting the Search form of the preview does not leave the docs (hero)', async () => {
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await variantTabs.first().waitFor({ timeout: 15000 });
+    await variantTabs.filter({ hasText: 'Search' }).click();
+    const search = page.locator('article.doc').getByRole('search').first();
+    await search.waitFor({ timeout: 5000 });
+    await search.locator('input').first().fill('example');
+    await search.locator('button[type="submit"], button').first().click();
+    await page.waitForTimeout(800);
+    if (!page.url().endsWith('/website/recipes/hero')) {
+      throw new Error(`navigated to ${page.url()}`);
+    }
+  });
+
+  await check('a component page without variants shows no variant tab (rich-text)', async () => {
+    await page.goto(`${root}/website/components/rich-text`, { waitUntil: 'domcontentloaded' });
+    await heading('Rich Text').waitFor({ timeout: 15000 });
+    await page.waitForTimeout(300);
+    const tabs = await variantTabs.count();
+    if (tabs) {
+      throw new Error(`${tabs} variant tab(s)`);
+    }
+  });
+
+  await check('the faq page lists Text under components used, linking to /components/text', async () => {
+    await page.goto(`${root}/website/recipes/faq`, { waitUntil: 'domcontentloaded' });
+    await heading('Faq').waitFor({ timeout: 15000 });
+    const link = page.locator('ul[class*="recipe-page__components"] a[href$="/components/text"]');
+    if (!await link.count()) {
+      throw new Error('no link to /components/text');
+    }
+  });
+
+  await check('the faq page shows its Dos & Don\'ts section with two lists', async () => {
+    await page.goto(`${root}/website/recipes/faq`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#dos-don-ts').waitFor({ timeout: 15000 });
+    const lists = await page.locator('#dos-don-ts').locator('xpath=ancestor::div[contains(@class, "doc__heading-row")][1]/following-sibling::*[1]//ul').count();
+    if (lists !== 2) {
+      throw new Error(`${lists} list(s)`);
+    }
   });
 
   await check('the existing routes still render (chat, button)', async () => {

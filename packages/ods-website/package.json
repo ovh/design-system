@@ -28,7 +28,7 @@
     "*.css"
   ],
   "scripts": {
-    "build:prod": "rimraf dist && pnpm run lint:tokens && tsc -b && vite build && node scripts/generate-website-json.mjs",
+    "build:prod": "rimraf dist && node scripts/check-tokens.mjs --require-tokens 'src/**/*.scss' && tsc -b && vite build && node scripts/generate-website-json.mjs",
     "clean": "rimraf dist",
     "lint:scss": "pnpm run lint:tokens && stylelint 'src/**/*.scss' --allow-empty-input",
     "lint:tokens": "node scripts/check-tokens.mjs 'src/**/*.scss'",

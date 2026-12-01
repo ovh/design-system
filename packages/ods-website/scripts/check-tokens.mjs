@@ -3,7 +3,10 @@
  * colour literals, v19 tokens, foreign custom properties, raw lengths, typography written in
  * the stylesheet, or unknown tokens.
  *
- * Usage: node scripts/check-tokens.mjs 'src/**\/*.scss'   (from packages/ods-website)
+ * Usage: node scripts/check-tokens.mjs [--require-tokens] 'src/**\/*.scss'   (from packages/ods-website)
+ *
+ * Without the theme build, the rules that need its token names (unknown-token, token-redefinition)
+ * are skipped with one warning; --require-tokens makes the missing build a failure instead.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -33,31 +36,71 @@ const NAMED_COLORS = new Set(
   snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow
   yellowgreen`.split(/\s+/),
 );
+const SYSTEM_COLORS = new Set(
+  `accentcolor accentcolortext activeborder activecaption activetext appworkspace buttonborder buttonface
+  buttontext captiontext field fieldtext graytext highlight highlighttext inactiveborder inactivecaption
+  inactivecaptiontext infobackground infotext linktext mark marktext menu menutext scrollbar selecteditem
+  selecteditemtext threeddarkshadow threedface threedhighlight threedlightshadow threedshadow canvas
+  canvastext visitedtext window windowframe windowtext`.split(/\s+/),
+);
 const NON_COLOR_KEYWORDS = new Set(['transparent', 'currentcolor', 'inherit']);
-const COLOR_FUNCTIONS = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'color']);
-// Numbers inside these functions are colour channels or easing arguments, not sizes.
-const NUMERIC_EXEMPT_FUNCTIONS = new Set([...COLOR_FUNCTIONS, 'cubic-bezier', 'steps']);
-const LEGACY_PREFIXES = [
-  '--ods-color-',
-  '--ods-spacing-',
-  '--ods-theme-',
-  '--ods-border-radius-',
-  '--ods-font-',
-  '--ods-outline-',
-  '--ods-form-',
+const COLOR_FUNCTIONS = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color']);
+// Keywords that stand for a raw width, and the CSS-wide keywords that do not.
+const WIDTH_KEYWORDS = new Set(['thin', 'medium', 'thick']);
+const FONT_WEIGHT_ALLOWED_KEYWORDS = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer']);
+const VENDOR_PREFIX = /^-(webkit|moz|ms|o)-/;
+const V20_TOKEN_NAME = /^--ods-(semantic|palette)-/;
+const PALETTE_TOKEN_PREFIX = '--ods-palette-';
+const SEMANTIC_COLOR_PREFIX = '--ods-semantic-color-';
+// The public custom properties of the ODS link (ods-react/src/style/_link.scss): overrides read by the
+// link, not tokens of the theme. The rich text follows them, so the token rule accepts them.
+const ODS_COMPONENT_VARIABLES = new Set(['--ods-link-underline-thickness', '--ods-link-underline-thickness-hover']);
+// The source measures of the layout module: the only raw values a stylesheet may declare.
+const SOURCE_MEASURES = new Set([
+  'website-container-max-width-tablet',
+  'website-container-max-width-desktop',
+  'website-container-max-width-large-screen',
+  'website-content-max-width',
+  'website-text-max-width',
+  'website-aside-width',
+  'website-display-font-size',
+  'website-display-line-height',
+]);
+// The colour roles a colour property may take: the token family must match what the property paints.
+const COLOR_ROLES_BY_PROPERTY = [
+  { test: (property) => property === 'color', roles: ['content-'], label: 'a content colour' },
+  { test: (property) => /^(background|background-color)$/.test(property), roles: ['surface-', 'interaction-'], label: 'a surface or interaction colour' },
+  // A border shorthand takes a colour too; a width or a radius never names a colour token, so the family is enough.
+  { test: (property) => /^border/.test(property), roles: ['border-'], label: 'a border colour' },
+  { test: (property) => /^outline(-color)?$/.test(property), roles: ['border-', 'content-', 'focus'], label: 'a border, content or focus colour' },
 ];
+// Numbers inside these functions are colour channels or easing arguments, not sizes.
+const NUMERIC_EXEMPT_FUNCTIONS = new Set([...COLOR_FUNCTIONS, 'cubic-bezier', 'steps', 'scale', 'scalex', 'scaley', 'matrix']);
+// Angles are not sizes: the rotation of a transform is read from its unit.
+const ANGLE_UNITS = new Set(['deg', 'grad', 'rad', 'turn']);
+// The names v20 removed, listed by themes/scripts/retired-tokens.txt (the list of the retired-token lint).
+const RETIRED_TOKENS = new Set(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../themes/scripts/retired-tokens.txt'), 'utf8')
+    .split('\n')
+    .filter(Boolean),
+);
 const RAW_PROPERTY_PATTERNS = [
+  /^(transform|translate|background-position|background-size)$/,
   /^margin(-|$)/,
   /^padding(-|$)/,
   /^inset(-|$)/,
   /^(top|right|bottom|left|gap|row-gap|column-gap|border-radius|box-shadow|font-family|font-weight)$/,
-  /^(z-index|opacity|animation-duration|width|height|flex-basis)$/,
-  /^border(-(top|right|bottom|left|start|end|block|inline))?$/,
-  /^border(-[a-z-]+)?-width$/,
+  /^(z-index|opacity|animation-duration|width|height|flex-basis|flex)$/,
+  /^border(-[a-z-]+)?$/,
   /^outline(-|$)/,
   /^transition(-|$)/,
+  /^animation(-|$)/,
   /^(min|max)-/,
-  /^grid-template(-|$)/,
+  /^(inline-size|block-size)$/,
+  /^grid-(template|auto-rows|auto-columns)(-|$)/,
+  /^scroll-(margin|padding)(-|$)/,
+  /^(text-shadow|filter|backdrop-filter|border-spacing|letter-spacing|word-spacing|text-indent)$/,
+  /^text-(decoration-thickness|underline-offset)$/,
 ];
 const TYPOGRAPHY_PROPERTIES = new Set(['font-size', 'line-height', 'font']);
 const ODS_STYLE_MODULE = '@ovhcloud/ods-react/style';
@@ -198,7 +241,7 @@ function tokenize(value) {
       const lower = name.toLowerCase();
       const isColor =
         (followedByParenthesis && COLOR_FUNCTIONS.has(lower)) ||
-        (!followedByParenthesis && NAMED_COLORS.has(lower) && !NON_COLOR_KEYWORDS.has(lower));
+        (!followedByParenthesis && (NAMED_COLORS.has(lower) || SYSTEM_COLORS.has(lower)) && !NON_COLOR_KEYWORDS.has(lower));
       if (isColor) {
         addToken('color', position, position + name.length);
       } else {
@@ -239,7 +282,9 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
   const report = (rule, token, text) =>
     violations.push({ file, line: lineOf(value, line, token?.start ?? 0), rule, value: text ?? token.text });
 
-  const { tokens, calcHoldsToken } = tokenize(value);
+  // An interpolation is checked as the expression it holds; the replacement keeps the same length.
+  const flat = value.replace(/#\{([^}]*)\}/g, (match, inner) => `  ${inner} `);
+  const { tokens, calcHoldsToken } = tokenize(flat);
   const reportedTokens = new Set();
 
   for (const token of tokens) {
@@ -247,20 +292,26 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
       report('color-literal', token);
     } else if (token.kind === 'var') {
       const name = token.name;
-      if (LEGACY_PREFIXES.some((prefix) => name.startsWith(prefix))) {
+      if (RETIRED_TOKENS.has(name)) {
         report('legacy-token', token);
+        reportedTokens.add(token);
+      } else if (name.startsWith(PALETTE_TOKEN_PREFIX)) {
+        // A palette token names a raw colour of the theme: a component or a page takes the semantic role instead.
+        report('palette-token', token);
         reportedTokens.add(token);
       } else if (!name.startsWith('--ods-')) {
         if (!context.localCustomProperties.has(name)) {
           report('foreign-property', token);
           reportedTokens.add(token);
         }
-      } else if (context.knownTokens && !context.knownTokens.has(name)) {
+      } else if (context.knownTokens && !context.knownTokens.has(name) && !ODS_COMPONENT_VARIABLES.has(name)) {
         report('unknown-token', token);
         reportedTokens.add(token);
       }
     }
   }
+
+  checkColorRole({ tokens, property, report });
 
   let rawReported = false;
   const reportRaw = (token) => {
@@ -286,16 +337,21 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
           continue;
         }
         reportRaw(token);
+      } else if (token.kind === 'ident' && isRawKeyword(property, token.name)) {
+        reportRaw(token);
       }
     }
   }
 
   if (typography) {
     const significant = tokens.filter((token) => token.kind !== 'string' && !reportedTokens.has(token));
+    // A layout variable stands for a font size or a line height only when its name says so.
+    const namesTypography = (name) => (typography === 'font-size' || typography === 'line-height') && name.includes(typography);
     const isLayoutVariable =
       significant.length === 1 &&
       significant[0].kind === 'nsvar' &&
-      context.layoutNamespaces.has(significant[0].namespace);
+      context.layoutNamespaces.has(significant[0].namespace) &&
+      namesTypography(significant[0].name);
     if (significant.length > 0 && !isLayoutVariable) {
       report('typography', null, value.trim());
     }
@@ -304,9 +360,32 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
   return violations;
 }
 
+/** A semantic colour token must belong to the role family its property paints (content, surface, border...). */
+function checkColorRole({ tokens, property, report }) {
+  const rule = COLOR_ROLES_BY_PROPERTY.find((candidate) => candidate.test(property));
+  if (!rule) {
+    return;
+  }
+  for (const token of tokens) {
+    if (token.kind !== 'var' || !token.name.startsWith(SEMANTIC_COLOR_PREFIX)) {
+      continue;
+    }
+    const role = token.name.slice(SEMANTIC_COLOR_PREFIX.length);
+    if (!rule.roles.some((prefix) => role.startsWith(prefix))) {
+      report('color-role', token, `${token.name} is not ${rule.label}`);
+    }
+  }
+}
+
 function isNumberAllowed(token, property, calcHoldsToken) {
   if (token.functions.some((name) => NUMERIC_EXEMPT_FUNCTIONS.has(name))) {
     return true;
+  }
+  if (ANGLE_UNITS.has(token.unit)) {
+    return true;
+  }
+  if (property === 'opacity') {
+    return token.unit === '' && (token.number === 0 || token.number === 1);
   }
   if (token.number === 0 || PERCENT_OR_VIEWPORT_UNITS.has(token.unit)) {
     return true;
@@ -314,11 +393,12 @@ function isNumberAllowed(token, property, calcHoldsToken) {
   if (token.unit === '' && calcHoldsToken(token)) {
     return true;
   }
+  if (property === 'flex') {
+    // The grow and shrink factors of the flex shorthand are unitless; its basis is a length.
+    return token.unit === '';
+  }
   if (property.startsWith('grid-template') && token.isFirstRepeatArgument) {
     return token.unit === '' && Number.isInteger(token.number) && token.number > 0;
-  }
-  if (property === 'opacity') {
-    return token.unit === '' && (token.number === 0 || token.number === 1);
   }
   if (property === 'z-index') {
     return token.unit === '' && [0, 1, -1].includes(token.number);
@@ -326,12 +406,23 @@ function isNumberAllowed(token, property, calcHoldsToken) {
   return false;
 }
 
-/** Media query parameters: px, rem, em and bare numbers are raw values. */
-function checkMediaParameters({ params, file, line }) {
+/** Keywords that stand for a raw size: the thin, medium and thick widths, and a font weight by name. */
+function isRawKeyword(property, name) {
+  if (property === 'font-weight') {
+    return !FONT_WEIGHT_ALLOWED_KEYWORDS.has(name);
+  }
+  return /^(border|outline)/.test(property) && WIDTH_KEYWORDS.has(name);
+}
+
+/** Media and container query parameters: px, rem, em and bare numbers are raw values. */
+function checkMediaParameters({ params, file, line, context }) {
   const violations = [];
   const { tokens } = tokenize(params);
   for (const token of tokens) {
-    if (token.kind === 'number' && token.number !== 0 && !PERCENT_OR_VIEWPORT_UNITS.has(token.unit)) {
+    // A Sass variable hides its value from this check: only the ODS breakpoint variables are read here.
+    const hidesValue = token.kind === 'svar' || (token.kind === 'nsvar' && !context.allowedNamespaces.has(token.namespace));
+    const isRawNumber = token.kind === 'number' && token.number !== 0 && !PERCENT_OR_VIEWPORT_UNITS.has(token.unit);
+    if (hidesValue || isRawNumber) {
       violations.push({ file, line: lineOf(params, line, token.start), rule: 'raw-value', value: token.text });
     }
   }
@@ -392,33 +483,42 @@ export function checkStylesheet(source, file, knownTokens) {
 
   const violations = [];
   for (const decl of declarations) {
-    const property = decl.prop.toLowerCase();
+    const name = decl.prop.toLowerCase();
+    // A vendor-prefixed form of a property is checked as the property itself.
+    const property = name.replace(VENDOR_PREFIX, '');
     // The value starts after the property and the separator, which may span lines.
     const line = (decl.source?.start?.line ?? 1) + countNewlines(decl.raws.between ?? '');
     const base = { value: decl.value, file, line, context };
 
-    if (property.startsWith('--')) {
-      // A custom property the file consumes through a foreign name is checked as a padding.
-      violations.push(
-        ...checkValue({ ...base, property, raw: referencedCustomProperties.has(property), typography: false }),
-      );
-    } else if (property.startsWith('$')) {
-      violations.push(...checkValue({ ...base, property, raw: !isLayoutFile, typography: false }));
+    if (name.startsWith('--')) {
+      // A local --ods-* property names a token or a component value: its raw values are always reported,
+      // and a v20 token cannot be redefined. Any other custom property is checked where the file consumes it.
+      if (V20_TOKEN_NAME.test(name) && knownTokens?.has(name)) {
+        // The redefinition is the one report for the declaration: its value is not checked again.
+        violations.push({ file, line, rule: 'token-redefinition', value: decl.prop });
+        continue;
+      }
+      const raw = name.startsWith('--ods-') || referencedCustomProperties.has(name);
+      violations.push(...checkValue({ ...base, property: name, raw, typography: null }));
+    } else if (name.startsWith('$')) {
+      // The layout module declares the source measures, and nothing else may hold a raw value.
+      const isSourceMeasure = isLayoutFile && SOURCE_MEASURES.has(name.slice(1));
+      violations.push(...checkValue({ ...base, property, raw: !isSourceMeasure, typography: null }));
     } else {
       violations.push(
         ...checkValue({
           ...base,
           property,
           raw: isRawProperty(property),
-          typography: TYPOGRAPHY_PROPERTIES.has(property),
+          typography: TYPOGRAPHY_PROPERTIES.has(property) ? property : null,
         }),
       );
     }
   }
 
-  root.walkAtRules('media', (rule) => {
+  root.walkAtRules(/^(media|container)$/, (rule) => {
     const line = (rule.source?.start?.line ?? 1) + countNewlines(rule.raws.afterName ?? '');
-    violations.push(...checkMediaParameters({ params: rule.params, file, line }));
+    violations.push(...checkMediaParameters({ params: rule.params, file, line, context }));
   });
 
   return violations.sort((a, b) => a.line - b.line);
@@ -444,24 +544,45 @@ export function loadKnownTokens(themeDirectory = THEME_DIRECTORY) {
   return names;
 }
 
-async function main(patterns) {
-  const knownTokens = loadKnownTokens();
+/**
+ * Checks the stylesheets matched by the patterns. The rules that need the v20 token names
+ * (unknown-token, token-redefinition) run only when the theme build exists: without it they are
+ * skipped with one warning, or the call fails when requireTokens is set.
+ *
+ * @returns {Promise<{ files: number, violations: { file: string, line: number, rule: string, value: string }[] }>}
+ */
+export async function checkFiles(patterns, { requireTokens = false, themeDirectory = THEME_DIRECTORY, warn = console.warn } = {}) {
+  const themeBuilt = existsSync(join(themeDirectory, 'light.tokens.json')) && existsSync(join(themeDirectory, 'light.css'));
+  if (!themeBuilt && requireTokens) {
+    loadKnownTokens(themeDirectory);
+  }
+  if (!themeBuilt) {
+    warn(`check-tokens: warning: no theme build in ${themeDirectory}, unknown-token and token-redefinition are skipped (run "pnpm --filter @ovhcloud/ods-themes run build:prod")`);
+  }
+  const knownTokens = themeBuilt ? loadKnownTokens(themeDirectory) : undefined;
+
   const matches = await Promise.all(patterns.map((pattern) => glob(pattern, { nodir: true })));
   const files = [...new Set(matches.flat())].sort();
-  if (files.length === 0) {
-    console.log('check-tokens: 0 stylesheet checked');
-  }
-
-  let count = 0;
+  const violations = [];
   for (const file of files) {
     const source = await readFile(file, 'utf8');
-    for (const violation of checkStylesheet(source, file, knownTokens)) {
-      console.log(`${violation.file}:${violation.line} ${violation.rule} ${violation.value}`);
-      count += 1;
-    }
+    violations.push(...checkStylesheet(source, file, knownTokens));
   }
-  if (count > 0) {
-    console.error(`✗ ${count} token violation(s) in ${files.length} stylesheet(s)`);
+  return { files: files.length, violations };
+}
+
+async function main(args) {
+  const requireTokens = args.includes('--require-tokens');
+  const patterns = args.filter((arg) => arg !== '--require-tokens');
+  const { files, violations } = await checkFiles(patterns, { requireTokens });
+  if (files === 0) {
+    console.log('check-tokens: 0 stylesheet checked');
+  }
+  for (const violation of violations) {
+    console.log(`${violation.file}:${violation.line} ${violation.rule} ${violation.value}`);
+  }
+  if (violations.length > 0) {
+    console.error(`✗ ${violations.length} token violation(s) in ${files} stylesheet(s)`);
     process.exitCode = 1;
   }
 }

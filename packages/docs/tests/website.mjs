@@ -1,7 +1,44 @@
 // Website pages: the Website section of the sidebar (its Components and Recipes galleries and
 // their pages), the routes of its entries, the ⌘K palette group, and the existing component and
 // recipe lists that must not pick up a website page.
+import { mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { makeChecker } from './helpers.mjs';
+
+const SCREENS = fileURLToPath(new URL('./.screens/website/', import.meta.url));
+
+// WCAG 2.x contrast ratio of two computed colours ("rgb(r, g, b)" or "rgb(r g b / a)").
+const channels = (value) => value.match(/rgba?\(([^)]+)\)/)[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+const luminance = (value) => {
+  const [r, g, b] = channels(value).slice(0, 3).map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+// The title of the hero preview, its colour, and the colours of the surface it sits on: the two stops of a
+// gradient band, or the background of the nearest ancestor that paints one.
+const heroTitleAndSurfaces = () => {
+  const title = document.querySelector('[class*="website-preview"] [class*="hero__title"]');
+  if (!title) {
+    return null;
+  }
+  const surfaces = [];
+  for (let el = title; el && el !== document.body && !surfaces.length; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    if (style.backgroundImage.includes('gradient')) {
+      surfaces.push(...(style.backgroundImage.match(/rgba?\([^)]*\)/g) ?? []));
+    } else if (style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.backgroundColor !== 'transparent') {
+      surfaces.push(style.backgroundColor);
+    }
+  }
+  return { color: getComputedStyle(title).color, surfaces };
+};
 
 async function suite(browser, { base, version }) {
   const results = [];
@@ -253,6 +290,90 @@ async function suite(browser, { base, version }) {
     const links = await page.locator('a[href*="/website/"]').count();
     if (links) {
       throw new Error(`${links} link(s) to a website page`);
+    }
+  });
+
+  // Brand and colour scheme, set the way the docs' controls store them (localStorage), then each recipe
+  // page: no page error, a screenshot of its preview, and the hero title readable on every variant's surface.
+  const THEMES = [['blue-jeans', 'light'], ['blue-jeans', 'dark'], ['default', 'light'], ['default', 'dark'], ['white-label', 'light'], ['white-label', 'dark']];
+  const RECIPES = ['hero', 'faq', 'text-media'];
+  mkdirSync(SCREENS, { recursive: true });
+  // A taller viewport than the default one, so that a tall hero is captured whole.
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  for (const [brand, mode] of THEMES) {
+    await check(`the recipe pages render in ${brand} ${mode}: no page error, the hero title keeps 4.5:1 on each variant`, async () => {
+      await page.goto(`${root}/`, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(([b, m]) => {
+        localStorage.setItem('ods-doc-brand', b);
+        localStorage.setItem('ods-doc-theme', JSON.stringify(m));
+      }, [brand, mode]);
+      const errorsBefore = pageErrors.length;
+      const problems = [];
+      for (const recipe of RECIPES) {
+        await page.goto(`${root}/website/recipes/${recipe}`, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, mode === 'dark', { timeout: 15000 });
+        const preview = page.locator('[class*="website-preview"]').first();
+        await preview.waitFor({ timeout: 15000 });
+        await page.waitForTimeout(300);
+        await preview.screenshot({ path: `${SCREENS}${recipe}-${brand}-${mode}.png` });
+        if (recipe === 'hero') {
+          for (const name of ['Split', 'Card', 'Search']) {
+            if (name !== 'Split') {
+              await variantTabs.filter({ hasText: name }).click();
+              await page.waitForTimeout(200);
+            }
+            const { color, surfaces } = await page.evaluate(heroTitleAndSurfaces);
+            const ratios = surfaces.map((surface) => contrast(color, surface));
+            if (!ratios.length || ratios.some((ratio) => ratio < 4.5)) {
+              problems.push(`${name}: ${ratios.map((ratio) => ratio.toFixed(2)).join(', ') || 'no surface'}`);
+            }
+          }
+        }
+      }
+      if (pageErrors.length !== errorsBefore) {
+        problems.push(`${pageErrors.length - errorsBefore} pageerror(s)`);
+      }
+      if (problems.length) {
+        throw new Error(problems.join('; '));
+      }
+    });
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+
+  await check('no website page or variant scrolls sideways at 360px', async () => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const overflow = [];
+    for (const path of ['/website/components', '/website/recipes', '/website/components/rich-text', '/website/recipes/faq', '/website/recipes/hero', '/website/recipes/text-media']) {
+      await page.goto(`${root}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[class*="website-"]').first().waitFor({ timeout: 15000 });
+      const states = Math.max(1, await variantTabs.count());
+      for (let i = 0; i < states; i++) {
+        if (await variantTabs.count()) {
+          await variantTabs.nth(i).click();
+          await page.waitForTimeout(200);
+        }
+        const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+        if (!fits) {
+          overflow.push(`${path} (variant ${i + 1})`);
+        }
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+    if (overflow.length) {
+      throw new Error(`scrolls sideways: ${overflow.join(', ')}`);
+    }
+  });
+
+  await check('the built site serves the website recipes llms document, and the Markdown link of Hero points to it', async () => {
+    const res = await page.request.get(`${root}/llms/website-recipes.txt`);
+    const body = res.ok() ? await res.text() : '';
+    if (!body.includes('## Hero') || !/^- search: /m.test(body)) {
+      throw new Error(`status ${res.status()}, ${body.length} characters, no Hero search line`);
+    }
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    const href = await page.locator('[data-testid="view-as-markdown"]').getAttribute('href');
+    if (!href?.endsWith('/llms/website-recipes.txt')) {
+      throw new Error(`Markdown link is ${href}`);
     }
   });
 

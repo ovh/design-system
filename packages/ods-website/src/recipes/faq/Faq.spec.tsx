@@ -47,15 +47,52 @@ describe('Faq', () => {
       expect(onToggle).toHaveBeenLastCalledWith('a', false);
     });
 
-    it('puts the given attributes on the details of an item', () => {
+    it('puts the data attributes and the extra attributes of an item on its details', () => {
       const { container } = render(
         <Faq
-          items={[{ ...items[0], attributes: { 'data-aiwf-resolved': 'true' } }]}
+          items={[{ ...items[0], className: 'custom', 'data-aiwf-resolved': 'true', lang: 'fr' }]}
           title="Questions"
         />,
       );
 
-      expect(container.querySelector('details')).toHaveAttribute('data-aiwf-resolved', 'true');
+      const details = container.querySelector('details');
+      expect(details).toHaveAttribute('data-aiwf-resolved', 'true');
+      expect(details).toHaveAttribute('lang', 'fr');
+      expect(details).toHaveClass('custom');
+    });
+
+    it('keeps the id of an item out of the HTML id of its details', () => {
+      const { container } = render(<Faq items={[items[0]]} title="Questions" />);
+
+      expect(container.querySelector('details')).not.toHaveAttribute('id');
+    });
+
+    it('does not call onToggle for the toggle a browser fires when an item rendered open is inserted', () => {
+      const onToggle = vi.fn();
+      const { container } = render(<Faq items={[{ ...items[0], open: true }]} onToggle={onToggle} title="Questions" />);
+      const details = container.querySelector('details') as HTMLDetailsElement;
+
+      fireEvent(details, new Event('toggle'));
+      expect(onToggle).not.toHaveBeenCalled();
+
+      details.open = false;
+      fireEvent(details, new Event('toggle'));
+      expect(onToggle).toHaveBeenLastCalledWith('a', false);
+
+      details.open = true;
+      fireEvent(details, new Event('toggle'));
+      expect(onToggle).toHaveBeenLastCalledWith('a', true);
+      expect(onToggle).toHaveBeenCalledTimes(2);
+    });
+
+    it('calls onToggle for the first toggle of an item rendered closed', () => {
+      const onToggle = vi.fn();
+      const { container } = render(<Faq items={[items[0]]} onToggle={onToggle} title="Questions" />);
+      const details = container.querySelector('details') as HTMLDetailsElement;
+
+      details.open = true;
+      fireEvent(details, new Event('toggle'));
+      expect(onToggle).toHaveBeenCalledWith('a', true);
     });
 
     it('renders every answer of the plain example in the static HTML, without JavaScript', () => {

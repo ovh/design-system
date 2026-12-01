@@ -22,6 +22,7 @@ The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero
 - Pass the tracking and CMS editing attributes in the action or the media object, for example `data-tc-clic` on an action or `data-dam-id` on the media.
 - Pass `inputName` and `searchLabel` in the language of the page, and point `action` at the URL that answers the query. `searchLabel` names the field for assistive technology and is not shown: pass `searchPlaceholder` too, since the placeholder is the only text that tells a sighted reader what the field is for.
 - Keep the feature checklist to short items, three or four at most.
+- Leave the media's `loading` alone: a hero sits above the fold, so its media loads eagerly. Pass `loading: 'lazy'` in the media object only for an image that is not visible on first render.
 
 ### Don't
 
@@ -40,6 +41,7 @@ The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero
 - The primary call to action is a filled button in `--ods-semantic-color-content-on-brand-solid` (white in the blue themes) with its label in `--ods-semantic-color-surface-brand`, and the secondary one is outlined in the on-brand solid colour, as in the source's band. The design system's brand emphasis would not show on a brand surface. The focus ring takes the on-brand solid colour too, so that it stands out from the band in every theme.
 - The side gutter of the band, the card and the search card is `--ods-semantic-size-space-gap-group` (16px), not the 8px inset token: at phone width the text touched the edge of the band. The padding of the card body and of the search card's body and form changed on both axes: the block padding moved from the 8px inset token to the same 16px group token as the inline padding.
 - The search form uses the design system's input and button in place of the source's custom input, its red button and its icon-only mobile state. The source's corner notches and hatching image are dropped.
+- The search input keeps the text type rather than `type="search"`: the design system's input adds its own submit button with a magnifying glass for that type, which would be a second submit control beside the form's button.
 - The source's kimsufi custom primitives are replaced by the design system's components and the recipe's own link renderer.
 - The source's domain-order navigation (`window.location`) is dropped: the form's `action` and the optional `onSearch` replace it.
 - The source's tracking hooks and default texts and images are not built in: they are passed through the action and media objects and as props.

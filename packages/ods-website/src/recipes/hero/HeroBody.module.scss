@@ -10,6 +10,7 @@
   }
 
   text-wrap: balance;
+  overflow-wrap: anywhere;
   color: var(--ods-semantic-color-content-on-brand-solid);
 }
 
@@ -17,11 +18,13 @@
   align-self: stretch;
   border-block-end: var(--ods-semantic-border-thickness) solid currentcolor;
   padding-block-end: var(--ods-semantic-size-space-gap-inline);
+  overflow-wrap: anywhere;
   color: var(--ods-semantic-color-content-on-brand-solid);
   font-weight: var(--ods-semantic-font-weight-bold);
 }
 
 .hero__description.hero__description {
+  overflow-wrap: anywhere;
   color: var(--ods-semantic-color-content-on-brand-solid);
 }
 
@@ -37,6 +40,8 @@
     display: flex;
     gap: var(--ods-semantic-size-space-gap-inline);
     align-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--ods-semantic-color-content-on-brand-solid);
     font-weight: var(--ods-semantic-font-weight-bold);
   }

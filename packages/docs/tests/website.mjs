@@ -364,6 +364,49 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  await check('no unbroken 60-character word makes a website entry scroll sideways at 360px', async () => {
+    // A long URL or domain in a title, a paragraph, a question or an answer must wrap, not widen the page.
+    const LONG_WORD = 'x'.repeat(60);
+    await page.setViewportSize({ width: 360, height: 800 });
+    const overflow = [];
+    for (const path of ['/website/components/rich-text', '/website/recipes/faq', '/website/recipes/hero', '/website/recipes/text-media']) {
+      await page.goto(`${root}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[class*="website-preview"]').first().waitFor({ timeout: 15000 });
+      const states = Math.max(1, await variantTabs.count());
+      for (let i = 0; i < states; i++) {
+        if (await variantTabs.count()) {
+          await variantTabs.nth(i).click();
+          await page.waitForTimeout(200);
+        }
+        // Every text node of the preview's headings, paragraphs and question summaries becomes the long word.
+        await page.evaluate((word) => {
+          const preview = document.querySelector('[class*="website-preview"]');
+          for (const element of preview.querySelectorAll('h1, h2, h3, h4, h5, h6, p, summary')) {
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              if (node.textContent.trim()) {
+                node.textContent = word;
+              }
+            }
+          }
+        }, LONG_WORD);
+        // The docs shell clips the page, so the page's own scrollWidth stays at the viewport width while the
+        // content overflows: the preview box must hold its content, and the page must not scroll sideways.
+        const fits = await page.evaluate(() => {
+          const preview = document.querySelector('[class*="website-preview"]');
+          return preview.scrollWidth <= preview.clientWidth + 1 && document.documentElement.scrollWidth <= window.innerWidth;
+        });
+        if (!fits) {
+          overflow.push(`${path} (variant ${i + 1})`);
+        }
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+    if (overflow.length) {
+      throw new Error(`overflows its preview with a long word: ${overflow.join(', ')}`);
+    }
+  });
+
   await check('the built site serves the website recipes llms document, and the Markdown link of Hero points to it', async () => {
     const res = await page.request.get(`${root}/llms/website-recipes.txt`);
     const body = res.ok() ? await res.text() : '';

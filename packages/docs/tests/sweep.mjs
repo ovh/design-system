@@ -19,6 +19,14 @@ const RECIPES = readdirSync(resolve(dirname(fileURLToPath(import.meta.url)), '..
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
   .sort();
+const WEBSITE_COMPONENTS = readdirSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../ods-website/src/components'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort();
+const WEBSITE_RECIPES = readdirSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../ods-website/src/recipes'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort();
 
 async function suite(browser, { base, version }) {
   const routes = [
@@ -29,6 +37,8 @@ async function suite(browser, { base, version }) {
     ...RECIPES.map((r) => `/recipes/${r}`),
     ...COMPONENTS.flatMap((c) => [`/components/${c}`, `/components/${c}/technical`, `/components/${c}/examples`]),
     '/components/icon/gallery',
+    '/website/components', ...WEBSITE_COMPONENTS.map((c) => `/website/components/${c}`),
+    '/website/recipes', ...WEBSITE_RECIPES.map((r) => `/website/recipes/${r}`),
     '/tools/sandbox', '/tools/theme-generator',
   ];
   const results = [];

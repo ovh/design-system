@@ -1,4 +1,5 @@
 import odsRecipeJson from '@ovhcloud/ods-recipes/json';
+import odsWebsiteJson from '@ovhcloud/ods-website/json';
 import { ICON_NAME } from '../../../ods-react/src/components/icon/src';
 
 /* Navigation model of the docs app — the single source the sidebar tree, the
@@ -57,7 +58,7 @@ interface NavPage {
      Helpers lists read better as plain names in the sidebar. */
   iconInTree?: false;
   id: string;
-  kind: 'component' | 'guide' | 'helper' | 'recipe' | 'tool';
+  kind: 'component' | 'guide' | 'helper' | 'recipe' | 'tool' | 'website-component' | 'website-recipe';
   path: string;
   stories?: StoriesLoader;
   title: string;
@@ -229,6 +230,12 @@ const COMPONENT_PAGES: [key: string, title: string, badge?: Badge][] = [
 const RECIPE_PAGES = ((odsRecipeJson.list?.components ?? []) as string[])
   .map((key): [string, string] => [key, (odsRecipeJson.component as Record<string, { name: string }>)[key].name]);
 
+/* One page per website component and recipe of @ovhcloud/ods-website: [key, title]. */
+const WEBSITE_COMPONENT_PAGES = ((odsWebsiteJson.list?.components ?? []) as string[])
+  .map((key): [string, string] => [key, (odsWebsiteJson.component as Record<string, { name: string }>)[key].name]);
+const WEBSITE_RECIPE_PAGES = ((odsWebsiteJson.list?.recipes ?? []) as string[])
+  .map((key): [string, string] => [key, (odsWebsiteJson.recipe as Record<string, { name: string }>)[key].name]);
+
 /* API reference — its own tree; Components and Helpers sit at the top level. */
 const REFERENCE_NAV: (NavSection | NavPage)[] = [
   {
@@ -267,6 +274,43 @@ const REFERENCE_NAV: (NavSection | NavPage)[] = [
         path: `/recipes/${key}`,
         title,
       })),
+    ],
+  },
+  {
+    icon: ICON_NAME.globe,
+    id: 'website',
+    title: 'Website',
+    children: [
+      {
+        id: 'website-components',
+        title: 'Components',
+        children: [
+          { gallery: true, icon: ICON_NAME.grid, id: 'website/components', kind: 'website-component', path: '/website/components', title: 'Website Component Gallery' },
+          ...WEBSITE_COMPONENT_PAGES.map(([key, title]): NavPage => ({
+            icon: ICON_NAME.file,
+            iconInTree: false,
+            id: `website/components/${key}`,
+            kind: 'website-component',
+            path: `/website/components/${key}`,
+            title,
+          })),
+        ],
+      },
+      {
+        id: 'website-recipes',
+        title: 'Recipes',
+        children: [
+          { gallery: true, icon: ICON_NAME.grid, id: 'website/recipes', kind: 'website-recipe', path: '/website/recipes', title: 'Website Recipe Gallery' },
+          ...WEBSITE_RECIPE_PAGES.map(([key, title]): NavPage => ({
+            icon: ICON_NAME.file,
+            iconInTree: false,
+            id: `website/recipes/${key}`,
+            kind: 'website-recipe',
+            path: `/website/recipes/${key}`,
+            title,
+          })),
+        ],
+      },
     ],
   },
   {

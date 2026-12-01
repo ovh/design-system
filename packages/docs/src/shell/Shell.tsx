@@ -297,7 +297,7 @@ const Shell = ({ preload }: { preload: (path: string) => Promise<unknown> }) => 
   const currentPage = pageOf(location.pathname);
   // Doc pages center their content column: the topbar follows it.
   const isDocPage = currentPage?.kind === 'component' || currentPage?.kind === 'guide' || currentPage?.kind === 'helper'
-    || (currentPage?.kind === 'recipe' && !currentPage.gallery);
+    || ((currentPage?.kind === 'recipe' || currentPage?.kind === 'website-component' || currentPage?.kind === 'website-recipe') && !currentPage.gallery);
   // The Welcome page leads with its own layout and h1: its topbar keeps the actions only. Narrow
   // screens keep the whole topbar, which holds the navigation drawer button; until hydrated it
   // renders the title too, and shell.css hides it on wide screens.

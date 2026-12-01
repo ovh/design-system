@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
@@ -245,24 +246,25 @@ describe('token mapping: data (WP5)', () => {
     assert.ok(resolveTokenMapping(mapping).tokens['--ods-button-text-color-primary-ghost']);
   });
 
-  it('renames the Tailwind keys of the v19 guide to the documented v20 ones', () => {
-    // The v20 guide documents no colour key for the v19 ones: kept with no target, their utilities are marked.
+  it('renames the Tailwind keys of the v19 guide to the keys of the v20 preset', () => {
+    // A v19 colour has one v20 token per role, and one key serves every colour utility; v20 has no
+    // 2px radius: kept with no target, their utilities are marked.
     assert.equal(mapping.tailwindKeys['ods-color-primary-500'], null);
     assert.equal(mapping.tailwindKeys['ods-color-success-500'], null);
-    assert.equal(mapping.tailwindKeys['ods-border-radius-lg'], null);
+    assert.equal(mapping.tailwindKeys['ods-border-radius-lg'], 'ods-pill');
     assert.equal(mapping.tailwindKeys['ods-border-radius-sm'], 'ods-control');
     assert.equal(mapping.tailwindKeys['ods-border-radius-md'], 'ods-container');
     assert.equal(mapping.tailwindKeys['ods-font-family-default'], 'ods-body');
     assert.equal(mapping.tailwindKeys['ods-border-radius-xs'], null);
   });
 
-  it('finds the v20 Tailwind keys of its renames in the Tailwind guide, which the build reads them from', () => {
-    // The build takes the first borderRadius, colors and fontFamily blocks of the guide's v3 example:
-    // a key dropped there turns its rename into a marker at the next build.
-    const guide = readFileSync(new URL('../../docs/src/content/guides/tailwind.mdx', import.meta.url), 'utf8');
-    const block = (section) => new RegExp(`${section}\\s*:\\s*\\{([^}]*)\\}`).exec(guide)?.[1] ?? '';
-    for (const [section, key] of [['borderRadius', 'ods-control'], ['borderRadius', 'ods-container'], ['fontFamily', 'ods-body']]) {
-      assert.match(block(section), new RegExp(`'${key}'\\s*:\\s*'var\\(`), `${key} is no longer in the first ${section} block of the guide`);
+  it('finds every v20 Tailwind key it renames to in the ODS preset', () => {
+    // A key renamed in the preset passes the Tailwind tests: this one fails until the mapping is rebuilt.
+    const preset = createRequire(import.meta.url)('../../tailwind/ods-tailwind.preset.cjs').theme.extend;
+    const targets = Object.entries(mapping.tailwindKeys).filter(([, to]) => to);
+    assert.ok(targets.length);
+    for (const [key, to] of targets) {
+      assert.ok(['borderRadius', 'colors', 'fontFamily'].some((section) => preset[section]?.[to]), `${key} → ${to} is not in packages/tailwind/ods-tailwind.preset.cjs`);
     }
   });
 

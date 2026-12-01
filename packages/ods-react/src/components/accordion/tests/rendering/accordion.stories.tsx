@@ -25,19 +25,6 @@ export const borderRole = () => (
   </div>
 );
 
-export const customStyle = () => (
-  <Accordion data-testid="custom-style" style={{ height: '42px' }}>
-    <AccordionItem value="1">
-      <AccordionTrigger>
-        My content
-      </AccordionTrigger>
-      <AccordionContent>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-      </AccordionContent>
-    </AccordionItem>
-  </Accordion>
-);
-
 const EmphasisAccordion = ({ emphasis, multiple }: { emphasis?: AccordionEmphasis, multiple: boolean }) => {
   const prefix = `${emphasis ?? 'none'}-${multiple ? 'multiple' : 'single'}`;
 
@@ -95,15 +82,3 @@ export const emphases = () => (
   </div>
 );
 
-export const render = () => (
-  <Accordion data-testid="render">
-    <AccordionItem value="1">
-      <AccordionTrigger>
-        My content
-      </AccordionTrigger>
-      <AccordionContent>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-      </AccordionContent>
-    </AccordionItem>
-  </Accordion>
-);

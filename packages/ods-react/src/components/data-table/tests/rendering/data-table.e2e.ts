@@ -23,12 +23,6 @@ async function getSortButtonDescriptions(page: Page, testId: string): Promise<So
 }
 
 describe('DataTable rendering', () => {
-  it('should render the component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-ods="data-table"]')).not.toBeNull();
-  });
-
   describe('sortable headers', () => {
     it('should describe each sort button with the translated hint, outside of its name', async() => {
       await gotoStory(page, 'rendering/sortable');

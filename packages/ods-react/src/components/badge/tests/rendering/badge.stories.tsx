@@ -5,20 +5,6 @@ export default {
   title: 'Tests rendering',
 };
 
-export const customStyle = () => (
-  <Badge
-    data-testid="custom-style"
-    style={{ height: '42px' }}>
-    Custom Style
-  </Badge>
-);
-
-export const render = () => (
-  <Badge data-testid="render">
-    Render
-  </Badge>
-);
-
 export const sizes = () => (
   <>
     <Badge data-testid="size-sm" size={ BADGE_SIZE.sm }>SM</Badge>

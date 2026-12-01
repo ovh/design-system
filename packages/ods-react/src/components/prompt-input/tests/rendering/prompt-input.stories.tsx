@@ -1,24 +1,10 @@
 import { type JSX } from 'react';
-import { PromptInput, PromptInputControls, PromptInputFileUploadButton, PromptInputFiles, PromptInputSendButton, PromptInputTextControl } from '../../src';
+import { PromptInput, PromptInputControls, PromptInputFileUploadButton, PromptInputSendButton, PromptInputTextControl } from '../../src';
 
 export default {
   component: PromptInput,
   title: 'Tests rendering',
 };
-
-export const render = (): JSX.Element => (
-  <PromptInput data-testid="render-trigger">
-    <PromptInputFiles>
-      <div>File 1</div>
-      <div>File 2</div>
-    </PromptInputFiles>
-    <PromptInputControls>
-      <PromptInputFileUploadButton />
-      <PromptInputTextControl />
-      <PromptInputSendButton />
-    </PromptInputControls>
-  </PromptInput>
-);
 
 export const sendButtonDisabledNoTextNoFile = (): JSX.Element => (
   <PromptInput>

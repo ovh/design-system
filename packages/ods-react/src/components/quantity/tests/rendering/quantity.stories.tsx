@@ -6,14 +6,6 @@ export default {
   title: 'Tests rendering',
 };
 
-export const CustomStyle = () => (
-  <Quantity style={{ height: '42px' }}>
-    <QuantityControl>
-      <QuantityInput />
-    </QuantityControl>
-  </Quantity>
-);
-
 export const IdFormField = () => (
   <FormField id="form-field-id">
     <FormFieldLabel>
@@ -37,14 +29,6 @@ export const IdSet = () => (
 );
 
 export const IdUnset = () => (
-  <Quantity>
-    <QuantityControl>
-      <QuantityInput />
-    </QuantityControl>
-  </Quantity>
-);
-
-export const Render = () => (
   <Quantity>
     <QuantityControl>
       <QuantityInput />

@@ -33,14 +33,6 @@ export const ClearableValue = () => (
   </Datepicker>
 );
 
-export const Render = () => (
-  <Datepicker locale='en'>
-    <DatepickerControl />
-
-    <DatepickerContent />
-  </Datepicker>
-);
-
 export const DefaultWidth = () => (
   <>
     <style>{ '.probe-wide { width: 400px; } .probe-full { width: 100%; }' }</style>

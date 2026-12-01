@@ -1,4 +1,4 @@
-import { Modal, ModalBody, ModalContent, ModalTrigger } from '../../src';
+import { Modal, ModalBody, ModalContent } from '../../src';
 
 export default {
   component: Modal,
@@ -9,19 +9,6 @@ export const overlayShadow = () => (
   <Modal open>
     <ModalContent data-testid="overlay-shadow">
       <ModalBody>Content</ModalBody>
-    </ModalContent>
-  </Modal>
-);
-
-export const render = () => (
-  <Modal>
-    <ModalTrigger data-testid="render">
-      Trigger
-    </ModalTrigger>
-    <ModalContent>
-      <ModalBody>
-        Content
-      </ModalBody>
     </ModalContent>
   </Modal>
 );

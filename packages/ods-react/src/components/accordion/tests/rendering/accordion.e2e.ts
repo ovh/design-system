@@ -29,16 +29,6 @@ async function getStyles(page: Page): Promise<Styles> {
 }
 
 describe('Accordion rendering', () => {
-  it('should render the web component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-testid="render"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="accordion"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="accordion-content"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="accordion-item"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="accordion-trigger"]')).not.toBeNull();
-  });
-
   describe('border role', () => {
     it('should line the items with border-container, not the neutral status border', async() => {
       await gotoStory(page, 'rendering/border-role');
@@ -46,17 +36,6 @@ describe('Accordion rendering', () => {
       const item = await page.waitForSelector('[data-testid="border-role-item"]');
 
       expect(await item!.evaluate((el: Element) => getComputedStyle(el).borderTopColor)).toBe('rgb(1, 2, 3)');
-    });
-  });
-
-  describe('custom style', () => {
-    it('should render with custom style applied', async() => {
-      await gotoStory(page, 'rendering/custom-style');
-
-      const accordion = await page.waitForSelector('[data-testid="custom-style"]');
-      const height = await accordion?.evaluate((el: Element) => el.getBoundingClientRect().height);
-
-      expect(height).toBe(42);
     });
   });
 

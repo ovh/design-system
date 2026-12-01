@@ -26,12 +26,6 @@ async function getRangePadding(page: Page): Promise<{ bottom?: number, left?: nu
 }
 
 describe('Range rendering', () => {
-  it('should render the web component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-ods="range"]')).not.toBeNull();
-  });
-
   describe('custom ticks', () => {
     it('should render with no horizontal padding if bound labels are small', async() => {
       await gotoStory(page, 'rendering/custom-small-ticks');

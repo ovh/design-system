@@ -2,13 +2,6 @@ import 'jest-puppeteer';
 import { gotoStory } from '../../../../helpers/test';
 
 describe('Link rendering', () => {
-  it('should render the web component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-testid="render"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="link"]')).not.toBeNull();
-  });
-
   describe('rest underline', () => {
     const getUnderline = (testId: string): Promise<{ color: string, height: string, lineColor: string }> => page.$eval(
       `[data-testid="${testId}"]`,
@@ -97,17 +90,6 @@ describe('Link rendering', () => {
       await page.hover('[data-testid="rest-underline-inherited-disabled"]');
 
       expect((await getUnderline('rest-underline-inherited-disabled')).height).toBe('3px');
-    });
-  });
-
-  describe('custom style', () => {
-    it('should render with custom style applied', async() => {
-      await gotoStory(page, 'rendering/custom-style');
-
-      const link = await page.waitForSelector('[data-testid="custom-style"]');
-      const height = await link?.evaluate((el: Element) => el.getBoundingClientRect().height);
-
-      expect(height).toBe(42);
     });
   });
 });

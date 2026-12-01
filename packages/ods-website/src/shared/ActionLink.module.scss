@@ -1,0 +1,17 @@
+@use '@ovhcloud/ods-react/style' as ods;
+
+// A call to action rendered as a link: the ODS button look, on an anchor, so that it works without JavaScript.
+.action-link {
+  @include ods.ods-button;
+  @include ods.ods-button-size('md');
+
+  text-decoration: none;
+}
+
+.action-link--high {
+  @include ods.ods-button-emphasis-high('brand');
+}
+
+.action-link--medium {
+  @include ods.ods-button-emphasis-medium('brand');
+}

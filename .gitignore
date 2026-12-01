@@ -151,3 +151,4 @@ stylelint-report.html
 eslint-report.html
 packages/storybook/
 packages/docs/assets/ods-versions.json
+packages/docs/tests/.screens/

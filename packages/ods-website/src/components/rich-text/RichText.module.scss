@@ -62,9 +62,11 @@
 
     // Once the link flows, its absolutely positioned underline (::after) has no width of its own and
     // draws nothing. The underline is the link's text decoration instead: it follows each line of a
-    // wrapped link, and it thickens on hover and focus as the mixin's line does.
+    // wrapped link, and it thickens on hover and focus as the mixin's line does. The thickness is the mixin's
+    // own custom property, so that an override of the link reaches the links of the text; the border token and
+    // its double are the same values the mixin falls back to.
     text-decoration: underline;
-    text-decoration-thickness: var(--ods-semantic-border-thickness);
+    text-decoration-thickness: var(--ods-link-underline-thickness, var(--ods-semantic-border-thickness));
 
     &::after {
       content: none;
@@ -72,7 +74,7 @@
 
     &:hover,
     &:focus-visible {
-      text-decoration-thickness: calc(var(--ods-semantic-border-thickness) * 2);
+      text-decoration-thickness: var(--ods-link-underline-thickness-hover, calc(var(--ods-semantic-border-thickness) * 2));
     }
   }
 

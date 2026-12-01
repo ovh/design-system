@@ -1,3 +1,4 @@
+import { FormField, FormFieldLabel } from '../../../form-field/src';
 import { Combobox, ComboboxContent, ComboboxControl } from '../../src';
 
 export default {
@@ -28,24 +29,33 @@ const groupedItems = [
 ];
 
 export const Group = () => (
-  <Combobox items={ groupedItems }>
-    <ComboboxControl />
-    <ComboboxContent createPortal={ false } />
-  </Combobox>
+  <FormField>
+    <FormFieldLabel>Fruit</FormFieldLabel>
+    <Combobox items={ groupedItems }>
+      <ComboboxControl />
+      <ComboboxContent createPortal={ false } />
+    </Combobox>
+  </FormField>
 );
 
 export const Multiple = () => (
-  <Combobox
-    items={ items }
-    multiple>
-    <ComboboxControl />
-    <ComboboxContent createPortal={ false } />
-  </Combobox>
+  <FormField>
+    <FormFieldLabel>Fruit</FormFieldLabel>
+    <Combobox
+      items={ items }
+      multiple>
+      <ComboboxControl />
+      <ComboboxContent createPortal={ false } />
+    </Combobox>
+  </FormField>
 );
 
 export const Single = () => (
-  <Combobox items={ items }>
-    <ComboboxControl />
-    <ComboboxContent createPortal={ false } />
-  </Combobox>
+  <FormField>
+    <FormFieldLabel>Fruit</FormFieldLabel>
+    <Combobox items={ items }>
+      <ComboboxControl />
+      <ComboboxContent createPortal={ false } />
+    </Combobox>
+  </FormField>
 );

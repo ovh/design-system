@@ -1,6 +1,6 @@
 import 'jest-puppeteer';
 import { type CDPSession, type Page } from 'puppeteer';
-import { gotoStory } from '../../../../helpers/test';
+import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 async function getVisibleLabel(page: Page, part: string): Promise<string | null> {
   return page.$$eval(`[data-part="${part}"]`, (els) => els.find((el) => !el.closest('[hidden]'))?.getAttribute('aria-label') ?? null);
@@ -96,5 +96,15 @@ describe('Datepicker accessibility', () => {
 
     expect(await getVisibleLabel(page, 'next-trigger')).toBe('Go to next month');
     expect(await getVisibleLabel(page, 'prev-trigger')).toBe('Mois précédent');
+  });
+
+  describe('axe', () => {
+    // The days of the next and previous months stay selectable but are drawn at the disabled
+    // opacity, under the contrast a text needs: a design decision, left out until it is made.
+    it.each(['browser-language', 'french', 'regional-locale', 'overridden-label'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+
+      expect(await getA11yViolations(page, { exclude: ['[data-part="table-cell-trigger"][data-outside-range]'] })).toEqual([]);
+    });
   });
 });

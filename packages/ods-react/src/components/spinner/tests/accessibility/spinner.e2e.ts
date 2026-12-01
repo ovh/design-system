@@ -1,5 +1,5 @@
 import 'jest-puppeteer';
-import { gotoStory } from '../../../../helpers/test';
+import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 describe('Spinner accessibility', () => {
   it('should render with the right role', async() => {
@@ -17,5 +17,13 @@ describe('Spinner accessibility', () => {
     const ariaHidden = await odsSpinner?.evaluate((el: Element) => el.getAttribute('aria-hidden'));
 
     expect(ariaHidden).toBe('true');
+  });
+
+  describe('axe', () => {
+    it.each(['role', 'aria-hidden'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
   });
 });

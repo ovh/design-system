@@ -1,0 +1,48 @@
+@use '@ovhcloud/ods-react/style' as ods;
+
+// The text of a text and media section, shared by every variant: title, badges, description and actions.
+.text-media-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-group);
+  align-items: flex-start;
+}
+
+.text-media-body__title {
+  // The title is the variant's heading: its size is the design system's, its colour the heading one.
+  text-wrap: balance;
+}
+
+.text-media-body__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ods-semantic-size-space-gap-inline);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.text-media-body__description {
+  color: var(--ods-semantic-color-content-text);
+
+  p + p {
+    margin-block-start: var(--ods-semantic-size-space-gap-block);
+  }
+
+  strong {
+    font-weight: var(--ods-semantic-font-weight-bold);
+  }
+
+  a {
+    @include ods.ods-link;
+
+    display: inline;
+    width: auto;
+  }
+}
+
+.text-media-body__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ods-semantic-size-space-gap-inline);
+}

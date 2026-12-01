@@ -4,7 +4,7 @@ slug: ovhcloud-design-system-customize-design-tokens
 category: generic
 type: overview
 version: 20.0.0
-tokens: 5391
+tokens: 5496
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-customize-design-tokens.txt
 ---
 
@@ -383,6 +383,16 @@ The `--ods-semantic-*` tokens are the public surface of the theme: read them in 
 | `--ods-palette-decorative-beta` | `#47fe78` |
 | `--ods-palette-decorative-new` | `#47fffa` |
 | `--ods-palette-decorative-promotion` | `#ccff66` |
+| `--ods-palette-slate-100` | `#e8edf3` |
+| `--ods-palette-slate-200` | `#dde3eb` |
+| `--ods-palette-slate-300` | `#cfd7e2` |
+| `--ods-palette-slate-400` | `#8494a9` |
+| `--ods-palette-slate-50` | `#f1f4f8` |
+| `--ods-palette-slate-500` | `#64748b` |
+| `--ods-palette-slate-600` | `#475569` |
+| `--ods-palette-slate-700` | `#334155` |
+| `--ods-palette-slate-800` | `#131c2b` |
+| `--ods-palette-slate-900` | `#0b1220` |
 | `--ods-palette-white` | `#ffffff` |
 
 ### Opacity

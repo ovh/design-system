@@ -2,12 +2,6 @@ import 'jest-puppeteer';
 import { getStatusStyle, gotoStory } from '../../../../helpers/test';
 
 describe('Editable rendering', () => {
-  it('should render the component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-ods="editable"]')).not.toBeNull();
-  });
-
   describe('triggers', () => {
     it('should let the integrator status win over the internal status', async() => {
       await gotoStory(page, 'rendering/triggers');

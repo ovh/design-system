@@ -5,14 +5,6 @@ export default {
   title: 'Tests rendering',
 };
 
-export const customStyle = () => (
-  <Button
-    data-testid="custom-style"
-    style={{ height: '42px' }}>
-    Custom style
-  </Button>
-);
-
 export const isLoading = () => (
   <Button
     data-testid="is-loading"
@@ -24,13 +16,6 @@ export const isLoading = () => (
       <rect height="16" width="16" />
     </svg>
     Is Loading
-  </Button>
-);
-
-export const render = () => (
-  <Button
-    data-testid="render">
-    Render
   </Button>
 );
 

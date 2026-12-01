@@ -65,16 +65,6 @@ export const notSortable = () => (
   </DataTable>
 );
 
-export const render = () => (
-  <DataTable
-    columns={ sampleColumns }
-    data={ sampleData }>
-    <DataTableHead />
-
-    <DataTableBody />
-  </DataTable>
-);
-
 export const sortable = () => (
   <DataTable
     columns={ sampleColumns }

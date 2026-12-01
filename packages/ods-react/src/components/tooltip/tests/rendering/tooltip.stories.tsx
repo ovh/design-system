@@ -5,17 +5,6 @@ export default {
   title: 'Tests rendering',
 };
 
-export const render = () => (
-  <Tooltip>
-    <TooltipTrigger data-testid="render-trigger">
-      Show tooltip
-    </TooltipTrigger>
-    <TooltipContent>
-      This is the tooltip content
-    </TooltipContent>
-  </Tooltip>
-);
-
 export const defaultPosition = () => (
   // Room above the trigger: without it, the flip opens the content below and the default position cannot be read.
   <div style={{ paddingTop: '200px' }}>

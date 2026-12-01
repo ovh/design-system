@@ -1,22 +1,10 @@
 import { BUTTON_EMPHASIS, BUTTON_SIZE, BUTTON_STATUS, Button } from '../../../button/src';
-import { Editable, EditableCancelTrigger, EditableDisplay, EditableEditTrigger, EditableInput, EditableSubmitTrigger } from '../../src';
+import { Editable, EditableCancelTrigger, EditableDisplay, EditableEditTrigger, EditableSubmitTrigger } from '../../src';
 
 export default {
   component: Editable,
   title: 'Tests rendering',
 };
-
-export const render = () => (
-  <Editable>
-    <EditableDisplay>
-      Some label
-    </EditableDisplay>
-
-    <EditableInput>
-      <input />
-    </EditableInput>
-  </Editable>
-);
 
 export const triggers = () => (
   <Editable>

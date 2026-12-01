@@ -33,11 +33,12 @@ The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero
 
 ## Differences from the source
 
-- The brand band uses the design system's brand palette, a vertical gradient from `--ods-palette-brand-700` to `--ods-palette-brand-500`, in place of the source's blue gradients. The text on it is the on-brand solid content colour, the colour the theme pairs with the brand surface; the palette gradient has no declared content pair of its own.
+- The brand band is a solid `--ods-semantic-color-surface-brand`, in place of the source's blue gradients. The text on it is `--ods-semantic-color-content-on-brand-solid`, the content colour the theme declares for that surface, as on the card and search variants. A vertical gradient between two palette stops has no declared content pair: in the white-label dark theme its stops are near black, and the title measured 1.2:1 on them.
 - The card and the search card use `--ods-semantic-color-surface-brand` in place of the source's solid blue and its three-stop gradients. The text on them is `--ods-semantic-color-content-on-brand-solid`.
 - The title is the design system's `heading-1` preset below the desktop breakpoint, and the display size of the website from the desktop breakpoint up, in place of the source's per-universe sizes and fonts.
 - The source's sr-only `seoTitle` pattern is not reproduced: `headingLevel` sets the level of the one title instead.
-- The primary call to action is a white filled button and the secondary one a white outlined button, on the brand surface, as in the source's band; the design system's brand emphasis would not show on a brand surface.
+- The primary call to action is a filled button in `--ods-semantic-color-content-on-brand-solid` (white in the blue themes) with its label in `--ods-semantic-color-surface-brand`, and the secondary one is outlined in the on-brand solid colour, as in the source's band. The design system's brand emphasis would not show on a brand surface. The focus ring takes the on-brand solid colour too, so that it stands out from the band in every theme.
+- The side gutter of the band, the card and the search card is `--ods-semantic-size-space-gap-group` (16px), not the 8px inset token: at phone width the text touched the edge of the band. The card and search form padding follow the same token.
 - The search form uses the design system's input and button in place of the source's custom input, its red button and its icon-only mobile state. The source's corner notches and hatching image are dropped.
 - The source's kimsufi custom primitives are replaced by the design system's components and the recipe's own link renderer.
 - The source's domain-order navigation (`window.location`) is dropped: the form's `action` and the optional `onSearch` replace it.

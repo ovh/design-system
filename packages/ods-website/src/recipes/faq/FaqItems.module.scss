@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .faq-items__item {
@@ -32,6 +34,7 @@
 
 .faq-items__question {
   flex: 1;
+  min-width: 0;
   text-align: start;
 }
 

@@ -1,6 +1,8 @@
 @use '@ovhcloud/ods-react/style' as ods;
 
 .rich-text {
+  // A long URL or domain wraps inside its column instead of widening the page.
+  overflow-wrap: anywhere;
   color: var(--ods-semantic-color-content-text);
 
   p {

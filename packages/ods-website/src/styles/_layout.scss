@@ -13,6 +13,9 @@ $website-container-max-width-large-screen: 1280px;
 $website-content-max-width: 1320px;
 $website-text-max-width: 760px;
 
+// Aside column beside the main content of a framed FAQ, from the desktop breakpoint (400px in the source).
+$website-aside-width: ods.px-to-rem(400px);
+
 // Source hero title: 54px, with the line height of the source titles.
 $website-display-font-size: ods.px-to-rem(54px);
 $website-display-line-height: 1.15;

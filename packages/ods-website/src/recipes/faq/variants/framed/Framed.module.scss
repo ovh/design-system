@@ -1,0 +1,102 @@
+@use '../../../../styles/layout' as layout;
+
+.framed {
+  @include layout.container;
+
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+}
+
+.framed__title {
+  margin-block-end: var(--ods-semantic-size-space-gap-section);
+  padding-inline: var(--ods-semantic-size-space-gap-group);
+  text-align: center;
+}
+
+.framed__layout {
+  @include layout.from-desktop {
+    flex-direction: row;
+  }
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-section);
+}
+
+.framed__main {
+  @include layout.from-tablet {
+    border-inline: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-container);
+    border-radius: var(--ods-semantic-size-radius-container);
+  }
+
+  flex: 1;
+  border-block: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-container);
+  background-color: var(--ods-semantic-color-surface-raised);
+  padding: var(--ods-semantic-size-space-gap-group);
+  min-width: 0;
+}
+
+.framed__list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.framed__item {
+  border: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-neutral-subtle);
+  padding-inline: var(--ods-semantic-size-space-gap-section);
+
+  & + & {
+    margin-block-start: calc(-1 * var(--ods-semantic-border-thickness));
+  }
+}
+
+.framed__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--ods-semantic-size-space-gap-group);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::marker {
+    display: none;
+  }
+}
+
+.framed__question {
+  flex: 1;
+  text-align: start;
+}
+
+.framed__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--ods-semantic-motion-duration-fast) var(--ods-semantic-motion-easing);
+  margin-inline-start: var(--ods-semantic-size-space-gap-group);
+  color: var(--ods-semantic-color-content-brand);
+}
+
+.framed__item[open] .framed__icon {
+  transform: rotate(180deg);
+}
+
+.framed__answer {
+  padding-block-end: var(--ods-semantic-size-space-gap-group);
+}
+
+.framed__aside {
+  @include layout.from-desktop {
+    padding-inline: 0;
+    width: layout.$website-aside-width;
+  }
+
+  flex-shrink: 0;
+  padding-inline: var(--ods-semantic-size-space-gap-group);
+  width: 100%;
+}

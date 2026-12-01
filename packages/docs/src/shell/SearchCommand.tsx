@@ -15,12 +15,13 @@ import { loadSearchIndex, searchDocs, type SearchHit, tokenize } from './search'
    index, see search.ts) fills the "In the docs" group for everything the
    titles alone can't answer. */
 
-const GROUPS: { heading: string, kind: NavPage['kind'] }[] = [
-  { heading: 'Components', kind: 'component' },
-  { heading: 'Guides', kind: 'guide' },
-  { heading: 'Tools', kind: 'tool' },
-  { heading: 'Recipes', kind: 'recipe' },
-  { heading: 'Helpers', kind: 'helper' },
+const GROUPS: { heading: string, kinds: NavPage['kind'][] }[] = [
+  { heading: 'Components', kinds: ['component'] },
+  { heading: 'Guides', kinds: ['guide'] },
+  { heading: 'Tools', kinds: ['tool'] },
+  { heading: 'Recipes', kinds: ['recipe'] },
+  { heading: 'Website', kinds: ['website-component', 'website-recipe'] },
+  { heading: 'Helpers', kinds: ['helper'] },
 ];
 
 type SearchPage = ReturnType<typeof flattenPages>[number];
@@ -119,11 +120,10 @@ const SearchCommand = () => {
     || [page.title, page.section, page.badge && BADGES[page.badge].label].filter(Boolean).join(' ').toLowerCase().includes(needle);
   const startHere = needle ? [] : START_HERE.map((id) => pages.find((page) => page.id === id)).filter((page): page is SearchPage => !!page);
   const groups = [
-    { heading: 'Start here', items: startHere, kind: 'start' },
-    ...GROUPS.map(({ heading, kind }) => ({
+    { heading: 'Start here', items: startHere },
+    ...GROUPS.map(({ heading, kinds }) => ({
       heading,
-      items: pages.filter((page) => page.kind === kind && pageMatches(page) && !startHere.includes(page)),
-      kind,
+      items: pages.filter((page) => kinds.includes(page.kind) && pageMatches(page) && !startHere.includes(page)),
     })),
   ].filter((group) => group.items.length > 0);
   // A page already listed by title above is not repeated as a content hit,
@@ -148,8 +148,8 @@ const SearchCommand = () => {
           { needle ? `${resultCount} result${resultCount === 1 ? '' : 's'}` : '' }
         </span>
         <CommandList aria-label="Results">
-          { groups.map(({ heading, items, kind }) => (
-            <CommandGroup heading={ heading } key={ kind }>
+          { groups.map(({ heading, items }) => (
+            <CommandGroup heading={ heading } key={ heading }>
               { items.map((page) => {
                 const badge = page.badge ? BADGES[page.badge] : undefined;
                 // the group heading already says it: only deeper trails add context

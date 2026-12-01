@@ -18,6 +18,7 @@
     "@ovhcloud/ods-react": "workspace:*",
     "@ovhcloud/ods-recipes": "workspace:*",
     "@ovhcloud/ods-themes": "workspace:*",
+    "@ovhcloud/ods-website": "workspace:*",
     "@shikijs/langs": "4.3.0",
     "@shikijs/themes": "4.3.0",
     "@storybook/react": "8.6.19",

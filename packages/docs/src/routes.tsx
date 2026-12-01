@@ -13,6 +13,7 @@ import { GuideDoc, preloadGuideDoc } from './pages/GuideDoc';
 import { HelperDoc, preloadHelperDoc } from './pages/HelperDoc';
 import { NotFound } from './pages/NotFound';
 import { RecipesDoc, preloadRecipesDoc } from './pages/RecipesDoc';
+import { WebsiteDoc } from './pages/WebsiteDoc';
 import { decodeSnippet } from './sandbox/shareCode';
 import { ErrorPage } from './shell/ErrorPage';
 import { Shell, type ShellContext } from './shell/Shell';
@@ -125,6 +126,17 @@ const RecipesRoute = () => {
   return <RecipesDoc key={ page.id } page={ page } />;
 };
 
+/* The Website section: /website/<components|recipes> is its gallery, /website/<group>/<key> one entry. */
+const WebsiteRoute = () => {
+  const { group, key } = useParams();
+  const page = flattenPages().find((p) => p.id === (key ? `website/${group}/${key}` : `website/${group}`));
+
+  if (!page) {
+    return <NotFound />;
+  }
+  return <WebsiteDoc key={ page.id } page={ page } />;
+};
+
 const ChangelogRoute = () => (
   <Suspense fallback={ <DocArticle><DocSkeleton variant="guide" /></DocArticle> }>
     <ChangelogPage />
@@ -165,6 +177,8 @@ const routes: RouteObject[] = [
       { element: <GuideRoute />, path: '/guides/:key' },
       { element: <HelperRoute />, path: '/helpers/:key' },
       { element: <RecipesRoute />, path: '/recipes/:key' },
+      { element: <WebsiteRoute />, path: '/website/:group' },
+      { element: <WebsiteRoute />, path: '/website/:group/:key' },
       { element: <ComponentRoute />, path: '/components/:key/:tab?' },
       { element: <SandboxRoute />, path: '/tools/sandbox' },
       {

@@ -128,6 +128,9 @@ importers:
       '@ovhcloud/ods-themes':
         specifier: workspace:*
         version: link:../themes
+      '@ovhcloud/ods-website':
+        specifier: workspace:*
+        version: link:../ods-website
       '@shikijs/langs':
         specifier: 4.3.0
         version: 4.3.0

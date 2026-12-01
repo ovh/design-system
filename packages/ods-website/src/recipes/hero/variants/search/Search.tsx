@@ -44,7 +44,7 @@ const Search = ({
 
           {media && (
             <div className={styles['hero-search__visual']}>
-              <MediaImage {...media} />
+              <MediaImage loading="eager" {...media} />
             </div>
           )}
         </div>

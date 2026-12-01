@@ -37,4 +37,5 @@ Calls to action are real links, so they work with no JavaScript. The text is ser
 - The calls to action are design system buttons on anchors: the primary is the filled look and the secondary the outlined look.
 - The stacked media uses the design system's container radius, in place of the source's pill radius.
 - The source's tracking hooks are not built in: they are passed through the action and media objects.
+- The side gutter of both layouts is 16px (`--ods-semantic-size-space-gap-group`) on every width. The source's section uses the `container` class, which pads 1rem (16px) on each side through its `responsive-container` mixin, so the gutter is the same value; the port keeps it below the tablet breakpoint too, where the source has the same padding.
 - The source's video embed and specs blocks of the baremetal stacked section are not ported.

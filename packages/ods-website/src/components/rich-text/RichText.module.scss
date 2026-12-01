@@ -59,6 +59,21 @@
     // link must flow and wrap like the text around it.
     display: inline;
     width: auto;
+
+    // Once the link flows, its absolutely positioned underline (::after) has no width of its own and
+    // draws nothing. The underline is the link's text decoration instead: it follows each line of a
+    // wrapped link, and it thickens on hover and focus as the mixin's line does.
+    text-decoration: underline;
+    text-decoration-thickness: var(--ods-semantic-border-thickness);
+
+    &::after {
+      content: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-thickness: calc(var(--ods-semantic-border-thickness) * 2);
+    }
   }
 
   table {

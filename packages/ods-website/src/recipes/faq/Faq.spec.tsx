@@ -58,12 +58,14 @@ describe('Faq', () => {
       expect(container.querySelector('details')).toHaveAttribute('data-aiwf-resolved', 'true');
     });
 
-    it('renders every answer in the static HTML, without JavaScript', () => {
-      const html = renderToStaticMarkup(<Faq items={items} title="Questions" variant="plain" />);
+    it('renders every answer of the plain example in the static HTML, without JavaScript', () => {
+      const { items: exampleItems, ...props } = FaqEntry.examples.plain;
+      const html = renderToStaticMarkup(<Faq {...props} items={exampleItems} />);
 
-      expect(html.match(/<details/g)).toHaveLength(2);
-      expect(html).toContain('Answer one');
-      expect(html).toContain('Answer two');
+      expect(html.match(/<details/g)).toHaveLength(exampleItems.length);
+      exampleItems.forEach((item) => {
+        expect(html).toContain(String(item.answer));
+      });
     });
 
     it('renders the title at the given heading level, and the questions one level below', () => {

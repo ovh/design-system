@@ -74,6 +74,14 @@
     },
     "./kimsufi/tokens": {
       "default": "./dist/kimsufi/light.tokens.json"
+    },
+    "./kimsufi-dark/css": {
+      "types": "./src/stylesheet.d.ts",
+      "sass": "./src/kimsufi/dark.scss",
+      "default": "./dist/kimsufi/dark.css"
+    },
+    "./kimsufi-dark/tokens": {
+      "default": "./dist/kimsufi/dark.tokens.json"
     }
   },
   "files": [
@@ -85,7 +93,7 @@
     "build:ci": "npm run build:prod",
     "build:prod": "npm run generate:base64-fonts && sass src:dist --no-source-map --pkg-importer=node && npm run build:css && npm run bake && npm run generate:tokens && npm run check:contrast",
     "bake": "node scripts/bake-themes.js",
-    "check:contrast": "node scripts/check-contrast.js white-label white-label-dark",
+    "check:contrast": "node scripts/check-contrast.js white-label white-label-dark kimsufi kimsufi-dark",
     "build:css": "postcss dist/**/*.css --replace --use autoprefixer --parser postcss-scss --no-map",
     "build:watch": "sass --watch src:dist --no-source-map --pkg-importer=node",
     "clean": "rimraf dist",

@@ -34,6 +34,13 @@ $website-display-line-height: 1.15;
   }
 }
 
+/// Content below the desktop breakpoint.
+@mixin until-desktop {
+  @media not all and (min-width: ods.$ods-breakpoint-desktop) {
+    @content;
+  }
+}
+
 /// Content from the large screen breakpoint up.
 @mixin from-large-screen {
   @media (min-width: ods.$ods-breakpoint-large-screen) {

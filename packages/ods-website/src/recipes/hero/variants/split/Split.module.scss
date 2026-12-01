@@ -9,8 +9,11 @@
     align-items: center;
   }
 
+  @include layout.until-tablet {
+    flex-direction: column;
+  }
+
   display: flex;
-  flex-direction: column;
   gap: var(--ods-semantic-size-space-gap-section);
   // The brand surface and its declared on-brand content colour, the same pair as the card and search variants.
   background-color: var(--ods-semantic-color-surface-brand);
@@ -32,9 +35,12 @@
     order: 0;
   }
 
+  @include layout.until-tablet {
+    order: -1;
+  }
+
   display: flex;
   flex: 1 1 0;
-  order: -1;
   min-width: 0;
 
   img {

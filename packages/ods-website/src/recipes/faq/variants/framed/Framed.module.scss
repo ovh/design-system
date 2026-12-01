@@ -19,8 +19,11 @@
     flex-direction: row;
   }
 
+  @include layout.until-desktop {
+    flex-direction: column;
+  }
+
   display: flex;
-  flex-direction: column;
   gap: var(--ods-semantic-size-space-gap-section);
 }
 
@@ -43,7 +46,10 @@
     width: layout.$website-aside-width;
   }
 
+  @include layout.until-desktop {
+    padding-inline: var(--ods-semantic-size-space-gap-group);
+    width: 100%;
+  }
+
   flex-shrink: 0;
-  padding-inline: var(--ods-semantic-size-space-gap-group);
-  width: 100%;
 }

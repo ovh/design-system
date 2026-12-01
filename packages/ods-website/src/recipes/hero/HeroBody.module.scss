@@ -60,10 +60,20 @@
     --ods-button-background-color-brand-high: var(--ods-semantic-color-surface-control);
     --ods-button-border-color-brand-high: var(--ods-semantic-color-surface-control);
     --ods-button-text-color-brand-high: var(--ods-semantic-color-content-brand);
-    --ods-button-background-color-brand-high-hover: var(--ods-semantic-color-interaction-highlight);
-    --ods-button-border-color-brand-high-hover: var(--ods-semantic-color-interaction-highlight);
-    --ods-button-background-color-brand-high-active: var(--ods-semantic-color-interaction-highlight);
-    --ods-button-border-color-brand-high-active: var(--ods-semantic-color-interaction-highlight);
+    // On hover, active and focus the fill is the brand interaction colour, with the on-brand label: the
+    // highlight colour is dark in the dark themes, where the brand label would not read on it.
+    --ods-button-background-color-brand-high-hover: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-border-color-brand-high-hover: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-background-color-brand-high-active: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-border-color-brand-high-active: var(--ods-semantic-color-interaction-brand-hover);
+
+    // The ODS brand emphasis changes the fill on hover, focus and press but not the label: the label takes the
+    // on-brand content colour there.
+    &:hover,
+    &:focus-visible,
+    &:active {
+      color: var(--ods-semantic-color-content-on-brand-solid);
+    }
   }
 
   .hero__action--secondary {

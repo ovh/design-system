@@ -3,7 +3,7 @@ import { type ComponentMetadataWithSources, type ComponentRecipe, SOURCE, type S
 import langCss from '@shikijs/langs/css';
 import langScss from '@shikijs/langs/scss';
 import langTsx from '@shikijs/langs/tsx';
-import { type ComponentType, memo, useMemo, useState } from 'react';
+import { type ComponentType, type ReactNode, memo, useMemo, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { CARD_STATUS, Card } from '../../../../../ods-react/src/components/card/src';
 import { Code } from '../../../../../ods-react/src/components/code/src';
@@ -52,57 +52,65 @@ const RecipePreview = ({ recipe }: { recipe: Recipe }) => {
   );
 };
 
+/* Source files as tabs, one per file: the entry point first, then by extension. `actions` sits at the
+   end of the tab bar and is shown only when there are files. */
+const SourceTabs = ({ actions, files }: { actions?: ReactNode, files: Record<string, string> }) => {
+  const theme = useCodeTheme();
+
+  const tabs = useMemo((): CodeTab[] => Object.entries(files)
+    .map(([filename, code]) => ({ code, ext: extOf(filename), filename, lang: langOf(filename) }))
+    .sort((a, b) => {
+      // index.tsx is the entry point: always the first (and default) tab.
+      if (a.filename === 'index.tsx') {
+        return -1;
+      }
+      if (b.filename === 'index.tsx') {
+        return 1;
+      }
+      return (extRank(a.ext ?? '') - extRank(b.ext ?? '')) || a.filename.localeCompare(b.filename);
+    }), [files]);
+
+  if (!tabs.length) {
+    return <p>No source code available for this mode.</p>;
+  }
+  return (
+    <Tabs defaultValue={ tabs[0]?.filename } size={ TABS_SIZE.xs } variant={ TABS_VARIANT.switch }>
+      <div className={ styles['recipe-card__inner__code__toolbar'] }>
+        <TabList>
+          { tabs.map((tab) => <Tab key={ tab.filename } value={ tab.filename }>{ tab.filename }</Tab>) }
+        </TabList>
+        { actions }
+      </div>
+
+      { tabs.map((tab) => (
+        <TabContent className={ styles['recipe-card__inner__code__panel'] } key={ tab.filename } value={ tab.filename }>
+          <Code canCopy className={ styles['recipe-card__inner__code__panel__editor'] } highlighter={{ language: tab.lang, theme }}>{ tab.code }</Code>
+        </TabContent>
+      )) }
+    </Tabs>
+  );
+};
+
 /* The recipe's source: one tab per file, and a styling-mode switch when several exist. */
 const RecipeSource = ({ recipe }: { recipe: Recipe }) => {
   const [mode, setMode] = useState<Source>(SOURCE.cssModules);
-  const theme = useCodeTheme();
 
   const styleModeItems = useMemo(
     () => STYLE_MODE_ITEMS.filter((item) => !!(recipe.source as Record<string, unknown>)[item.value]),
     [recipe],
   );
-  const tabs = useMemo((): CodeTab[] => {
-    const modeSource = recipe.source?.[mode];
-    if (!modeSource) {
-      return [];
-    }
-    return Object.entries(modeSource as Record<string, string>)
-      .map(([filename, code]) => ({ code, ext: extOf(filename), filename, lang: langOf(filename) }))
-      .sort((a, b) => {
-        // index.tsx is the entry point: always the first (and default) tab.
-        if (a.filename === 'index.tsx') {
-          return -1;
-        }
-        if (b.filename === 'index.tsx') {
-          return 1;
-        }
-        return (extRank(a.ext ?? '') - extRank(b.ext ?? '')) || a.filename.localeCompare(b.filename);
-      });
-  }, [mode, recipe]);
+  const files = useMemo(() => (recipe.source?.[mode] ?? {}) as Record<string, string>, [mode, recipe]);
 
   return (
     <div className={ styles['recipe-card__inner__code'] }>
-      { tabs.length > 0 ? (
-        <Tabs defaultValue={ tabs[0]?.filename } size={ TABS_SIZE.xs } variant={ TABS_VARIANT.switch }>
-          <div className={ styles['recipe-card__inner__code__toolbar'] }>
-            <TabList>
-              { tabs.map((tab) => <Tab key={ tab.filename } value={ tab.filename }>{ tab.filename }</Tab>) }
-            </TabList>
-            { styleModeItems.length > 1 && (
-              <Select items={ styleModeItems } onValueChange={ (detail: SelectValueChangeDetail) => setMode(detail.value[0] as Source) } value={ [mode] }>
-                <SelectControl />
-                <SelectContent />
-              </Select>
-            ) }
-          </div>
-
-          { tabs.map((tab) => (
-            <TabContent className={ styles['recipe-card__inner__code__panel'] } key={ tab.filename } value={ tab.filename }>
-              <Code canCopy className={ styles['recipe-card__inner__code__panel__editor'] } highlighter={{ language: tab.lang, theme }}>{ tab.code }</Code>
-            </TabContent>
-          )) }
-        </Tabs>
-      ) : <p>No source code available for this mode.</p> }
+      <SourceTabs
+        actions={ styleModeItems.length > 1 ? (
+          <Select items={ styleModeItems } onValueChange={ (detail: SelectValueChangeDetail) => setMode(detail.value[0] as Source) } value={ [mode] }>
+            <SelectControl />
+            <SelectContent />
+          </Select>
+        ) : undefined }
+        files={ files } />
     </div>
   );
 };
@@ -127,4 +135,4 @@ const RecipeCard = memo(({ level = 2, path, recipe }: { level?: 2 | 3, path: str
 
 RecipeCard.displayName = 'RecipeCard';
 
-export { RecipeCard, RecipePreview, RecipeSource, type Recipe };
+export { RecipeCard, RecipePreview, RecipeSource, SourceTabs, type Recipe };

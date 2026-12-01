@@ -1,0 +1,64 @@
+/* Gallery: the same two-column tracks as the Recipe Gallery (tracks in doc.css). */
+.website-gallery {
+  display: grid;
+  grid-template-columns: var(--doc-recipes-grid-columns);
+  gap: var(--doc-recipes-grid-gap);
+  width: 100%;
+}
+
+.website-gallery__item {
+  min-width: 0;
+}
+
+.website-gallery__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.website-gallery__card-title {
+  margin: 0;
+}
+
+.website-gallery__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A full-width section does not fit a card: the preview is clipped to a fixed frame. It is inert
+   in the gallery, so nothing inside it takes focus or clicks: the card title links to the page. */
+.website-gallery__preview {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  border: 1px solid var(--ods-semantic-color-border-neutral-subtle);
+  border-radius: var(--ods-semantic-size-radius-container);
+}
+
+/* The live preview of an entry: a wider section scrolls instead of being cut. */
+.website-preview {
+  overflow: auto;
+}
+
+/* The frame of the preview on an entry page, the same frame as the recipe canvas. */
+.website-page__canvas {
+  border: 1px solid var(--ods-semantic-color-border-neutral-subtle);
+  border-radius: var(--ods-semantic-size-radius-container);
+}
+
+.website-page__variants {
+  margin: 0 0 1rem;
+}
+
+/* Preview and source sit between headings: the same 1rem rhythm as a doc canvas. */
+.website-page__block {
+  margin: 1rem 0;
+}

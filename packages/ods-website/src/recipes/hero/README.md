@@ -1,0 +1,47 @@
+# Hero
+
+The opening section of a page: a title with its supporting text, and a visual, in one of three layouts: `split`, a brand band with the text beside the media, `card`, a solid rounded card with a badge and the media, or `search`, a solid rounded card with a search form across its bottom edge.
+Use it once per page, at the top, to say what the page is about and to lead to the main action.
+
+`split` is the default. It takes an optional breadcrumb, an eyebrow, a feature checklist and up to two calls to action: the primary one is the filled look, the secondary one the outlined look. The media sits beside the text from the tablet breakpoint, and comes first on mobile.
+
+`card` puts a pill badge and the title on one side and the media on the other. `descriptionPlacement="aside"` moves the description under the media.
+
+`search` puts the title, the description and the media on a card, and a search form across the card's bottom edge. The form is a real GET form that submits to `action`, so it works with no JavaScript. Pass `onSearch` to intercept the submit and receive the trimmed query instead.
+
+The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero sits under another heading. The eyebrow is always a paragraph, so the title stays the only heading.
+
+## Do's & don'ts
+
+### Do
+
+- Use one hero per page, at the top, with `headingLevel` left at 1 for the page's main title.
+- Pass the image `alt` as a text that describes what the image shows. Pass `alt=""` for a decorative image.
+- Pass `breadcrumb` as an element, for example an ODS Breadcrumb, when the page sits below other pages.
+- Give each call to action a label that says what the link does, and pass `href` for each.
+- Pass the tracking and CMS editing attributes in the action or the media object, for example `data-tc-clic` on an action or `data-dam-id` on the media.
+- Pass `inputName` and `searchLabel` in the language of the page, and point `action` at the URL that answers the query. `searchLabel` names the field for assistive technology and is not shown: pass `searchPlaceholder` too, since the placeholder is the only text that tells a sighted reader what the field is for.
+- Keep the feature checklist to short items, three or four at most.
+
+### Don't
+
+- Don't use two heroes on one page, or a hero below the first screen of a page.
+- Don't put a heading in `eyebrow`: it is a paragraph, and the title is the heading.
+- Don't pass `onSearch` to make the search work: the form already submits to `action`. Pass it only to handle the query in the page.
+- Don't pass HTML that has not been sanitised as `description`: wrap CMS HTML in `RichText`, and keep the text short.
+- Don't count on JavaScript for a call to action or for the search: both are plain links and a plain form.
+
+## Differences from the source
+
+- The brand band uses the design system's brand palette, a vertical gradient from `--ods-palette-brand-700` to `--ods-palette-brand-500`, in place of the source's blue gradients. The text on it is the on-brand solid content colour, the colour the theme pairs with the brand surface; the palette gradient has no declared content pair of its own.
+- The card and the search card use `--ods-semantic-color-surface-brand` in place of the source's solid blue and its three-stop gradients. The text on them is `--ods-semantic-color-content-on-brand-solid`.
+- The title is the design system's `heading-1` preset below the desktop breakpoint, and the display size of the website from the desktop breakpoint up, in place of the source's per-universe sizes and fonts.
+- The source's sr-only `seoTitle` pattern is not reproduced: `headingLevel` sets the level of the one title instead.
+- The primary call to action is a white filled button and the secondary one a white outlined button, on the brand surface, as in the source's band; the design system's brand emphasis would not show on a brand surface.
+- The search form uses the design system's input and button in place of the source's custom input, its red button and its icon-only mobile state. The source's corner notches and hatching image are dropped.
+- The source's kimsufi custom primitives are replaced by the design system's components and the recipe's own link renderer.
+- The source's domain-order navigation (`window.location`) is dropped: the form's `action` and the optional `onSearch` replace it.
+- The source's tracking hooks and default texts and images are not built in: they are passed through the action and media objects and as props.
+- The source's breadcrumb of the kimsufi band is a slot: the consumer passes its own breadcrumb.
+- The source's feature checklist of the baremetal band renders the design system's check icon.
+- The source's promotional hero (kimsufi Display2) is not ported.

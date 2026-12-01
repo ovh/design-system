@@ -1,0 +1,20 @@
+// The custom properties Kimsufi adds to the white label palette: its blue family, the twilight text
+// ink and the lime promotion color, which the theme reads through its semantic role instead of
+// overriding the shared decorative-promotion primitive.
+// A partial, so that `sass src:dist` does not ship a palette.css of its own.
+@use './variables' as var;
+
+:root {
+  --ods-palette-kimsufi-blue-50: #{var.$ods-palette-kimsufi-blue-50};
+  --ods-palette-kimsufi-blue-100: #{var.$ods-palette-kimsufi-blue-100};
+  --ods-palette-kimsufi-blue-200: #{var.$ods-palette-kimsufi-blue-200};
+  --ods-palette-kimsufi-blue-300: #{var.$ods-palette-kimsufi-blue-300};
+  --ods-palette-kimsufi-blue-400: #{var.$ods-palette-kimsufi-blue-400};
+  --ods-palette-kimsufi-blue-500: #{var.$ods-palette-kimsufi-blue-500};
+  --ods-palette-kimsufi-blue-600: #{var.$ods-palette-kimsufi-blue-600};
+  --ods-palette-kimsufi-blue-700: #{var.$ods-palette-kimsufi-blue-700};
+  --ods-palette-kimsufi-blue-800: #{var.$ods-palette-kimsufi-blue-800};
+  --ods-palette-kimsufi-blue-900: #{var.$ods-palette-kimsufi-blue-900};
+  --ods-palette-twilight: #{var.$ods-palette-twilight};
+  --ods-palette-kimsufi-lime: #{var.$ods-palette-kimsufi-lime};
+}

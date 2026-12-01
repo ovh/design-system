@@ -66,6 +66,14 @@
     },
     "./white-label-dark/tokens": {
       "default": "./dist/white-label/dark.tokens.json"
+    },
+    "./kimsufi/css": {
+      "types": "./src/stylesheet.d.ts",
+      "sass": "./src/kimsufi/light.scss",
+      "default": "./dist/kimsufi/light.css"
+    },
+    "./kimsufi/tokens": {
+      "default": "./dist/kimsufi/light.tokens.json"
     }
   },
   "files": [

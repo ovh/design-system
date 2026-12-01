@@ -122,6 +122,56 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  await check('the selected variant tab controls a tabpanel that holds the preview (hero)', async () => {
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await variantTabs.first().waitFor({ timeout: 15000 });
+    const state = await variantTabs.evaluateAll((all) => {
+      const panelOf = (tab) => document.getElementById(tab.getAttribute('aria-controls') ?? '');
+      const selected = all.find((tab) => tab.getAttribute('aria-selected') === 'true');
+      const panel = selected && panelOf(selected);
+      return {
+        // Ark sets aria-controls on the selected tab only: every one that has it must resolve to a tabpanel.
+        allControl: all.filter((tab) => tab.hasAttribute('aria-controls')).every((tab) => panelOf(tab)?.getAttribute('role') === 'tabpanel'),
+        selectedControls: !!selected?.hasAttribute('aria-controls'),
+        preview: !!panel?.querySelector('[class*="website-preview"]'),
+        selectedPanel: panel?.getAttribute('role') ?? 'none',
+      };
+    });
+    if (!state.allControl || !state.selectedControls || state.selectedPanel !== 'tabpanel' || !state.preview) {
+      throw new Error(`tabs control a tabpanel: ${state.allControl}, selected tab controls: ${state.selectedControls}, selected panel ${state.selectedPanel}, preview in it: ${state.preview}`);
+    }
+  });
+
+  await check('selecting Search puts its search landmark in the selected tabpanel (hero)', async () => {
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await variantTabs.first().waitFor({ timeout: 15000 });
+    await variantTabs.filter({ hasText: 'Search' }).click();
+    await page.locator('article.doc').getByRole('search').first().waitFor({ timeout: 5000 });
+    const inPanel = await variantTabs.evaluateAll((all) => {
+      const selected = all.find((tab) => tab.getAttribute('aria-selected') === 'true');
+      const panel = selected && document.getElementById(selected.getAttribute('aria-controls') ?? '');
+      return !!panel?.querySelector('[role="search"]');
+    });
+    if (!inPanel) {
+      throw new Error('the search landmark is not in the selected tabpanel');
+    }
+  });
+
+  await check('arrow keys move between the variant tabs and select them (hero)', async () => {
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await variantTabs.first().waitFor({ timeout: 15000 });
+    await variantTabs.first().focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(200);
+    const selectedAfterRight = await variantTabs.filter({ hasText: 'Card' }).getAttribute('aria-selected');
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForTimeout(200);
+    const selectedAfterLeft = await variantTabs.first().getAttribute('aria-selected');
+    if (selectedAfterRight !== 'true' || selectedAfterLeft !== 'true') {
+      throw new Error(`Card selected after ArrowRight: ${selectedAfterRight}, Split after ArrowLeft: ${selectedAfterLeft}`);
+    }
+  });
+
   await check('submitting the Search form of the preview does not leave the docs (hero)', async () => {
     await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
     await variantTabs.first().waitFor({ timeout: 15000 });

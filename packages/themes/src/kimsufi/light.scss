@@ -1,0 +1,34 @@
+// The kimsufi light mode: the white label light mode, then what Kimsufi changes.
+@use '../white-label/light';
+@use './shared';
+
+:root {
+  /* Surfaces - structure */
+  --ods-semantic-color-surface-muted: var(--ods-palette-gray-100);
+
+  /* Surfaces - promotion */
+  --ods-semantic-color-surface-decorative-promotion: var(--ods-palette-kimsufi-lime);
+
+  /* Content - text */
+  --ods-semantic-color-content-heading: var(--ods-palette-brand-800);
+  --ods-semantic-color-content-text: var(--ods-palette-twilight);
+
+  /* Content - status inks on the page */
+  // 600, not the primary 500: 500 gives 4.33:1 on the muted surface and 4.23:1 on a selected row, 600 gives
+  // 5.62:1 and 5.50:1. The primary blue stays the solid fill of the brand.
+  --ods-semantic-color-content-brand: var(--ods-palette-brand-600);
+
+  /* Minor brand button at rest: the brand ink, as the solid one. */
+  --ods-semantic-color-content-brand-minor: var(--ods-palette-brand-600);
+
+  /* Borders - structure */
+  --ods-semantic-color-border-separator: var(--ods-palette-gray-200);
+  --ods-semantic-color-border-track: var(--ods-palette-gray-200);
+  --ods-semantic-color-border-container: var(--ods-palette-gray-300);
+
+  /* Focus */
+  --ods-semantic-color-focus: var(--ods-palette-brand-500);
+
+  /* Shadows: the overlay shadow is the only one the white label tints */
+  --ods-semantic-color-shadow-overlay: var(--ods-palette-brand-800);
+}

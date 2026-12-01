@@ -41,6 +41,16 @@ function llmsFileFor(route: string): string | null {
     return 'recipes-components.txt';
   }
 
+  // The website galleries and their entry pages share one document per group.
+  const website = pathname.match(/^\/website\/(components|recipes)(?:\/([^/]+))?$/);
+  if (website) {
+    const [, group, key] = website;
+    if (key && !flattenPages().some((page) => page.path === pathname)) {
+      return null;
+    }
+    return `website-${group}.txt`;
+  }
+
   const helper = pathname.match(/^\/helpers\/([^/]+)$/);
   if (helper) {
     const entry = helpersInventory.find((candidate) => candidate.mdx === helper[1]);

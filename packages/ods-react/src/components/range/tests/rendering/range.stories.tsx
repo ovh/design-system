@@ -35,6 +35,3 @@ export const CustomSmallTicks = () => (
     ]} />
 );
 
-export const Render = () => (
-  <Range />
-);

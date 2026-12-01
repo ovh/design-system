@@ -5,25 +5,6 @@ export default {
   title: 'Tests rendering',
 };
 
-export const customStyle = () => (
-  <Select
-    data-testid="custom-style"
-    items={[]}
-    style={{ height: '42px' }}>
-    <SelectControl />
-    <SelectContent />
-  </Select>
-);
-
-export const render = () => (
-  <Select
-    data-testid="render"
-    items={[]}>
-    <SelectControl />
-    <SelectContent />
-  </Select>
-);
-
 export const DefaultWidth = () => (
   <>
     <style>{ '.probe-wide { width: 400px; }' }</style>

@@ -1107,6 +1107,12 @@ importers:
       jsdom:
         specifier: 29.1.1
         version: 29.1.1
+      postcss:
+        specifier: 8.5.26
+        version: 8.5.26
+      postcss-scss:
+        specifier: 4.0.9
+        version: 4.0.9(postcss@8.5.26)
       react:
         specifier: 19.2.8
         version: 19.2.8

@@ -14,8 +14,11 @@
     align-items: center;
   }
 
+  @include layout.until-tablet {
+    flex-direction: column;
+  }
+
   display: flex;
-  flex-direction: column;
   gap: var(--ods-semantic-size-space-gap-section);
   border-radius: var(--ods-semantic-size-radius-container);
   background-color: var(--ods-semantic-color-surface-brand);

@@ -18,7 +18,7 @@ function getCurrentTimezone(timezone?: Timezone, timezones?: Timezone[] | Timezo
   const defaultValue = timezones === TIMEZONES_PRESET.all ? FALLBACK_TIMEZONE : timezoneList[0];
 
   return timezoneList.find((t) =>
-    t.indexOf(browserTimezone) >= 0 && TIMEZONES.indexOf(t as TIMEZONE) >= 0,
+    t === `UTC${browserTimezone}` && TIMEZONES.indexOf(t as TIMEZONE) >= 0,
   ) || defaultValue;
 }
 

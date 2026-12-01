@@ -30,7 +30,7 @@ const Split = ({
 
     {media && (
       <div className={styles['hero__media']}>
-        <MediaImage {...media} />
+        <MediaImage loading="eager" {...media} />
       </div>
     )}
   </section>

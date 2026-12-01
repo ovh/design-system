@@ -35,7 +35,7 @@ const Card = ({
 
         {(media || (isAside && description)) && (
           <div className={styles['hero-card__visual']}>
-            {media && <MediaImage {...media} />}
+            {media && <MediaImage loading="eager" {...media} />}
             {isAside && description && <HeroDescription description={description} />}
           </div>
         )}

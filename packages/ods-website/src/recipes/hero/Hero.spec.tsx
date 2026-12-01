@@ -94,9 +94,35 @@ describe('Hero', () => {
 
       expect(container.querySelector('img')).toHaveAttribute('data-dam-id', '7');
     });
+
+    it('loads the media eagerly, as it sits above the fold', () => {
+      const { container } = render(<Hero media={media} title="Choose the right server" variant="split" />);
+
+      expect(container.querySelector('img')).toHaveAttribute('loading', 'eager');
+    });
+
+    it('lets the media object override the loading of the media', () => {
+      const { container } = render(
+        <Hero media={{ ...media, loading: 'lazy' }} title="Choose the right server" variant="split" />,
+      );
+
+      expect(container.querySelector('img')).toHaveAttribute('loading', 'lazy');
+    });
+
+    it('renders every feature, even two with the same text', () => {
+      render(<Hero features={['Fast', 'Fast']} title="Choose the right server" variant="split" />);
+
+      expect(screen.getAllByText('Fast')).toHaveLength(2);
+    });
   });
 
   describe('card', () => {
+    it('loads the media eagerly, as it sits above the fold', () => {
+      const { container } = render(<Hero media={media} title="Choose the right server" variant="card" />);
+
+      expect(container.querySelector('img')).toHaveAttribute('loading', 'eager');
+    });
+
     it('renders the badge text', () => {
       render(<Hero badge="Case study" title="Choose the right server" variant="card" />);
 

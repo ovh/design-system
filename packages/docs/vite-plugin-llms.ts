@@ -599,6 +599,55 @@ function recipesDoc(): Doc | null {
   });
 }
 
+interface WebsiteVariant {
+  description?: string;
+  name: string;
+}
+
+interface WebsiteData {
+  name: string;
+  odsComponents: string[];
+  readme: string;
+  tags: string[];
+  variants?: WebsiteVariant[];
+}
+
+interface WebsiteJson {
+  component?: Record<string, WebsiteData>;
+  recipe?: Record<string, WebsiteData>;
+}
+
+function readWebsite(): WebsiteJson | null {
+  return readJson('../ods-website/dist/ods-website.json') as WebsiteJson | null;
+}
+
+// The first paragraph of the README after its title: the one-sentence summary of the entry README shape.
+const readmeSummary = (readme: string): string => readme.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).find((paragraph) => paragraph && !paragraph.startsWith('#'))?.replace(/\s*\n\s*/g, ' ') ?? '';
+
+function websiteDoc(kind: 'component' | 'recipe'): Doc | null {
+  const entries = readWebsite()?.[kind];
+  if (!entries) {
+    return null;
+  }
+  const plural = kind === 'component' ? 'components' : 'recipes';
+  const sections = Object.values(entries).map((entry) => [
+    `## ${entry.name}`,
+    readmeSummary(entry.readme),
+    entry.tags?.length ? `Tags: ${entry.tags.join(', ')}` : '',
+    entry.variants?.length ? ['Variants:', ...entry.variants.map((variant) => `- ${variant.name}: ${variant.description ?? ''}`)].join('\n') : '',
+    entry.odsComponents?.length ? `ODS components used: ${componentNames(entry.odsComponents).join(', ')}` : '',
+  ].filter(Boolean).join('\n\n'));
+  const title = kind === 'component' ? 'Website Components' : 'Website Recipes';
+  return makeDoc({
+    body: `# ${title}\n\nWebsite components and recipes: the blocks of an OVHcloud website, built from ODS components. Each entry ships copyable source code in the online documentation: ${BASE_URL}/website/${plural}\n\n${sections.join('\n\n')}`,
+    category: 'generic',
+    filename: `website-${plural}.txt`,
+    slug: `website-${plural}`,
+    title,
+    type: 'overview',
+  });
+}
+
 function welcomeDoc(componentTitles: string[]): Doc {
   return makeDoc({
     body: [
@@ -704,6 +753,8 @@ function generate(outDir: string, withRootSummary = true): number {
     ...discoverGuides().map(guideDoc),
     ...HELPERS.flatMap(helperDocs),
     ...(recipesDoc() ? [recipesDoc() as Doc] : []),
+    ...(websiteDoc('component') ? [websiteDoc('component') as Doc] : []),
+    ...(websiteDoc('recipe') ? [websiteDoc('recipe') as Doc] : []),
   ];
 
   for (const doc of [...componentFiles, ...genericFiles]) {
@@ -874,6 +925,16 @@ function buildSearchIndex(): SearchEntry[] {
     const text = searchText([readme, (recipe.tags ?? []).join(' '), componentNames(recipe.odsComponents ?? []).join(' ')].join('\n\n'));
     if (text.length > 0) {
       entries.push({ b: text, r: `/recipes/${key}`, s: 'Recipe', t: recipe.name });
+    }
+  }
+  // One entry per website page: its README (without fences and the TODO placeholder), tags and variant descriptions.
+  for (const [group, label, kind] of [['components', 'Website component', 'component'], ['recipes', 'Website recipe', 'recipe']] as const) {
+    for (const [key, entry] of Object.entries(readWebsite()?.[kind] ?? {})) {
+      const readme = String(entry.readme ?? '').replace(/```[\s\S]*?```/g, ' ').replace(/\bTODO\b/g, ' ');
+      const text = searchText([readme, (entry.tags ?? []).join(' '), (entry.variants ?? []).map((variant) => variant.description ?? '').join(' ')].join('\n\n'));
+      if (text.length > 0) {
+        entries.push({ b: text, r: `/website/${group}/${key}`, s: label, t: entry.name });
+      }
     }
   }
   return entries;

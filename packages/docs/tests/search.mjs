@@ -121,6 +121,21 @@ async function suite(browser, { base, version }) {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
 
+  // Website entries are indexed too: "hero" finds the Hero recipe as a Website hit, and it opens its page.
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k');
+  await page.waitForSelector('[data-ods="command-filter"]', { timeout: 5000 });
+  await page.locator('[data-ods="command-filter"]').fill('hero');
+  await page.waitForTimeout(900);
+  // A page listed by title is not repeated as a content hit, so the Hero recipe shows in the Website group.
+  const websiteHit = page.getByRole('group', { name: 'Website' }).locator('[data-ods="command-option"]', { hasText: 'Hero' });
+  const websiteHits = await websiteHit.count();
+  ok('"hero" lists a result under the Website context', websiteHits > 0, `${websiteHits} hit(s)`);
+  if (websiteHits) {
+    await websiteHit.first().click();
+    await page.waitForURL('**/website/recipes/hero', { timeout: 10000 }).catch(() => {});
+    ok('the Website result opens /website/recipes/hero', new URL(page.url()).pathname.endsWith('/website/recipes/hero'), page.url());
+  }
+
   // View as Markdown: the link by the table of contents title targets the page's llms document.
   // Until hydrated, the page holds both tables of contents, each with its link.
   await page.goto(`${root}/components/button`, { waitUntil: 'domcontentloaded' });

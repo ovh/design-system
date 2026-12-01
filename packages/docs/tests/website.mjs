@@ -377,6 +377,18 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  await check('the llms index has no website entry (packages/mcp copies it), and the website llms documents are still served', async () => {
+    // packages/mcp/scripts/copy-content.mjs copies this whole index into the published bundle.
+    const res = await page.request.get(`${root}/llms/llms-index.json`);
+    const index = res.ok() ? await res.text() : '';
+    const served = await Promise.all(['website-components.txt', 'website-recipes.txt'].map((file) => page.request.get(`${root}/llms/${file}`)));
+    const leaked = index.match(/website/gi) ?? [];
+    const unserved = served.filter((response) => !response.ok()).map((response) => response.url());
+    if (!res.ok() || leaked.length || unserved.length) {
+      throw new Error(`index ${res.status()}, website mentions in the index: ${leaked.length}, unserved: ${unserved.join(', ') || 'none'}`);
+    }
+  });
+
   results.push(pageErrors.length === 0 ? 'OK  zero pageerror' : `KO  ${pageErrors.length} pageerror(s)`);
   await page.close();
   return results;

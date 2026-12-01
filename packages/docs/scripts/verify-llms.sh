@@ -172,7 +172,9 @@ if node -e '
   for (const r of refs) if (!fs.existsSync(path.join(dir, r))) { console.error(`url -> missing file: ${r}`); err++; }
   const generated = new Set("llms.txt llms-full.txt ods-documentation-components.txt ods-documentation-generic.txt ods-components-index.txt ods-generic-index.txt".split(" "));
   const served = fs.readdirSync(dir).filter((f) => f.endsWith(".txt") && !generated.has(f));
-  for (const s of served) if (!refs.has(s)) { console.error(`served file not referenced: ${s}`); err++; }
+  // The website documents are served but deliberately not indexed (copied by packages/mcp otherwise).
+  const unindexed = new Set(["website-components.txt", "website-recipes.txt"]);
+  for (const s of served) if (!refs.has(s) && !unindexed.has(s)) { console.error(`served file not referenced: ${s}`); err++; }
   console.log(`${j.components.length} components, ${j.generic.length} generic, ${refs.size} URLs`);
   process.exit(err ? 1 : 0);
 ' "$ASSETS" "$VERSION"; then

@@ -60,22 +60,22 @@ $website-display-line-height: 1.15;
 /// across the page, and its inline padding steps with the breakpoints, like the max-width of the container.
 @mixin full-width-container {
   @include from-tablet {
-    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-container-max-width-tablet) / 2));
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-container-max-width-tablet) / 2));
   }
 
   @include from-desktop {
-    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-container-max-width-desktop) / 2));
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-container-max-width-desktop) / 2));
   }
 
   @include from-large-screen {
-    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-container-max-width-large-screen) / 2));
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-container-max-width-large-screen) / 2));
   }
 
   @include from-widescreen {
-    padding-inline: max(var(--ods-semantic-size-space-inset-inline), calc((100% - $website-content-max-width) / 2));
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-content-max-width) / 2));
   }
 
-  padding-inline: var(--ods-semantic-size-space-inset-inline);
+  padding-inline: var(--ods-semantic-size-space-gap-group);
   width: 100%;
 }
 
@@ -99,6 +99,6 @@ $website-display-line-height: 1.15;
   }
 
   margin-inline: auto;
-  padding-inline: var(--ods-semantic-size-space-inset-inline);
+  padding-inline: var(--ods-semantic-size-space-gap-group);
   width: 100%;
 }

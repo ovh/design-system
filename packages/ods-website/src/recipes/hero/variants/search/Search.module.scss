@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ods-semantic-size-space-gap-section);
-  padding: var(--ods-semantic-size-space-inset-block) var(--ods-semantic-size-space-inset-inline);
+  padding: var(--ods-semantic-size-space-gap-group);
 }
 
 .hero-search__content {
@@ -58,7 +58,7 @@
   gap: var(--ods-semantic-size-space-gap-inline);
   align-items: center;
   background-color: var(--ods-semantic-color-surface-raised);
-  padding: var(--ods-semantic-size-space-inset-block) var(--ods-semantic-size-space-inset-inline);
+  padding: var(--ods-semantic-size-space-gap-group);
 }
 
 .hero-search__field {

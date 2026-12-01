@@ -184,6 +184,7 @@ function tokenize(value) {
       addToken('number', position, position + number[0].length, {
         unit: number[1] ?? '',
         number: Number(number[0].replace(/[a-zA-Z%]+$/, '')),
+        isFirstRepeatArgument: /repeat\(\s*$/i.test(value.slice(0, position)),
       });
       position += number[0].length;
       lastIdent = null;
@@ -219,8 +220,13 @@ function tokenize(value) {
   return { tokens, calcHoldsToken };
 }
 
-function lineOf(source, declarationLine, offset) {
-  return declarationLine + (source.slice(0, offset).match(/\n/g)?.length ?? 0);
+function countNewlines(text) {
+  return text.match(/\n/g)?.length ?? 0;
+}
+
+/** Line of a token: the line where its text starts plus the newlines of the text before the token. */
+function lineOf(text, startLine, offset) {
+  return startLine + countNewlines(text.slice(0, offset));
 }
 
 function isRawProperty(property) {
@@ -228,10 +234,10 @@ function isRawProperty(property) {
 }
 
 /** Returns the violations of one declaration value; raw-value is reported once per declaration. */
-function checkValue({ value, property, raw, typography, context, file, line, source }) {
+function checkValue({ value, property, raw, typography, context, file, line }) {
   const violations = [];
   const report = (rule, token, text) =>
-    violations.push({ file, line: lineOf(source, line, token?.start ?? 0), rule, value: text ?? token.text });
+    violations.push({ file, line: lineOf(value, line, token?.start ?? 0), rule, value: text ?? token.text });
 
   const { tokens, calcHoldsToken } = tokenize(value);
   const reportedTokens = new Set();
@@ -308,6 +314,9 @@ function isNumberAllowed(token, property, calcHoldsToken) {
   if (token.unit === '' && calcHoldsToken(token)) {
     return true;
   }
+  if (property.startsWith('grid-template') && token.isFirstRepeatArgument) {
+    return token.unit === '' && Number.isInteger(token.number) && token.number > 0;
+  }
   if (property === 'opacity') {
     return token.unit === '' && (token.number === 0 || token.number === 1);
   }
@@ -318,12 +327,12 @@ function isNumberAllowed(token, property, calcHoldsToken) {
 }
 
 /** Media query parameters: px, rem, em and bare numbers are raw values. */
-function checkMediaParameters({ params, file, line, source }) {
+function checkMediaParameters({ params, file, line }) {
   const violations = [];
   const { tokens } = tokenize(params);
   for (const token of tokens) {
     if (token.kind === 'number' && token.number !== 0 && !PERCENT_OR_VIEWPORT_UNITS.has(token.unit)) {
-      violations.push({ file, line: lineOf(source, line, token.start), rule: 'raw-value', value: token.text });
+      violations.push({ file, line: lineOf(params, line, token.start), rule: 'raw-value', value: token.text });
     }
   }
   return violations;
@@ -384,8 +393,9 @@ export function checkStylesheet(source, file, knownTokens) {
   const violations = [];
   for (const decl of declarations) {
     const property = decl.prop.toLowerCase();
-    const line = decl.source?.start?.line ?? 1;
-    const base = { value: decl.value, file, line, source, context };
+    // The value starts after the property and the separator, which may span lines.
+    const line = (decl.source?.start?.line ?? 1) + countNewlines(decl.raws.between ?? '');
+    const base = { value: decl.value, file, line, context };
 
     if (property.startsWith('--')) {
       // A custom property the file consumes through a foreign name is checked as a padding.
@@ -407,8 +417,8 @@ export function checkStylesheet(source, file, knownTokens) {
   }
 
   root.walkAtRules('media', (rule) => {
-    const line = rule.source?.start?.line ?? 1;
-    violations.push(...checkMediaParameters({ params: rule.params, file, line, source }));
+    const line = (rule.source?.start?.line ?? 1) + countNewlines(rule.raws.afterName ?? '');
+    violations.push(...checkMediaParameters({ params: rule.params, file, line }));
   });
 
   return violations.sort((a, b) => a.line - b.line);
@@ -438,6 +448,9 @@ async function main(patterns) {
   const knownTokens = loadKnownTokens();
   const matches = await Promise.all(patterns.map((pattern) => glob(pattern, { nodir: true })));
   const files = [...new Set(matches.flat())].sort();
+  if (files.length === 0) {
+    console.log('check-tokens: 0 stylesheet checked');
+  }
 
   let count = 0;
   for (const file of files) {

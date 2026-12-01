@@ -54,6 +54,11 @@
 
   a {
     @include ods.ods-link;
+
+    // The link mixin lays the link out as a flex box of its own width: inside running text, the
+    // link must flow and wrap like the text around it.
+    display: inline;
+    width: auto;
   }
 
   table {

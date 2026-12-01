@@ -26,6 +26,12 @@ describe('RichText', () => {
     expect(container.querySelector('h2 > span.rich-text > em')).not.toBeNull();
   });
 
+  it('renders a div by default', () => {
+    const { container } = render(<RichText html="<p>a</p>" />);
+
+    expect(container.firstElementChild?.tagName).toBe('DIV');
+  });
+
   it('renders an empty container for an empty string', () => {
     const { container } = render(<RichText html="" />);
 

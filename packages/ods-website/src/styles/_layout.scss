@@ -3,7 +3,13 @@
 // Shared layout of the website components and recipes. Recipes read these values and mixins
 // through `@use '…/styles/layout' as layout;` and never write a media query or a raw size.
 
-// Source container (1320px from the 1400px breakpoint up) and its 760px text column.
+// Source container: it steps with the breakpoints, 720px from the tablet breakpoint, 960px from
+// the desktop one, 1280px from the large screen one, and 1320px (the largest step) from the
+// widescreen one. $website-content-max-width is that largest step. The 760px text column is the
+// source's measure for running text.
+$website-container-max-width-tablet: 720px;
+$website-container-max-width-desktop: 960px;
+$website-container-max-width-large-screen: 1280px;
 $website-content-max-width: 1320px;
 $website-text-max-width: 760px;
 
@@ -32,6 +38,13 @@ $website-display-line-height: 1.15;
   }
 }
 
+/// Content from the widescreen breakpoint up.
+@mixin from-widescreen {
+  @media (min-width: ods.$ods-breakpoint-widescreen) {
+    @content;
+  }
+}
+
 /// Content below the tablet breakpoint. Written as a negated range so that no arithmetic
 /// (and no raw number) is needed in the query.
 @mixin until-tablet {
@@ -40,10 +53,26 @@ $website-display-line-height: 1.15;
   }
 }
 
-/// Centred content box of the website, with the inline padding of the design system.
+/// Centred content box of the website, stepping its max-width with the breakpoints, with the
+/// inline padding of the design system.
 @mixin container {
+  @include from-tablet {
+    max-width: $website-container-max-width-tablet;
+  }
+
+  @include from-desktop {
+    max-width: $website-container-max-width-desktop;
+  }
+
+  @include from-large-screen {
+    max-width: $website-container-max-width-large-screen;
+  }
+
+  @include from-widescreen {
+    max-width: $website-content-max-width;
+  }
+
   margin-inline: auto;
   padding-inline: var(--ods-semantic-size-space-inset-inline);
   width: 100%;
-  max-width: $website-content-max-width;
 }

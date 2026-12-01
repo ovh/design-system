@@ -39,8 +39,8 @@ const HeroFeatures = ({ features }: { features?: string[] }): ReactElement | nul
 
   return (
     <ul className={styles['hero__features']}>
-      {features.map((feature) => (
-        <li key={feature}>
+      {features.map((feature, index) => (
+        <li key={index}>
           <Icon aria-hidden="true" name={ICON_NAME.circleCheck} />
           <span>{feature}</span>
         </li>

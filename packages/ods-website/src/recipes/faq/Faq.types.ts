@@ -1,8 +1,12 @@
-import { type HTMLAttributes, type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { type DataAttributes } from '../../constants/action';
 
-type FaqItem = {
+/**
+ * A question of a FAQ: a native details element, forwarding its extra attributes and its data attributes.
+ * The id is the identifier of the item, the first argument of onToggle; it is not the HTML id.
+ */
+type FaqItem = Omit<ComponentPropsWithoutRef<'details'>, 'children' | 'id' | 'onToggle' | 'open'> & DataAttributes & {
   answer: ReactNode,
-  attributes?: HTMLAttributes<HTMLDetailsElement> & Record<`data-${string}`, string>,
   id: string,
   open?: boolean,
   question: ReactNode,

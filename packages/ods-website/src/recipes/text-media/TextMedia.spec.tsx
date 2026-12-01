@@ -164,6 +164,12 @@ describe('TextMedia', () => {
     expect(image).toHaveAttribute('loading', 'lazy');
   });
 
+  it('loads the media lazily by default', () => {
+    const { container } = render(<TextMedia media={media} title="Title" />);
+
+    expect(container.querySelector('img')).toHaveAttribute('loading', 'lazy');
+  });
+
   describe('TextMediaEntry', () => {
     it('has one example per variant, named after the variant', () => {
       expect(Object.keys(TextMediaEntry.examples)).toEqual(['split', 'stacked']);

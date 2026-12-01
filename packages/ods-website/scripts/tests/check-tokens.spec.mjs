@@ -99,6 +99,39 @@ describe('checkStylesheet', () => {
     expectRules('$website-content-max-width: 1280px;', [], { file: 'src/styles/_layout.scss' });
   });
 
+  it('accepts an integer repeat count in a grid template', () => {
+    expectRules('.a { grid-template-columns: repeat(3, 1fr); }', []);
+  });
+
+  it('reports a raw track size inside a grid template repeat', () => {
+    expectRules('.a { grid-template-columns: repeat(3, 200px); }', ['raw-value']);
+  });
+
+  it('reports a raw value on the line where it sits in a multi-line value', () => {
+    const source = '\n\n\n\n\n.a {\n  box-shadow:\n    0 0 4px var(--ods-x),\n    0 0 #fff;\n}';
+    const violations = checkStylesheet(source, FILE);
+    assert.deepEqual(
+      violations.map(({ rule, line, value }) => ({ rule, line, value })),
+      [
+        { rule: 'raw-value', line: 8, value: '4px' },
+        { rule: 'color-literal', line: 9, value: '#fff' },
+      ],
+    );
+  });
+
+  it('reports the first raw value of a multi-line value on its own line', () => {
+    const source = '\n\n\n\n\n.a {\n  box-shadow:\n    0 0 4px rgba(0, 0, 0, .2),\n    0 0 4px #fff;\n}';
+    const violations = checkStylesheet(source, FILE);
+    assert.deepEqual(
+      violations.map(({ rule, line }) => ({ rule, line })),
+      [
+        { rule: 'color-literal', line: 8 },
+        { rule: 'raw-value', line: 8 },
+        { rule: 'color-literal', line: 9 },
+      ],
+    );
+  });
+
   it('does not read a palette token name as a colour or a number', () => {
     expectRules('.a { color: var(--ods-palette-blue-500); padding: var(--ods-semantic-size-space-inset-block); }', []);
   });

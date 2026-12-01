@@ -43,9 +43,6 @@
 }
 
 .hero__actions {
-  // The focus ring takes the on-brand solid colour, to stand out from the brand band.
-  --ods-semantic-color-focus: var(--ods-semantic-color-content-on-brand-solid);
-
   display: flex;
   flex-wrap: wrap;
   gap: var(--ods-semantic-size-space-gap-inline);
@@ -74,5 +71,11 @@
     --ods-button-background-color-brand-medium-active: var(--ods-semantic-color-interaction-brand-hover);
     --ods-button-border-color-brand-medium-active: var(--ods-semantic-color-content-on-brand-solid);
     --ods-button-text-color-brand-medium-active: var(--ods-semantic-color-content-on-brand-solid);
+  }
+
+  // The focus ring takes the on-brand solid colour, to stand out from the brand band.
+  > .hero__action--primary:focus-visible,
+  > .hero__action--secondary:focus-visible {
+    outline-color: var(--ods-semantic-color-content-on-brand-solid);
   }
 }

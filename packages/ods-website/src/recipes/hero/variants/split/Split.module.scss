@@ -1,0 +1,44 @@
+@use '../../../../styles/layout' as layout;
+
+// The brand band: the text and the media side by side from the tablet breakpoint, the media first on mobile.
+.hero {
+  @include layout.full-width-container;
+
+  @include layout.from-tablet {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-section);
+  background: linear-gradient(to bottom, var(--ods-palette-brand-700), var(--ods-palette-brand-500));
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+  color: var(--ods-semantic-color-content-on-brand-solid);
+}
+
+.hero__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-group);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero__media {
+  @include layout.from-tablet {
+    order: 0;
+  }
+
+  display: flex;
+  flex: 1 1 0;
+  order: -1;
+  min-width: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

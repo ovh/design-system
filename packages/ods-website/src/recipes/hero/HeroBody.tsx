@@ -1,0 +1,83 @@
+import { ICON_NAME, Icon, Text } from '@ovhcloud/ods-react';
+import classNames from 'classnames';
+import { type ReactElement, type ReactNode } from 'react';
+import { type HeroBaseProp } from './Hero.types';
+import { type WebsiteAction } from '../../constants/action';
+import { ActionLink } from '../../shared';
+import styles from './HeroBody.module.scss';
+
+// The text of a hero, shared by the variants. Every variant sits on a brand surface, so the text is drawn in the
+// on-brand content colour, and the markup lives here once.
+
+type HeroTitleProp = Pick<HeroBaseProp, 'headingLevel' | 'title'>;
+
+/** The title, the display size from the desktop breakpoint up, the heading-1 preset below it. */
+const HeroTitle = ({ headingLevel = 1, title }: HeroTitleProp): ReactElement => (
+  <Text as={headingLevel === 2 ? 'h2' : 'h1'} className={styles['hero__title']} preset="heading-1">
+    {title}
+  </Text>
+);
+
+/** A short line above the title. It is a paragraph, never a heading, so that the title stays the only one. */
+const HeroEyebrow = ({ eyebrow }: { eyebrow: ReactNode }): ReactElement => (
+  <Text as="p" className={styles['hero__eyebrow']} preset="paragraph">
+    {eyebrow}
+  </Text>
+);
+
+const HeroDescription = ({ description }: { description: ReactNode }): ReactElement => (
+  <Text as="div" className={styles['hero__description']} preset="paragraph">
+    {description}
+  </Text>
+);
+
+/** A checklist of features, each with the check icon. Renders nothing without features. */
+const HeroFeatures = ({ features }: { features?: string[] }): ReactElement | null => {
+  if (!features || features.length === 0) {
+    return null;
+  }
+
+  return (
+    <ul className={styles['hero__features']}>
+      {features.map((feature) => (
+        <li key={feature}>
+          <Icon aria-hidden="true" name={ICON_NAME.circleCheck} />
+          <span>{feature}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+type HeroActionsProp = {
+  primaryAction?: WebsiteAction,
+  secondaryAction?: WebsiteAction,
+};
+
+/** The calls to action as links: the primary one is the filled look, the secondary one the outlined look. */
+const HeroActions = ({ primaryAction, secondaryAction }: HeroActionsProp): ReactElement | null => {
+  if (!primaryAction && !secondaryAction) {
+    return null;
+  }
+
+  return (
+    <div className={styles['hero__actions']}>
+      {primaryAction && (
+        <ActionLink
+          {...primaryAction}
+          className={classNames(styles['hero__action--primary'], primaryAction.className)}
+          emphasis="high"
+        />
+      )}
+      {secondaryAction && (
+        <ActionLink
+          {...secondaryAction}
+          className={classNames(styles['hero__action--secondary'], secondaryAction.className)}
+          emphasis="medium"
+        />
+      )}
+    </div>
+  );
+};
+
+export { HeroActions, HeroDescription, HeroEyebrow, HeroFeatures, HeroTitle };

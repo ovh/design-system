@@ -7144,7 +7144,11 @@ declare function gotoStory(page: Page, story: string): Promise<void>;
 declare function stubClipboardWrite(page: Page): Promise<void>;
 declare function getStatusStyle(page: Page, testId: string): Promise<string>;
 declare function getTokenColor(page: Page, token: string): Promise<string>;
-export { getStatusStyle, getTokenColor, gotoStory, stubClipboardWrite, };
+declare function getA11yViolations(page: Page, { exclude, selector }?: {
+    exclude?: string[];
+    selector?: string;
+}): Promise<string[]>;
+export { getA11yViolations, getStatusStyle, getTokenColor, gotoStory, stubClipboardWrite, };
 
 // ==================== hooks/useDevice.d.ts ====================
 interface UseDevice {

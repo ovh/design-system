@@ -1,3 +1,4 @@
+import { FormField, FormFieldLabel } from '../../../form-field/src';
 import { Clipboard, ClipboardControl, ClipboardTrigger } from '../../src';
 
 export default {
@@ -6,11 +7,14 @@ export default {
 };
 
 export const CopyStatus = () => (
-  <Clipboard value="ssh-rsa AAAA">
-    <ClipboardControl />
-    <ClipboardTrigger
-      data-testid="trigger"
-      labelCopy="Copy the key"
-      labelCopySuccess="Key copied" />
-  </Clipboard>
+  <FormField>
+    <FormFieldLabel>SSH key</FormFieldLabel>
+    <Clipboard value="ssh-rsa AAAA">
+      <ClipboardControl />
+      <ClipboardTrigger
+        data-testid="trigger"
+        labelCopy="Copy the key"
+        labelCopySuccess="Key copied" />
+    </Clipboard>
+  </FormField>
 );

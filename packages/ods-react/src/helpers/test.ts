@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs';
 import { type Page } from 'puppeteer';
 
 async function gotoStory(page: Page, story: string): Promise<void> {
@@ -43,7 +44,29 @@ async function getTokenColor(page: Page, token: string): Promise<string> {
   }, token);
 }
 
+const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+
+/* The WCAG 2.2 AA violations axe finds in an element of the story, as "rule: target" lines, empty
+   when there is none. axe checks names, roles, ARIA and contrast, not the keyboard and focus
+   behavior, which keep their own tests. `exclude` leaves out the elements a known issue, tracked
+   elsewhere, would report. */
+async function getA11yViolations(page: Page, { exclude = [], selector = '#storybook-root' }: { exclude?: string[], selector?: string } = {}): Promise<string[]> {
+  if (!await page.evaluate(() => 'axe' in window)) {
+    await page.evaluate(AXE_SOURCE);
+  }
+
+  return page.evaluate(async(include: string, excluded: string[]) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- axe is injected at runtime
+    const { violations } = await (window as any).axe.run({ exclude: excluded, include }, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- axe results are untyped here
+    return violations.flatMap((violation: any) => violation.nodes.map((node: any) => `${violation.id}: ${node.target.join(' ')}`));
+  }, selector, exclude);
+}
+
 export {
+  getA11yViolations,
   getStatusStyle,
   getTokenColor,
   gotoStory,

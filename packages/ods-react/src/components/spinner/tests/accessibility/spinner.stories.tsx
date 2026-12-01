@@ -5,10 +5,11 @@ export default {
   title: 'Tests accessibility',
 };
 
+// axe requires a name on a progressbar: the documentation gives it with aria-label.
 export const role = () => (
-  <Spinner data-testid="role" />
+  <Spinner aria-label="Loading" data-testid="role" />
 );
 
 export const ariaHidden = () => (
-  <Spinner data-testid="aria-hidden" />
+  <Spinner aria-label="Loading" data-testid="aria-hidden" />
 );

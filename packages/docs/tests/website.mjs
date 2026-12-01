@@ -296,6 +296,7 @@ async function suite(browser, { base, version }) {
   // page: no page error, a screenshot of its preview, and the hero title readable on every variant's surface.
   const THEMES = [['blue-jeans', 'light'], ['blue-jeans', 'dark'], ['default', 'light'], ['default', 'dark'], ['white-label', 'light'], ['white-label', 'dark']];
   const RECIPES = ['hero', 'faq', 'text-media'];
+  const slug = (name) => name.trim().toLowerCase().replace(/\s+/g, '-');
   mkdirSync(SCREENS, { recursive: true });
   // A taller viewport than the default one, so that a tall hero is captured whole.
   await page.setViewportSize({ width: 1280, height: 1000 });
@@ -314,7 +315,6 @@ async function suite(browser, { base, version }) {
         const preview = page.locator('[class*="website-preview"]').first();
         await preview.waitFor({ timeout: 15000 });
         await page.waitForTimeout(300);
-        await preview.screenshot({ path: `${SCREENS}${recipe}-${brand}-${mode}.png` });
         if (recipe === 'hero') {
           for (const name of ['Split', 'Card', 'Search']) {
             if (name !== 'Split') {
@@ -328,7 +328,44 @@ async function suite(browser, { base, version }) {
             }
           }
         }
+        // Every variant of the recipe, in tab order.
+        const names = (await variantTabs.count()) ? await variantTabs.allInnerTexts() : ['default'];
+        for (const [index, name] of names.entries()) {
+          if (await variantTabs.count()) {
+            await variantTabs.nth(index).click();
+            await page.waitForTimeout(300);
+          }
+          await preview.screenshot({ path: `${SCREENS}${recipe}-${slug(name)}-${brand}-${mode}.png` });
+        }
+        if (recipe === 'hero') {
+          // The first call to action, reached with the keyboard: its focus ring on the brand surface.
+          await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+          await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, mode === 'dark', { timeout: 15000 });
+          await preview.waitFor({ timeout: 15000 });
+          const action = page.locator('[class*="website-preview"] a').first();
+          for (let press = 0; press < 120 && !(await action.evaluate((element) => element === document.activeElement)); press++) {
+            await page.keyboard.press('Tab');
+          }
+          if (!(await action.evaluate((element) => element === document.activeElement))) {
+            problems.push('the keyboard does not reach the first call to action');
+          }
+          await page.waitForTimeout(200);
+          // The focused label keeps 4.5:1 on its fill, in every theme.
+          const focused = await action.evaluate((element) => ({ background: getComputedStyle(element).backgroundColor, color: getComputedStyle(element).color }));
+          const focusedRatio = contrast(focused.color, focused.background);
+          if (focusedRatio < 4.5) {
+            problems.push(`${brand} ${mode}: the focused call to action reads ${focusedRatio.toFixed(2)}:1`);
+          }
+          await preview.screenshot({ path: `${SCREENS}hero-focused-action-${brand}-${mode}.png` });
+        }
       }
+      // The RichText page: its only example, with a link that wraps in the running text.
+      await page.goto(`${root}/website/components/rich-text`, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, mode === 'dark', { timeout: 15000 });
+      const richPreview = page.locator('[class*="website-preview"]').first();
+      await richPreview.waitFor({ timeout: 15000 });
+      await page.waitForTimeout(300);
+      await richPreview.screenshot({ path: `${SCREENS}rich-text-${brand}-${mode}.png` });
       if (pageErrors.length !== errorsBefore) {
         problems.push(`${pageErrors.length - errorsBefore} pageerror(s)`);
       }
@@ -337,6 +374,30 @@ async function suite(browser, { base, version }) {
       }
     });
   }
+  await check('every variant and the RichText page render at 360px in the default theme, captured for review', async () => {
+    await page.goto(`${root}/`, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      localStorage.setItem('ods-doc-brand', 'default');
+      localStorage.setItem('ods-doc-theme', JSON.stringify('light'));
+    });
+    // Taller than a phone, so that the docs chrome at the bottom of the viewport does not cover a capture.
+    await page.setViewportSize({ width: 360, height: 1200 });
+    for (const path of ['/website/recipes/hero', '/website/recipes/faq', '/website/recipes/text-media', '/website/components/rich-text']) {
+      await page.goto(`${root}${path}`, { waitUntil: 'domcontentloaded' });
+      const preview = page.locator('[class*="website-preview"]').first();
+      await preview.waitFor({ timeout: 15000 });
+      const names = (await variantTabs.count()) ? await variantTabs.allInnerTexts() : ['default'];
+      for (const [index, name] of names.entries()) {
+        if (await variantTabs.count()) {
+          await variantTabs.nth(index).click();
+          await page.waitForTimeout(300);
+        }
+        await preview.screenshot({ path: `${SCREENS}${path.split('/').pop()}-${slug(name)}-360.png` });
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+  });
+
   await page.setViewportSize({ width: 1280, height: 720 });
 
   await check('no website page or variant scrolls sideways at 360px', async () => {
@@ -403,6 +464,41 @@ async function suite(browser, { base, version }) {
     await page.setViewportSize({ width: 1280, height: 720 });
     if (overflow.length) {
       throw new Error(`overflows its preview with a long word: ${overflow.join(', ')}`);
+    }
+  });
+
+  await check('the split layouts put the media beside the text from tablet width, and the media shows', async () => {
+    // The layout follows the viewport: the media sits beside the text at 1280px, first at 360px.
+    const measure = async (path, mediaSelector, textSelector) => page.evaluate(([m, t]) => {
+      const media = document.querySelector(`[class*="${m}"] img`)?.getBoundingClientRect();
+      const text = document.querySelector(`[class*="${t}"]`)?.getBoundingClientRect();
+      return media && text ? { mediaHeight: media.height, mediaLeft: media.left, mediaTop: media.top, textLeft: text.left, textRight: text.right, textTop: text.top } : null;
+    }, [mediaSelector, textSelector]);
+    const problems = [];
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const [path, mediaSelector, textSelector] of [['/website/recipes/hero', 'hero__media', 'hero__content'], ['/website/recipes/text-media', 'text-media__media', 'text-media__text']]) {
+      await page.goto(`${root}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[class*="website-preview"]').first().waitFor({ timeout: 15000 });
+      await page.waitForTimeout(300);
+      const wide = await measure(path, mediaSelector, textSelector);
+      if (path.endsWith('hero') && (!wide || wide.mediaLeft < wide.textRight - 1)) {
+        problems.push(`${path} at 1280px: media not beside the text`);
+      }
+      if (path.endsWith('text-media') && (!wide || wide.mediaHeight <= 0 || wide.mediaLeft < wide.textRight - 1)) {
+        problems.push(`${path} at 1280px: media ${wide?.mediaHeight ?? 'missing'}px high, not beside the text`);
+      }
+    }
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await page.locator('[class*="website-preview"]').first().waitFor({ timeout: 15000 });
+    await page.waitForTimeout(300);
+    const narrow = await measure('/website/recipes/hero', 'hero__media', 'hero__content');
+    if (!narrow || narrow.mediaTop > narrow.textTop) {
+      problems.push('/website/recipes/hero at 360px: the media does not come first');
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+    if (problems.length) {
+      throw new Error(problems.join('; '));
     }
   });
 

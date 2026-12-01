@@ -1,5 +1,5 @@
 import 'jest-puppeteer';
-import { gotoStory } from '../../../../helpers/test';
+import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 describe('Cart accessibility', () => {
   it('should hold the total label and price in an atomic status region, and update it on removal', async() => {
@@ -39,5 +39,13 @@ describe('Cart accessibility', () => {
       'Supprimer Backup option',
       'Supprimer Extra IP',
     ]);
+  });
+
+  describe('axe', () => {
+    it.each(['announced-total', 'remove-buttons'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
   });
 });

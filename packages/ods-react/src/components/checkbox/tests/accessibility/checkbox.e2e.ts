@@ -1,6 +1,6 @@
 import 'jest-puppeteer';
 import { type Page } from 'puppeteer';
-import { gotoStory } from '../../../../helpers/test';
+import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 async function getDanglingLabels(page: Page): Promise<string[]> {
   return page.$$eval('label[for]', (labels) => labels
@@ -52,5 +52,13 @@ describe('Checkbox accessibility', () => {
 
     expect(await getDanglingLabels(page)).toEqual([]);
     expect(await page.$eval('label[data-ods="form-field-label"]', (label) => (label as HTMLLabelElement).control?.getAttribute('type'))).toBe('checkbox');
+  });
+
+  describe('axe', () => {
+    it.each(['group-in-form-field', 'form-fields-in-group', 'single-in-form-field'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
   });
 });

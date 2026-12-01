@@ -1,6 +1,6 @@
 import 'jest-puppeteer';
 import { type Page } from 'puppeteer';
-import { gotoStory } from '../../../../helpers/test';
+import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 async function getFilterAttr(page: Page, attr: string): Promise<string | null> {
   return page.$eval('[data-ods="command-filter"]', (el, a) => el.getAttribute(a), attr);
@@ -169,6 +169,14 @@ describe('Command accessibility', () => {
 
       expect(hidden).toContain('File');
       expect(hidden).toContain('Edit');
+    });
+  });
+
+  describe('axe', () => {
+    it.each(['default', 'with-group'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+
+      expect(await getA11yViolations(page)).toEqual([]);
     });
   });
 });

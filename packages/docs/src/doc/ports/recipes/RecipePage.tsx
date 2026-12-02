@@ -3,9 +3,10 @@ import { DocArticle } from '../../DocArticle';
 import { Heading } from '../../Heading';
 import { type Recipe, RecipePreview, RecipeSource } from './RecipeCard';
 import { ComponentsUsed, RecipeReadme } from './RecipeReadme';
+import { RecipeTags } from './RecipeTags';
 import styles from './recipePage.module.css';
 
-/* A recipe as a full documentation page, laid out like a component page: a one-line summary, the live
+/* A recipe as a full documentation page, laid out like a component page: its tags, a one-line summary, the live
    preview, the ODS components it is built from, the README as overview, and the source. */
 const RecipePage = ({ recipeKey }: { recipeKey: string }) => {
   const recipe = (odsRecipeJson.component as Record<string, Recipe>)[recipeKey];
@@ -19,6 +20,10 @@ const RecipePage = ({ recipeKey }: { recipeKey: string }) => {
 
   return (
     <DocArticle>
+      <div className={ styles['recipe-page__tags'] }>
+        <RecipeTags tags={ recipe.tags ?? [] } />
+      </div>
+
       <RecipeReadme name={ recipe.name } odsComponents={ odsComponents } readme={ readme }>
         <div className={ styles['recipe-page__block'] }>
           <RecipePreview recipe={ recipe } />

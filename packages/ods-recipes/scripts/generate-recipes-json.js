@@ -3,6 +3,7 @@
 import fs from 'fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'path';
+import { pathToFileURL } from 'node:url';
 
 const README_FILE = 'README.md';
 const SOURCE = Object.freeze({
@@ -10,6 +11,7 @@ const SOURCE = Object.freeze({
   tailwind: 'tailwind',
 });
 const SOURCES = Object.freeze(Object.values(SOURCE));
+const VARIANTS_DIRECTORY = 'variants';
 
 async function getComponentData(src, module) {
   const data = {
@@ -33,7 +35,43 @@ async function getComponentData(src, module) {
 
   data.source[README_FILE] = await getComponentReadMe(path.resolve(src));
 
+  const variantDirectories = await getVariantDirectories(src, module.metadata);
+
+  if (variantDirectories.length) {
+    data.variantSource = {};
+
+    for (const variant of variantDirectories) {
+      data.variantSource[variant.name] = await getComponentSources(variant.path);
+      data.odsComponents = [...new Set(data.odsComponents.concat(await getImportedOdsComponents(variant.path)))];
+    }
+  }
+
   return Promise.resolve(data);
+}
+
+// A variant is declared in the metadata and implemented in "css-modules/variants/<name>".
+// Both have to match, a difference is an error rather than a variant silently left out.
+async function getVariantDirectories(src, metadata) {
+  const variantsPath = path.resolve(src, SOURCE.cssModules, VARIANTS_DIRECTORY);
+  const declared = (metadata.variants ?? []).map((variant) => variant.name);
+  const found = existsSync(variantsPath)
+    ? (await fs.readdir(variantsPath, { withFileTypes: true }))
+      .filter((dirent) => dirent.isDirectory())
+      .map((dirent) => dirent.name)
+    : [];
+
+  const missing = declared.filter((name) => found.indexOf(name) < 0);
+  const extra = found.filter((name) => declared.indexOf(name) < 0);
+
+  if (missing.length) {
+    throw new Error(`Recipe "${metadata.name}" declares the variant ${missing.map((name) => `"${name}"`).join(', ')} but has no folder "${SOURCE.cssModules}/${VARIANTS_DIRECTORY}/<name>" for it.`);
+  }
+
+  if (extra.length) {
+    throw new Error(`Recipe "${metadata.name}" has a variant folder ${extra.map((name) => `"${name}"`).join(', ')} that is not declared in the "variants" of its metadata.`);
+  }
+
+  return declared.map((name) => ({ name, path: path.resolve(variantsPath, name) }));
 }
 
 async function getComponentReadMe(src) {
@@ -101,7 +139,7 @@ async function writeOutput(content, outputFile) {
   }
 }
 
-(async function main() {
+async function main() {
   try {
     await fs.access(path.resolve(process.cwd(), 'dist'));
   } catch(error) {
@@ -160,4 +198,11 @@ async function writeOutput(content, outputFile) {
     console.error(error);
     process.exitCode = 1;
   }
-})();
+}
+
+// Only generate when run as a script, so that the tests can import the functions.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main();
+}
+
+export { getComponentData };

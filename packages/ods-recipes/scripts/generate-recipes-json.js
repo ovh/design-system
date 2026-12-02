@@ -108,13 +108,11 @@ async function getImportedOdsComponents(src) {
   for (const file of files) {
     const fileContent = await fs.readFile(path.resolve(file.parentPath, file.name), 'utf8');
 
-    const odsImportMatches = fileContent
-      .split(/\r?\n/)
-      .reduce((oneliner, line) => oneliner += line, '')
-      .match(/import\s+\{(.*)}\s+from\s+'@ovhcloud\/ods-react'/)
+    // A file may import from ODS in several statements, each on one or several lines.
+    const oneliner = fileContent.split(/\r?\n/).join('');
 
-    if (odsImportMatches?.length > 1) {
-      odsImports = odsImports.concat(odsImportMatches[1].split(',').map((s) => s.trim()));
+    for (const match of oneliner.matchAll(/import\s+\{([^}]*)}\s+from\s+'@ovhcloud\/ods-react'/g)) {
+      odsImports = odsImports.concat(match[1].split(',').map((s) => s.trim()).filter(Boolean));
     }
   }
 

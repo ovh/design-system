@@ -1,0 +1,19 @@
+{
+  "name": "@ovhcloud/ods-recipes-checkbox-tile-group",
+  "version": "20.0.0",
+  "private": true,
+  "description": "ODS Recipes CheckboxTileGroup",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "clean": "rimraf node_modules",
+    "lint:css": "stylelint --aei 'src/**/*.css'",
+    "lint:scss": "stylelint --aei 'src/**/*.scss'",
+    "lint:ts": "eslint 'src/**/*.{js,ts,tsx}'",
+    "start": "pnpm run start:storybook",
+    "start:storybook": "storybook dev -p 3000 --no-open"
+  },
+  "dependencies": {
+    "@ovhcloud/ods-react": "workspace:*"
+  }
+}

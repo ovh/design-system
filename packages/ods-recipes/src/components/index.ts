@@ -11,3 +11,5 @@ export * from './dashboard-card/src';
 export * from './data-grid/src';
 export * from './data-grid-with-query-filter/src';
 export * from './chat/src';
+export * from './checkbox-tile-group/src';
+export * from './radio-tile-group/src';

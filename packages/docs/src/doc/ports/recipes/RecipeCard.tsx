@@ -34,7 +34,7 @@ const extRank = (ext: string): number => {
 };
 
 /* Recipes designed to sit on a raised surface (a card, a panel) rather than on the page. */
-const RAISED_RECIPES = new Set(['Chat', 'DataGrid', 'DataGridWithQueryFilter', 'EmailField', 'OrderButton', 'RangeInput']);
+const RAISED_RECIPES = new Set(['Chat', 'DataGrid', 'DataGridWithQueryFilter', 'EmailField', 'OrderButton', 'PasswordField', 'RangeInput']);
 
 /* The recipe rendered live, on the forced light theme. */
 const RecipePreview = ({ recipe }: { recipe: Recipe }) => {

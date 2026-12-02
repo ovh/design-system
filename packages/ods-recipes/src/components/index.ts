@@ -11,3 +11,4 @@ export * from './dashboard-card/src';
 export * from './data-grid/src';
 export * from './data-grid-with-query-filter/src';
 export * from './chat/src';
+export * from './password-field/src';

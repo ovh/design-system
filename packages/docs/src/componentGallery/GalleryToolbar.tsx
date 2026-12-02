@@ -5,6 +5,9 @@ import styles from './galleryToolbar.module.css';
 interface GalleryToolbarProp {
   categories: string[];
   categoryItems: { label: string, value: string }[];
+  /* Accessible name of the multi-select, when it filters on something else than categories. */
+  categoryLabel?: string;
+  categoryPlaceholder?: string;
   filter: string;
   /* Plural noun of what is listed, e.g. "components". */
   noun: string;
@@ -14,9 +17,9 @@ interface GalleryToolbarProp {
   total: number;
 }
 
-/* Name filter + multi-select category filter + "shown / total" count, shared by the Component
-   and Recipe galleries. No category selected means every category. */
-const GalleryToolbar = ({ categories, categoryItems, filter, noun, onCategoriesChange, onFilterChange, shown, total }: GalleryToolbarProp): JSX.Element => {
+/* Name filter + multi-select filter + "shown / total" count, shared by the Component Gallery
+   (categories) and the Recipe Gallery (tags). Nothing selected means everything. */
+const GalleryToolbar = ({ categories, categoryItems, categoryLabel = 'Filter by category', categoryPlaceholder = 'All categories', filter, noun, onCategoriesChange, onFilterChange, shown, total }: GalleryToolbarProp): JSX.Element => {
   const categoryId = useId();
 
   return (
@@ -32,7 +35,7 @@ const GalleryToolbar = ({ categories, categoryItems, filter, noun, onCategoriesC
         value={ filter } />
 
       { /* ComboboxControl puts aria-label on its wrapper, not on its input: name the input through its id. */ }
-      <label className="sr-only" htmlFor={ categoryId }>Filter by category</label>
+      <label className="sr-only" htmlFor={ categoryId }>{ categoryLabel }</label>
       <Combobox
         allowCustomValue={ false }
         items={ categoryItems }
@@ -41,7 +44,7 @@ const GalleryToolbar = ({ categories, categoryItems, filter, noun, onCategoriesC
         value={ categories }>
         <ComboboxControl
           id={ categoryId }
-          placeholder="All categories" />
+          placeholder={ categoryPlaceholder } />
         <ComboboxContent />
       </Combobox>
 

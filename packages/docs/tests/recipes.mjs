@@ -1,8 +1,11 @@
 // Recipe pages: the README cases the page lays out (Do's & don'ts, a README opening on a
 // sub-heading, a TODO placeholder), the components and source sections, the preview on a phone,
-// the gallery filters, the scroll position when a gallery card opens its page and back, the card
+// the gallery tag filter and its URL, the scroll position when a gallery card opens its page and back, the card
 // headings on a component page, the feature list tooltip triggers, and the preview in the theme picked.
+import { createRequire } from 'node:module';
 import { makeChecker, pickScheme, waitHydrated } from './helpers.mjs';
+
+const recipeJson = createRequire(import.meta.url)('@ovhcloud/ods-recipes/json');
 
 async function suite(browser, { base, version }) {
   const results = [];
@@ -87,30 +90,132 @@ async function suite(browser, { base, version }) {
     await page.setViewportSize({ height: 800, width: 1280 });
   });
 
-  await check('the gallery combines its category with a name or tag search, and counts what it shows', async () => {
-    await page.goto(`${root}/recipes/components`, { waitUntil: 'domcontentloaded' });
-    const names = page.locator('[class*="recipe-card__inner__header"] a');
-    await names.first().waitFor({ timeout: 15000 });
-    const total = await names.count();
-    const count = page.locator('[class*="gallery-toolbar__count"]');
-    const search = page.getByRole('searchbox', { name: 'Filter recipes' });
-    const shows = async (term, expected) => {
-      await search.fill(term);
-      const shown = (await names.allTextContents()).sort();
-      const counted = (await count.textContent())?.replace(/\s+/g, ' ').trim();
-      const empty = await page.getByText('No recipe matches your filters').count();
-      if (shown.join() !== expected.join() || counted !== `${expected.length} / ${total}` || empty !== (expected.length ? 0 : 1)) {
-        throw new Error(`"${term}": ${shown.join(', ') || 'none'}, count ${counted}, empty state ${empty}`);
-      }
+  // What the gallery must show is computed from the recipes themselves, never listed here.
+  const recipes = recipeJson.list.components.map((key) => recipeJson.component[key]);
+  const allTags = [...new Set(recipes.flatMap((recipe) => recipe.tags))].sort();
+  const tagLabel = (tag) => (tag === 'ai' ? 'AI' : `${tag[0].toUpperCase()}${tag.slice(1)}`);
+  const namesWith = (tags, term = '') => recipes
+    .filter((recipe) => tags.every((tag) => recipe.tags.includes(tag)))
+    .filter((recipe) => !term || recipe.name.toLowerCase().includes(term) || recipe.tags.some((tag) => tag.includes(term)))
+    .map((recipe) => recipe.name)
+    .sort();
+  const galleryNames = page.locator('[class*="recipe-card__inner__header"] a');
+  const tagFilter = page.getByRole('combobox', { name: 'Filter by tag' });
+  const openGallery = async (query = '') => {
+    // The trailing slash: tests/ghpages-server.mjs redirects a folder without it, and drops the query.
+    await page.goto(`${root}/recipes/components/${query}`, { waitUntil: 'domcontentloaded' });
+    await page.locator('[class*="gallery-toolbar__count"]').waitFor({ timeout: 15000 });
+  };
+  const selectedTags = () => page.locator('[data-ods="combobox-control"] [data-ods="tag"]').allTextContents()
+    .then((all) => all.map((text) => text.trim()).sort());
+  const selectTag = async (tag) => {
+    await tagFilter.fill(tagLabel(tag));
+    await page.locator('[data-ods="combobox-content"] [role="option"]', { hasText: tagLabel(tag) }).click();
+  };
+  const expectGallery = async (label, expected, selected) => {
+    const state = async () => ({
+      counted: (await page.locator('[class*="gallery-toolbar__count"]').textContent())?.replace(/\s+/g, ' ').trim(),
+      empty: await page.getByText('No recipe matches your filters').count(),
+      selected: await selectedTags(),
+      shown: (await galleryNames.allTextContents()).sort(),
+    });
+    const wanted = {
+      counted: `${expected.length} / ${recipes.length}`,
+      empty: expected.length ? 0 : 1,
+      selected: selected.map(tagLabel).sort(),
+      shown: expected,
     };
-    const category = page.getByRole('combobox', { name: 'Filter by category' });
-    await category.fill('Commerce');
-    await page.locator('[data-ods="combobox-content"] [role="option"]', { hasText: 'Commerce' }).click();
-    await shows('', ['Feature List Product Card', 'Media Product Card', 'Order Button']);
-    // "cart" is a tag of two Commerce recipes, in neither name.
-    await shows('cart', ['Feature List Product Card', 'Order Button']);
-    await shows('media', ['Media Product Card']);
-    await shows('chat', []);
+    let last;
+    for (let attempt = 0; attempt < 20; attempt++) {
+      last = await state();
+      if (JSON.stringify(last) === JSON.stringify(wanted)) {
+        return;
+      }
+      await page.waitForTimeout(100);
+    }
+    throw new Error(`${label}: shows ${last.shown.join(', ') || 'none'}, count ${last.counted}, empty state ${last.empty}, selected ${last.selected.join(', ') || 'none'}`);
+  };
+
+  await check('the gallery filter is named "Filter by tag" and offers the tags the recipes declare', async () => {
+    await openGallery();
+    await tagFilter.click();
+    const options = await page.locator('[data-ods="combobox-content"] [role="option"]').allTextContents();
+    const wanted = allTags.map(tagLabel);
+    if (options.map((option) => option.trim()).join() !== wanted.join()) {
+      throw new Error(`options ${options.join(', ') || 'none'}, wanted ${wanted.join(', ')}`);
+    }
+    await page.keyboard.press('Escape');
+  });
+
+  await check('selecting a tag shows the recipes that declare it, a second tag those that declare both', async () => {
+    await openGallery();
+    await selectTag('form');
+    await expectGallery('form', namesWith(['form']), ['form']);
+    await selectTag('interactive');
+    await expectGallery('form + interactive', namesWith(['form', 'interactive']), ['form', 'interactive']);
+    if (!namesWith(['form']).length || namesWith(['form', 'ai']).length) {
+      throw new Error('the recipes changed: pick other tags for this check');
+    }
+    await selectTag('ai');
+    await expectGallery('form + interactive + ai', [], ['form', 'interactive', 'ai']);
+  });
+
+  await check('the selected tags are kept in the URL, and browser back restores the previous selection', async () => {
+    await openGallery();
+    await selectTag('form');
+    await page.waitForURL('**/recipes/components?tags=form', { timeout: 5000 });
+    await selectTag('interactive');
+    await page.waitForURL('**/recipes/components?tags=form%2Cinteractive', { timeout: 5000 });
+    await page.goBack();
+    await page.waitForURL('**/recipes/components?tags=form', { timeout: 5000 });
+    await expectGallery('after back', namesWith(['form']), ['form']);
+    await page.goBack();
+    await page.waitForURL('**/recipes/components', { timeout: 5000 });
+    await expectGallery('after a second back', namesWith([]), []);
+    await page.goForward();
+    await expectGallery('after forward', namesWith(['form']), ['form']);
+  });
+
+  await check('a gallery URL with tags opens filtered, with the tags selected', async () => {
+    await openGallery('?tags=cart');
+    await expectGallery('?tags=cart', namesWith(['cart']), ['cart']);
+    await openGallery('?tags=cart,product');
+    await expectGallery('?tags=cart,product', namesWith(['cart', 'product']), ['cart', 'product']);
+  });
+
+  await check('an unknown or empty tag in the URL is ignored', async () => {
+    for (const query of ['?tags=nope', '?tags=', '?tags=,,']) {
+      await openGallery(query);
+      await expectGallery(query, namesWith([]), []);
+    }
+    await openGallery('?tags=nope,cart');
+    await expectGallery('?tags=nope,cart', namesWith(['cart']), ['cart']);
+  });
+
+  await check('the text search matches a name or a tag and combines with the tag filter', async () => {
+    await openGallery('?tags=product');
+    const search = page.getByRole('searchbox', { name: 'Filter recipes' });
+    for (const term of ['cart', 'media', 'chat']) {
+      await search.fill(term);
+      await expectGallery(`product + "${term}"`, namesWith(['product'], term), ['product']);
+    }
+    // "cart" is a tag, in no recipe name: the search alone still finds it.
+    await openGallery();
+    await search.fill('cart');
+    await expectGallery('"cart"', namesWith([], 'cart'), []);
+    if (!namesWith([], 'cart').length || !namesWith(['product'], 'media').length || namesWith(['product'], 'chat').length) {
+      throw new Error('the recipes changed: pick other terms for this check');
+    }
+  });
+
+  await check('a gallery opened on ?tags= hydrates with its filter and no error', async () => {
+    const errorsBefore = pageErrors.length;
+    await page.goto(`${root}/recipes/components/?tags=form`, { waitUntil: 'domcontentloaded' });
+    await waitHydrated(page);
+    await expectGallery('hydrated from ?tags=form', namesWith(['form']), ['form']);
+    if (pageErrors.length !== errorsBefore) {
+      throw new Error(pageErrors.slice(errorsBefore).join(' / ').slice(0, 200));
+    }
   });
 
   await check('a gallery card opens its recipe at the top of the page', async () => {

@@ -66,6 +66,12 @@ describe('getComponentData', () => {
     assert.deepEqual(data.odsComponents, ['Button', 'Link', 'Text']);
   });
 
+  it('collects the ODS components of every import statement of a file', async () => {
+    const data = await getComponentData(fixture('two-imports'), metadata('two-imports'));
+
+    assert.deepEqual(data.odsComponents, ['Button', 'Link', 'Text']);
+  });
+
   it('rejects a declared variant that has no folder, naming the recipe and the variant', async () => {
     await assert.rejects(
       getComponentData(fixture('missing-folder'), metadata('missing-folder', ['a', 'b'])),

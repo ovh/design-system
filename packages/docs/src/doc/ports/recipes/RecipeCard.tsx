@@ -12,6 +12,7 @@ import { TABS_SIZE, TABS_VARIANT, Tab, TabContent, TabList, Tabs } from '../../.
 import { Link } from '../../../ods';
 import { useCodeTheme } from '../../CodeBlock';
 import { cx } from '../cx';
+import { RecipeTags } from './RecipeTags';
 import styles from './recipeCard.module.css';
 
 type Recipe = ComponentMetadataWithSources;
@@ -107,7 +108,7 @@ const RecipeSource = ({ recipe }: { recipe: Recipe }) => {
   );
 };
 
-/* Gallery card: the recipe's name links to its page, with the live preview below. The code lives on
+/* Gallery card: the recipe's name links to its page, with its tags and the live preview below. The code lives on
    the page itself. Under a component page's "Recipes" h2, the cards are its h3 children. */
 const RecipeCard = memo(({ level = 2, path, recipe }: { level?: 2 | 3, path: string, recipe: Recipe }) => {
   const Title = level === 3 ? 'h3' : 'h2';
@@ -118,6 +119,10 @@ const RecipeCard = memo(({ level = 2, path, recipe }: { level?: 2 | 3, path: str
         <Title className={ styles['recipe-card__inner__header'] }>
           <Link as={ RouterLink } to={ path }>{ recipe.name }</Link>
         </Title>
+
+        <div className={ styles['recipe-card__inner__tags'] }>
+          <RecipeTags tags={ recipe.tags ?? [] } />
+        </div>
 
         <RecipePreview recipe={ recipe } />
       </Card>

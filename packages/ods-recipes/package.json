@@ -31,7 +31,9 @@
     "build:scripts": "rimraf scripts/dist && tsc -b && vite build --outDir scripts/dist -c scripts/vite.config.js",
     "clean": "rimraf dist && rimraf scripts/dist",
     "generate:json": "npm run build:scripts && node scripts/generate-recipes-json.js",
-    "lint:ts": "eslint 'src/constants/**/*.{ts,tsx}'"
+    "lint:ts": "eslint 'src/constants/**/*.{ts,tsx}'",
+    "test:spec": "node --test 'scripts/tests/*.spec.mjs'",
+    "test:spec:ci": "pnpm run test:spec"
   },
   "dependencies": {
     "@ovhcloud/ods-react": "workspace:*",

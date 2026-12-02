@@ -45,7 +45,7 @@
     "@types/react-dom": "19.2.5",
     "@vitejs/plugin-react": "5.2.0",
     "autoprefixer": "10.5.4",
-    "glob": "13.0.6",
+    "glob": "14.0.6",
     "postcss": "8.5.26",
     "react": "19.2.8",
     "react-dom": "19.2.8",

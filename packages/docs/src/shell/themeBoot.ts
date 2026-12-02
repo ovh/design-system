@@ -2,7 +2,7 @@
    TopbarSelects.tsx) and for the script the pre-rendered pages run before their first paint
    (scripts/prerender.mjs), so that both read the same keys the same way. */
 
-type Brand = 'blue-jeans' | 'default';
+type Brand = 'blue-jeans' | 'default' | 'white-label';
 type Scheme = 'dark' | 'light';
 type ThemeChoice = Scheme | 'system';
 
@@ -16,6 +16,8 @@ const THEME_FILES: Record<string, string> = {
   'blue-jeans-dark': '@ovhcloud/ods-themes/blue-jeans-dark/css',
   'blue-jeans-light': '@ovhcloud/ods-themes/blue-jeans/css',
   'default-dark': '@ovhcloud/ods-themes/aluminium-dark/css',
+  'white-label-dark': '@ovhcloud/ods-themes/white-label-dark/css',
+  'white-label-light': '@ovhcloud/ods-themes/white-label/css',
 };
 
 /* Self-contained, since it is also written as is into the head of the pre-rendered pages: no import,
@@ -24,8 +26,9 @@ const THEME_FILES: Record<string, string> = {
 function readStoredTheme(): { brand: Brand, choice: ThemeChoice, scheme: Scheme } {
   const stored = JSON.parse(localStorage.getItem('ods-doc-theme') || '""');
   const choice: ThemeChoice = stored === 'dark' || stored === 'light' ? stored : 'system';
+  const brand = localStorage.getItem('ods-doc-brand');
   return {
-    brand: localStorage.getItem('ods-doc-brand') === 'blue-jeans' ? 'blue-jeans' : 'default',
+    brand: brand === 'blue-jeans' || brand === 'white-label' ? brand : 'default',
     choice,
     scheme: choice === 'dark' || (choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
   };

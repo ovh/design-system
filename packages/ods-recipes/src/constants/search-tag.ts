@@ -4,9 +4,11 @@ enum SEARCH_TAG {
   dialog = 'dialog',
   form = 'form',
   interactive = 'interactive',
+  media = 'media',
   presentation = 'presentation',
   product = 'product',
   status = 'status',
+  website = 'website',
 }
 
 type SearchTag = `${SEARCH_TAG}`;

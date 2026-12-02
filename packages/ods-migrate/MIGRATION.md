@@ -294,7 +294,7 @@ The theme imports through the package exports keep working: `@ovhcloud/ods-theme
 | `src/default/index`, `fonts`, `default` (Sass, BC-32) | `src/aluminium/light`, `src/fonts`, `src/aluminium/light` + `src/fonts-base64` | rewritten (the export path for a `pkg:` URL) |
 | `src/default/variables` (Sass, BC-05, BC-32) | the breakpoints in `@ovhcloud/ods-react/style`, the kept palette in `src/aluminium/variables` | once the token pass rewrote the removed variables: pointed at `@ovhcloud/ods-react/style` (same namespace) when only breakpoints are read, at `src/aluminium/variables` for the kept palette, both when both are read, removed when nothing is read; marked while a removed variable is still read, and for an `@import` that the stylesheets after it may read |
 | A CDN URL pinned to 19 (`ods-themes@19.7.3/dist/default/…`, and the font folder `source-sans-pro` → `source-sans-3`) | the v20 path exists only in 20 | the path and the version move together (`@20.0.0`), with a `?` |
-| `import { ODS_THEME, ODS_THEMES } from '@ovhcloud/ods-themes'` (BC-33) | the theme names: `'default'`, `'aluminium-dark'`, `'blue-jeans'`, `'blue-jeans-dark'` | removed when the file does not use them, marked otherwise |
+| `import { ODS_THEME, ODS_THEMES } from '@ovhcloud/ods-themes'` (BC-33) | the theme names: `'default'`, `'aluminium-dark'`, `'blue-jeans'`, `'blue-jeans-dark'`, `'white-label'`, `'white-label-dark'` | removed when the file does not use them, marked otherwise |
 | `@ovhcloud/ods-themes/default/tokens` (BC-06) | same path, but every key is renamed, `root` gives resolved values, `refs` the `var()` | the import is marked, and so is a v19 prefix used to filter the keys (`k.startsWith('--ods-color-')`) |
 
 ---

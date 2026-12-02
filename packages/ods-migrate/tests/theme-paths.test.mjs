@@ -296,7 +296,7 @@ describe('theme paths: BC-33, ODS_THEME and ODS_THEMES', () => {
   it('marks the import while the file uses it, with the theme names', () => {
     const source = "import { ODS_THEME, ODS_THEMES } from '@ovhcloud/ods-themes';\nconst theme = ODS_THEME.default;\n";
     const { output, todos } = script(source);
-    assert.match(output, /^\/\* TODO\(ods-v20\): @ovhcloud\/ods-themes has no JavaScript entry point in v20: ODS_THEME and ODS_THEMES are removed\. Write the theme names instead .*'default', 'aluminium-dark', 'blue-jeans' and 'blue-jeans-dark'/);
+    assert.match(output, /^\/\* TODO\(ods-v20\): @ovhcloud\/ods-themes has no JavaScript entry point in v20: ODS_THEME and ODS_THEMES are removed\. Write the theme names instead .*'default', 'aluminium-dark', 'blue-jeans', 'blue-jeans-dark', 'white-label' and 'white-label-dark'/);
     assert.equal(todos.length, 1);
     assert.equal(script(output).output, output);
   });

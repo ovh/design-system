@@ -1538,7 +1538,7 @@
       "slug": "ovhcloud-design-system-get-started",
       "title": "Get Started",
       "type": "overview",
-      "tokens": 1174,
+      "tokens": 1182,
       "url": "./ovhcloud-design-system-get-started.txt"
     },
     {
@@ -1580,7 +1580,7 @@
       "slug": "ovhcloud-design-system-customize-themes",
       "title": "Themes",
       "type": "overview",
-      "tokens": 2001,
+      "tokens": 2184,
       "url": "./ovhcloud-design-system-customize-themes.txt"
     },
     {
@@ -1671,7 +1671,7 @@
       "slug": "ovhcloud-design-system-upgrade-migration-19-x-to-20-x",
       "title": "Migration 19.x to 20.x",
       "type": "overview",
-      "tokens": 21363,
+      "tokens": 21384,
       "url": "./ovhcloud-design-system-upgrade-migration-19-x-to-20-x.txt"
     },
     {

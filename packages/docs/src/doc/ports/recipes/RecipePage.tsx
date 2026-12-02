@@ -8,6 +8,7 @@ import { DocArticle } from '../../DocArticle';
 import { BestPractices } from '../../DocComponents';
 import { Heading } from '../../Heading';
 import { type Recipe, RecipePreview, RecipeSource } from './RecipeCard';
+import { RecipeTags } from './RecipeTags';
 import styles from './recipePage.module.css';
 
 const COMPONENT_PAGES = flattenPages().filter((page) => page.kind === 'component');
@@ -116,7 +117,7 @@ const emphasize = (markdown: string, keywords: string[]): string => {
     .join('\n');
 };
 
-/* A recipe as a full documentation page, laid out like a component page: a one-line summary, the live
+/* A recipe as a full documentation page, laid out like a component page: its tags, a one-line summary, the live
    preview, the ODS components it is built from, the README as overview, and the source. */
 const RecipePage = ({ recipeKey }: { recipeKey: string }) => {
   const recipe = (odsRecipeJson.component as Record<string, Recipe>)[recipeKey];
@@ -133,6 +134,10 @@ const RecipePage = ({ recipeKey }: { recipeKey: string }) => {
 
   return (
     <DocArticle>
+      <div className={ styles['recipe-page__tags'] }>
+        <RecipeTags tags={ recipe.tags ?? [] } />
+      </div>
+
       { summary && <p><em><Markdown options={{ forceInline: true }}>{ emphasize(summary, keywords) }</Markdown></em></p> }
 
       <div className={ styles['recipe-page__block'] }>

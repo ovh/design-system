@@ -1,6 +1,6 @@
 // Recipe pages: the README cases the page lays out (Do's & don'ts, a README opening on a
 // sub-heading, a TODO placeholder), the components and source sections, the preview on a phone,
-// the gallery tag filter and its URL, the scroll position when a gallery card opens its page and back, the card
+// the gallery tag filter and its URL, the tags of a recipe as links, the scroll position when a gallery card opens its page and back, the card
 // headings on a component page, and the feature list tooltip triggers.
 import { createRequire } from 'node:module';
 import { makeChecker, waitHydrated } from './helpers.mjs';
@@ -101,8 +101,8 @@ async function suite(browser, { base, version }) {
     .sort();
   const galleryNames = page.locator('[class*="recipe-card__inner__header"] a');
   const tagFilter = page.getByRole('combobox', { name: 'Filter by tag' });
+  // The trailing slash: tests/ghpages-server.mjs redirects a folder without it, and drops the query.
   const openGallery = async (query = '') => {
-    // The trailing slash: tests/ghpages-server.mjs redirects a folder without it, and drops the query.
     await page.goto(`${root}/recipes/components/${query}`, { waitUntil: 'domcontentloaded' });
     await page.locator('[class*="gallery-toolbar__count"]').waitFor({ timeout: 15000 });
   };
@@ -208,6 +208,31 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  const tagLinks = (scope) => scope.getByRole('list', { name: 'Tags' }).getByRole('link');
+  const chat = recipeJson.component.chat;
+
+  await check('a recipe page lists its tags as links, above the summary (chat)', async () => {
+    await open('chat');
+    const labels = (await tagLinks(page).allTextContents()).map((label) => label.trim());
+    const wanted = chat.tags.map(tagLabel);
+    const beforePreview = await page.evaluate(() => {
+      const list = document.querySelector('ul[aria-label="Tags"]');
+      const preview = document.querySelector('[class*="recipe-page__block"]');
+      return !!list && !!preview && !!(list.compareDocumentPosition(preview) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    if (labels.join() !== wanted.join() || !beforePreview || !(await hasSummary())) {
+      throw new Error(`tags ${labels.join(', ') || 'none'}, wanted ${wanted.join(', ')}, before the preview ${beforePreview}, summary ${await hasSummary()}`);
+    }
+  });
+
+  await check('a tag of a recipe page opens the gallery filtered on it (chat)', async () => {
+    await open('chat');
+    const tag = chat.tags[0];
+    await tagLinks(page).filter({ hasText: tagLabel(tag) }).click();
+    await page.waitForURL(`**/recipes/components?tags=${tag}`, { timeout: 10000 });
+    await expectGallery(`from the "${tag}" tag`, namesWith([tag]), [tag]);
+  });
+
   await check('a gallery opened on ?tags= hydrates with its filter and no error', async () => {
     const errorsBefore = pageErrors.length;
     await page.goto(`${root}/recipes/components/?tags=form`, { waitUntil: 'domcontentloaded' });
@@ -215,6 +240,59 @@ async function suite(browser, { base, version }) {
     await expectGallery('hydrated from ?tags=form', namesWith(['form']), ['form']);
     if (pageErrors.length !== errorsBefore) {
       throw new Error(pageErrors.slice(errorsBefore).join(' / ').slice(0, 200));
+    }
+  });
+
+  await check('each tag link of a recipe page is named after its tag', async () => {
+    await open('chat');
+    const names = await tagLinks(page).evaluateAll((all) => all.map((link) => link.getAttribute('aria-label')));
+    const wanted = chat.tags.map((tag) => `Recipes tagged ${tagLabel(tag)}`);
+    if (names.join('|') !== wanted.join('|')) {
+      throw new Error(`names ${names.join(', ') || 'none'}, wanted ${wanted.join(', ')}`);
+    }
+  });
+
+  await check('a tag link is reached with the keyboard and shows a focus ring (chat)', async () => {
+    await open('chat');
+    const link = tagLinks(page).first();
+    // Focus set from the keyboard: Tab from the element right before the link in the tab order.
+    await link.evaluate((el) => {
+      const focusable = [...document.querySelectorAll('a[href], button, input, [tabindex]:not([tabindex="-1"])')];
+      focusable[focusable.indexOf(el) - 1]?.focus();
+    });
+    await page.keyboard.press('Tab');
+    const state = await link.evaluate((el) => ({
+      focused: document.activeElement === el,
+      style: getComputedStyle(el).outlineStyle,
+      visible: el.matches(':focus-visible'),
+      width: parseFloat(getComputedStyle(el).outlineWidth),
+    }));
+    if (!state.focused || !state.visible || state.style === 'none' || !(state.width > 0)) {
+      throw new Error(JSON.stringify(state));
+    }
+  });
+
+  await check('a gallery card shows the tags of its recipe, each a link to the filtered gallery', async () => {
+    await openGallery();
+    const card = page.locator('[class*="recipe-card__inner"]', { has: page.getByRole('link', { exact: true, name: chat.name }) }).first();
+    const links = tagLinks(card);
+    const labels = (await links.allTextContents()).map((label) => label.trim());
+    const hrefs = await links.evaluateAll((all) => all.map((link) => `${new URL(link.href).pathname.split('/').slice(-2).join('/')}${new URL(link.href).search}`));
+    const wantedHrefs = chat.tags.map((tag) => `recipes/components?tags=${tag}`);
+    if (labels.join() !== chat.tags.map(tagLabel).join() || hrefs.join() !== wantedHrefs.join()) {
+      throw new Error(`tags ${labels.join(', ') || 'none'}, links ${hrefs.join(', ') || 'none'}`);
+    }
+    await links.last().click();
+    await expectGallery('from a card tag', namesWith([chat.tags.at(-1)]), [chat.tags.at(-1)]);
+  });
+
+  await check('the related recipes of a component page show their tags (tooltip)', async () => {
+    await page.goto(`${root}/components/tooltip/examples`, { waitUntil: 'domcontentloaded' });
+    await page.locator('[class*="recipe-card__inner__header"]').first().waitFor({ timeout: 15000 });
+    const cards = await page.locator('[class*="recipe-card__inner__header"]').count();
+    const lists = await page.getByRole('list', { name: 'Tags' }).count();
+    if (!cards || lists !== cards) {
+      throw new Error(`${cards} card(s), ${lists} tag list(s)`);
     }
   });
 

@@ -5,17 +5,8 @@ import { ICON_NAME } from '../../../../../ods-react/src/components/icon/src';
 import { MESSAGE_STATUS, Message, MessageBody, MessageIcon } from '../../../../../ods-react/src/components/message/src';
 import { GalleryToolbar } from '../../../componentGallery/GalleryToolbar';
 import { RecipeCard, type Recipe } from './RecipeCard';
+import { TAGS_PARAM, tagLabel } from './RecipeTags';
 import styles from './recipes.module.css';
-
-const GALLERY_PATH = '/recipes/components';
-const TAGS_PARAM = 'tags';
-/* Tags whose label is not the tag with a capital letter. */
-const TAG_LABELS: Record<string, string> = { ai: 'AI' };
-
-const tagLabel = (tag: string): string => TAG_LABELS[tag] ?? `${tag.charAt(0).toUpperCase()}${tag.slice(1)}`;
-
-/* The gallery showing the recipes that carry this tag. */
-const galleryTagPath = (tag: string): string => `${GALLERY_PATH}?${new URLSearchParams({ [TAGS_PARAM]: tag })}`;
 
 interface RecipeEntry {
   key: string;
@@ -23,8 +14,8 @@ interface RecipeEntry {
 }
 
 /* Searchable grid of ready-to-use UI patterns, from @ovhcloud/ods-recipes. The gallery filters on
-   the tags the recipes declare and keeps the selection in the URL (the "tags" parameter, a comma-separated list), so that a set of
-   recipes is a link. */
+   the tags the recipes declare and keeps the selection in the URL (the "tags" parameter, a
+   comma-separated list), so that a set of recipes is a link. */
 const Recipes = ({ component, searchable = false }: { component?: string, searchable?: boolean }) => {
   const [search, setSearch] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
@@ -123,4 +114,4 @@ function hasRecipesFor(component: string): boolean {
   return keys.some((key) => (map[key]?.odsComponents ?? []).includes(component));
 }
 
-export { Recipes, hasRecipesFor, tagLabel };
+export { Recipes, hasRecipesFor };

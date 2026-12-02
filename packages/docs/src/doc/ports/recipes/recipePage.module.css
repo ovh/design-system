@@ -1,3 +1,8 @@
+/* The tags open the page, above the summary line. */
+.recipe-page__tags {
+  margin-bottom: 12px;
+}
+
 /* A plain bulleted list, flowing into as many 10rem+ columns as fit (at most three). */
 .recipe-page__components {
   columns: 3 10rem;

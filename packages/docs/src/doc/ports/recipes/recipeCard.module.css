@@ -16,6 +16,10 @@
   font-weight: var(--ods-semantic-font-weight-semibold);
 }
 
+.recipe-card__inner__tags {
+  margin-top: 8px;
+}
+
 .recipe-card__inner__canvas {
   margin-top: 12px;
   border: 1px solid var(--ods-semantic-color-border-neutral-subtle);

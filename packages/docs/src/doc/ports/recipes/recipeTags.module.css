@@ -1,0 +1,25 @@
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The link takes the shape of its badge (a pill), so that the focus ring follows it. */
+.recipe-tags__link {
+  display: inline-flex;
+  border-radius: var(--ods-semantic-size-radius-full);
+  text-decoration: none;
+}
+
+.recipe-tags__link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ods-semantic-color-content-text);
+}
+
+.recipe-tags__link:focus-visible {
+  outline: var(--ods-semantic-border-focus-style) var(--ods-semantic-border-focus-thickness) var(--ods-semantic-color-focus);
+  outline-offset: var(--ods-semantic-border-focus-offset);
+}

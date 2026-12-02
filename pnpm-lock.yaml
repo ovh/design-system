@@ -1023,6 +1023,12 @@ importers:
         specifier: workspace:*
         version: link:../../../../ods-react
 
+  packages/ods-recipes/src/components/password-field:
+    dependencies:
+      '@ovhcloud/ods-react':
+        specifier: workspace:*
+        version: link:../../../../ods-react
+
   packages/ods-recipes/src/components/range-input:
     dependencies:
       '@ovhcloud/ods-react':

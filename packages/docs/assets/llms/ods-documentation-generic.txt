@@ -8063,7 +8063,7 @@ slug: recipes-components
 category: generic
 type: overview
 version: 20.0.0
-tokens: 680
+tokens: 719
 source: https://ovh.github.io/design-system/v20.0.0/llms/recipes-components.txt
 ---
 
@@ -8130,6 +8130,12 @@ ODS components used: Card, Icon, Link, Medium, Text
 Tags: cart, interactive
 
 ODS components used: Icon
+
+## Password Field
+
+Tags: form, interactive
+
+ODS components used: FormField, FormFieldHelper, FormFieldLabel, Icon, Meter, Password, Text, VisuallyHidden
 
 ## Range Input
 

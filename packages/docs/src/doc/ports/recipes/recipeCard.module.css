@@ -26,7 +26,13 @@
 }
 
 .recipe-card__inner__canvas__preview {
+  background-color: var(--ods-semantic-color-surface-page);
   padding: 8px;
+  color: var(--ods-semantic-color-content-text);
+}
+
+.recipe-card__inner__canvas__preview--raised {
+  background-color: var(--ods-semantic-color-surface-raised);
 }
 
 .recipe-card__inner__code {

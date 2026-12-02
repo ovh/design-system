@@ -1,7 +1,7 @@
 // Recipe pages: the README cases the page lays out (Do's & don'ts, a README opening on a
 // sub-heading, a TODO placeholder), the components and source sections, the preview on a phone,
 // the gallery filters, the scroll position when a gallery card opens its page and back, the card
-// headings on a component page, and the feature list tooltip triggers.
+// headings on a component page, the feature list tooltip triggers, and the preview in the scheme picked.
 import { makeChecker } from './helpers.mjs';
 
 async function suite(browser, { base, version }) {
@@ -187,6 +187,22 @@ async function suite(browser, { base, version }) {
     const roles = [...new Set(await triggers.evaluateAll((all) => all.map((trigger) => trigger.getAttribute('role'))))];
     if (roles.join() !== 'button') {
       throw new Error(`role ${roles.join(', ')}`);
+    }
+  });
+
+  await check('the preview follows the scheme picked in the topbar, like the component demos (chat)', async () => {
+    await open('chat');
+    const pickScheme = async (label) => {
+      await page.locator('[data-testid="theme-menu"]').click();
+      await page.getByRole('menuitem', { name: label }).click();
+      await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, label === 'Dark', { timeout: 5000 });
+    };
+    await pickScheme('Dark');
+    const [preview, root] = await page.locator('[class*="recipe-card__inner__canvas__preview"]').evaluate((el) => [el, document.documentElement]
+      .map((node) => getComputedStyle(node).getPropertyValue('--ods-semantic-color-surface-page').trim()));
+    await pickScheme('System');
+    if (preview !== root) {
+      throw new Error(`surface-page ${preview} in the preview, ${root} on the page`);
     }
   });
 

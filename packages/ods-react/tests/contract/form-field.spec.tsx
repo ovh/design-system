@@ -63,9 +63,10 @@ describe('FormField contract', () => {
     it('should be named by the label', async() => {
       const { container, label } = await renderInFormField(field, false);
       const target = label.htmlFor ? document.getElementById(label.htmlFor) : null;
-      const labelledBy = controls(container).filter((element) => ids(element, 'aria-labelledby').includes(label.id));
+      // A label targeting an element hidden from assistive technologies names nothing they reach.
+      const named = controls(container).filter((element) => element.id === label.htmlFor || ids(element, 'aria-labelledby').includes(label.id));
 
-      expect(target !== null || labelledBy.length > 0).toBe(true);
+      expect(named.length).toBeGreaterThan(0);
       if (label.htmlFor) {
         expect(target).not.toBeNull();
       }

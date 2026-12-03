@@ -1,4 +1,4 @@
-@use '@ovhcloud/ods-react/style' as ods;
+@use '../../styles/link' as link;
 
 // The text of a text and media section, shared by every variant: title, badges, description and actions.
 .text-media-body {
@@ -37,10 +37,7 @@
   }
 
   a {
-    @include ods.ods-link;
-
-    display: inline;
-    width: auto;
+    @include link.inline-link;
   }
 }
 

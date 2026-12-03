@@ -1,9 +1,10 @@
 /**
  * @jest-environment jsdom
  */
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { type JSX, useState } from 'react';
 import { FormField } from '../../../form-field/src';
-import { Datepicker, DatepickerContent, DatepickerControl } from '../../src';
+import { Datepicker, DatepickerContent, DatepickerControl, type DatepickerValueChangeDetail } from '../../src';
 
 describe('Datepicker invalid state', () => {
   it('should mark the input as invalid with the invalid prop', () => {
@@ -44,5 +45,39 @@ describe('Datepicker disabled week days', () => {
 
       expect([cell.getAttribute('data-value'), cell.hasAttribute('data-unavailable')]).toEqual([cell.getAttribute('data-value'), [0, 6].includes(weekDay)]);
     });
+  });
+});
+
+describe('Datepicker controlled value', () => {
+  // Run again west of Paris by the test:spec script, where the day before used to be selected.
+  it('should select the day the user clicks', async() => {
+    const onValueChange = jest.fn();
+
+    function App(): JSX.Element {
+      const [value, setValue] = useState<Date | null>(new Date(2026, 8, 1));
+
+      return (
+        <Datepicker
+          defaultOpen
+          onValueChange={ (detail: DatepickerValueChangeDetail) => {
+            onValueChange(detail);
+            setValue(detail.value);
+          }}
+          value={ value }>
+          <DatepickerControl />
+          <DatepickerContent createPortal={ false } />
+        </Datepicker>
+      );
+    }
+
+    const { container } = render(<App />);
+    await act(async() => {
+      fireEvent.click(container.querySelector('[data-part="table-cell-trigger"][data-value="2026-09-15"]')!);
+    });
+    const date: Date = onValueChange.mock.calls[0][0].value;
+
+    expect([date.getFullYear(), date.getMonth(), date.getDate()]).toEqual([2026, 8, 15]);
+    expect(container.querySelector('[data-part="table-cell-trigger"][data-selected]')?.getAttribute('data-value')).toBe('2026-09-15');
+    expect(screen.getByRole<HTMLInputElement>('textbox').value).toBe('09/15/2026');
   });
 });

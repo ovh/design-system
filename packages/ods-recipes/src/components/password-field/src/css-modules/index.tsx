@@ -11,7 +11,7 @@ const MESSAGES = {
   strength: (level: string): string => `Strength: ${level}`,
 };
 
-// In Unicode code points, so that an emoji counts as one character.
+// In Unicode code points, as NIST SP 800-63B asks.
 const countCharacters = (password: string): number => [...password].length;
 
 // Replace these rules with your own password policy.
@@ -22,17 +22,17 @@ const RULES = [
   { label: 'At least one symbol, such as ! or #', test: (password: string): boolean => /[\p{P}\p{S}]/u.test(password) },
 ];
 
-// The strength grows with the length, which weighs the most in a password.
+// The strength grows with the length, which weighs the most in a password. LEVELS starts at 0 and is sorted by length.
 const LEVELS = [
   { label: 'Very weak', minLength: 0 },
   { label: 'Weak', minLength: 8 },
-  { label: 'Fair', minLength: 12 },
+  { accepted: true, label: 'Fair', minLength: 12 },
   { label: 'Strong', minLength: 16 },
   { label: 'Very strong', minLength: 20 },
 ];
 
 // The level of a password that just meets every rule: below it the meter is critical, on it a warning, above it normal.
-const ACCEPTED_LEVEL = 2;
+const ACCEPTED_LEVEL = LEVELS.findIndex(({ accepted }) => accepted);
 
 const PasswordField = (): JSX.Element => {
   const [password, setPassword] = useState('');
@@ -41,11 +41,11 @@ const PasswordField = (): JSX.Element => {
   const rulesId = `${id}-rules`;
   // Replaces the description FormField gives the field: add the id of a FormFieldError here too.
   const describedBy = `${levelId} ${rulesId}`;
-  const metRules = RULES.map(({ test }) => test(password));
+  const rules = RULES.map(({ label, test }) => ({ label, met: test(password) }));
   const lengthLevel = LEVELS.filter(({ minLength }) => countCharacters(password) >= minLength).length - 1;
   // Until the password meets every rule, its strength stays below the accepted level, so the meter never contradicts the list.
-  const level = metRules.every(Boolean) ? Math.max(lengthLevel, ACCEPTED_LEVEL) : Math.min(lengthLevel, ACCEPTED_LEVEL - 1);
-  const strength = password ? LEVELS[level].label : MESSAGES.empty;
+  const level = rules.every(({ met }) => met) ? Math.max(lengthLevel, ACCEPTED_LEVEL) : Math.min(lengthLevel, ACCEPTED_LEVEL - 1);
+  const strength = password ? LEVELS[level]?.label ?? '' : MESSAGES.empty;
 
   function onPasswordChange(event: ChangeEvent<HTMLInputElement>): void {
     setPassword(event.target.value);
@@ -91,25 +91,25 @@ const PasswordField = (): JSX.Element => {
         className={ style['password-field__rules'] }
         id={ rulesId }>
         {
-          RULES.map(({ label }, index) => (
+          rules.map(({ label, met }) => (
             <Text
               as="li"
               className={ classNames(
                 style['password-field__rules__rule'],
-                { [style['password-field__rules__rule--met']]: metRules[index] },
+                { [style['password-field__rules__rule--met']]: met },
               )}
               key={ label }
               preset={ TEXT_PRESET.small }>
               <Icon
                 className={ style['password-field__rules__rule__icon'] }
-                name={ metRules[index] ? ICON_NAME.check : ICON_NAME.minus } />
+                name={ met ? ICON_NAME.check : ICON_NAME.minus } />
 
               <span aria-hidden="true">
                 { label }
               </span>
 
               <VisuallyHidden>
-                { MESSAGES.rule(label, metRules[index]) }
+                { MESSAGES.rule(label, met) }
               </VisuallyHidden>
             </Text>
           ))

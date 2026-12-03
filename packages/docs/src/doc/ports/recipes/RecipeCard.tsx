@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectControl, type SelectItem, type SelectValue
 import { TABS_SIZE, TABS_VARIANT, Tab, TabContent, TabList, Tabs } from '../../../../../ods-react/src/components/tabs/src';
 import { Link } from '../../../ods';
 import { useCodeTheme } from '../../CodeBlock';
-import { ResetTheme } from './ResetTheme';
+import { cx } from '../cx';
 import styles from './recipeCard.module.css';
 
 type Recipe = ComponentMetadataWithSources;
@@ -36,7 +36,7 @@ const extRank = (ext: string): number => {
 /* Recipes designed to sit on a raised surface (a card, a panel) rather than on the page. */
 const RAISED_RECIPES = new Set(['Chat', 'DataGrid', 'DataGridWithQueryFilter', 'EmailField', 'OrderButton', 'RangeInput']);
 
-/* The recipe rendered live, on the forced light theme. */
+/* The recipe rendered live, in the theme the reader picked. */
 const RecipePreview = ({ recipe }: { recipe: Recipe }) => {
   const Preview = useMemo(
     () => (RECIPES as unknown as Record<string, ComponentRecipe>)[recipe.reactTag]?.CssModule as ComponentType | null,
@@ -45,11 +45,9 @@ const RecipePreview = ({ recipe }: { recipe: Recipe }) => {
 
   return (
     <div className={ styles['recipe-card__inner__canvas'] }>
-      <ResetTheme style={ RAISED_RECIPES.has(recipe.reactTag) ? { backgroundColor: 'var(--ods-semantic-color-surface-raised)' } : undefined }>
-        <div className={ styles['recipe-card__inner__canvas__preview'] }>
-          { Preview && <Preview /> }
-        </div>
-      </ResetTheme>
+      <div className={ cx(styles['recipe-card__inner__canvas__preview'], RAISED_RECIPES.has(recipe.reactTag) && styles['recipe-card__inner__canvas__preview--raised']) }>
+        { Preview && <Preview /> }
+      </div>
     </div>
   );
 };
@@ -86,19 +84,17 @@ const RecipeSource = ({ recipe }: { recipe: Recipe }) => {
     <div className={ styles['recipe-card__inner__code'] }>
       { tabs.length > 0 ? (
         <Tabs defaultValue={ tabs[0]?.filename } size={ TABS_SIZE.xs } variant={ TABS_VARIANT.switch }>
-          <ResetTheme style={{ backgroundColor: 'transparent' }}>
-            <div className={ styles['recipe-card__inner__code__toolbar'] }>
-              <TabList>
-                { tabs.map((tab) => <Tab key={ tab.filename } value={ tab.filename }>{ tab.filename }</Tab>) }
-              </TabList>
-              { styleModeItems.length > 1 && (
-                <Select items={ styleModeItems } onValueChange={ (detail: SelectValueChangeDetail) => setMode(detail.value[0] as Source) } value={ [mode] }>
-                  <SelectControl />
-                  <SelectContent />
-                </Select>
-              ) }
-            </div>
-          </ResetTheme>
+          <div className={ styles['recipe-card__inner__code__toolbar'] }>
+            <TabList>
+              { tabs.map((tab) => <Tab key={ tab.filename } value={ tab.filename }>{ tab.filename }</Tab>) }
+            </TabList>
+            { styleModeItems.length > 1 && (
+              <Select items={ styleModeItems } onValueChange={ (detail: SelectValueChangeDetail) => setMode(detail.value[0] as Source) } value={ [mode] }>
+                <SelectControl />
+                <SelectContent />
+              </Select>
+            ) }
+          </div>
 
           { tabs.map((tab) => (
             <TabContent className={ styles['recipe-card__inner__code__panel'] } key={ tab.filename } value={ tab.filename }>

@@ -1,5 +1,5 @@
 // DX lot 1: full-text palette search, View-as-Markdown links, heading anchors.
-import { waitHydrated } from './helpers.mjs';
+import { pickScheme, waitHydrated } from './helpers.mjs';
 
 // The page content scrolls in .shell__content: a section is in view once its
 // heading sits at the top of it.
@@ -128,16 +128,9 @@ async function suite(browser, { base, version }) {
   const mdLink = page.locator('[data-testid="view-as-markdown"]');
   await mdLink.waitFor({ timeout: 10000 });
   ok('View as Markdown is a link that opens a new tab', await mdLink.evaluate((el) => el.tagName === 'A' && el.getAttribute('target') === '_blank'));
-  // Its text stays readable on its own ground in the dark theme, hovered or not. The dark scheme
-  // is picked from the Color scheme menu: it loads the dark theme stylesheet, which a bare
-  // data-theme attribute does not.
-  const pickScheme = async (label) => {
-    await page.locator('[data-testid="theme-menu"]').click();
-    await page.getByRole('menuitem', { name: label }).click();
-    await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, label === 'Dark', { timeout: 5000 });
-  };
+  // Its text stays readable on its own ground in the dark theme, hovered or not.
   const darkContrasts = [];
-  await pickScheme('Dark');
+  await pickScheme(page, 'Dark');
   for (const hover of [false, true]) {
     if (hover) {
       await mdLink.hover();
@@ -162,7 +155,7 @@ async function suite(browser, { base, version }) {
     }));
   }
   await page.mouse.move(0, 0);
-  await pickScheme('System');
+  await pickScheme(page, 'System');
   ok('View as Markdown reaches 4.5:1 in the dark theme', darkContrasts.every((ratio) => ratio >= 4.5), darkContrasts.join(' / '));
   const mdHref = await mdLink.getAttribute('href') ?? '';
   ok('View as Markdown targets the page llms doc', /llms\/react-components-button--documentation\.txt$/.test(mdHref), mdHref);

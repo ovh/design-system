@@ -30540,7 +30540,7 @@ ODS components used: Avatar, Button, Clipboard, ClipboardTrigger, FileThumbnail,
 
 Tags: form, interactive
 
-ODS components used: Checkbox, CheckboxControl, CheckboxGroup, CheckboxLabel, FormField, FormFieldLabel, Text, Tile
+ODS components used: Checkbox, CheckboxControl, CheckboxGroup, CheckboxLabel, FormField, FormFieldHelper, FormFieldLabel, Text, Tile
 
 ## Config Tile
 
@@ -30600,7 +30600,7 @@ ODS components used: Icon
 
 Tags: form, interactive
 
-ODS components used: FormField, FormFieldLabel, Radio, RadioControl, RadioGroup, RadioLabel, Text, Tile
+ODS components used: FormField, FormFieldHelper, FormFieldLabel, Radio, RadioControl, RadioGroup, RadioLabel, Text, Tile
 
 ## Range Input
 

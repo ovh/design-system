@@ -8063,7 +8063,7 @@ slug: recipes-components
 category: generic
 type: overview
 version: 20.0.0
-tokens: 760
+tokens: 768
 source: https://ovh.github.io/design-system/v20.0.0/llms/recipes-components.txt
 ---
 
@@ -8081,7 +8081,7 @@ ODS components used: Avatar, Button, Clipboard, ClipboardTrigger, FileThumbnail,
 
 Tags: form, interactive
 
-ODS components used: Checkbox, CheckboxControl, CheckboxGroup, CheckboxLabel, FormField, FormFieldLabel, Text, Tile
+ODS components used: Checkbox, CheckboxControl, CheckboxGroup, CheckboxLabel, FormField, FormFieldHelper, FormFieldLabel, Text, Tile
 
 ## Config Tile
 
@@ -8141,7 +8141,7 @@ ODS components used: Icon
 
 Tags: form, interactive
 
-ODS components used: FormField, FormFieldLabel, Radio, RadioControl, RadioGroup, RadioLabel, Text, Tile
+ODS components used: FormField, FormFieldHelper, FormFieldLabel, Radio, RadioControl, RadioGroup, RadioLabel, Text, Tile
 
 ## Range Input
 

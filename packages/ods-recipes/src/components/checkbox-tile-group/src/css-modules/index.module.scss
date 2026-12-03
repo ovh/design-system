@@ -20,8 +20,10 @@
       align-content: start;
       align-items: center;
       padding: calc(var(--ods-semantic-size-space-inset-block) * 2);
+      // The label fills the tile, so that a click anywhere on it ticks the option.
       width: 100%;
       height: 100%;
+      overflow-wrap: anywhere;
 
       &__description {
         grid-column: 2;

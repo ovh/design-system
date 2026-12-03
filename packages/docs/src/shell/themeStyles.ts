@@ -3,14 +3,16 @@
 import aluminiumDarkCss from '@ovhcloud/ods-themes/aluminium-dark/css?inline';
 import blueJeansDarkCss from '@ovhcloud/ods-themes/blue-jeans-dark/css?inline';
 import blueJeansCss from '@ovhcloud/ods-themes/blue-jeans/css?inline';
+import whiteLabelDarkCss from '@ovhcloud/ods-themes/white-label-dark/css?inline';
+import whiteLabelCss from '@ovhcloud/ods-themes/white-label/css?inline';
 import { BRAND_KEY, type Brand, type Scheme, readStoredTheme } from './themeBoot';
-
 
 /* Each mode is a complete theme. The default light one is the theme main.tsx loads, so it needs no
    style of its own here. */
 const THEMES: Record<Brand, Record<Scheme, string>> = {
   'blue-jeans': { dark: blueJeansDarkCss, light: blueJeansCss },
   default: { dark: aluminiumDarkCss, light: '' },
+  'white-label': { dark: whiteLabelDarkCss, light: whiteLabelCss },
 };
 
 /* One style element, after the theme main.tsx loads: it holds the theme shown, whole, so it wins over

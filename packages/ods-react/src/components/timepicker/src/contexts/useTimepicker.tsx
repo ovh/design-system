@@ -109,6 +109,14 @@ function TimepickerProvider({ children, timezone, timezones, ...prop }: Timepick
   const browserTimezone = useSyncExternalStore(subscribe, getBrowserTimezone, getServerTimezone);
   // Undefined until the user picks one: until then, the time zone follows the props and the browser.
   const [selectedTimezone, setCurrentTimezone] = useState<Timezone>();
+  const [propTimezone, setPropTimezone] = useState(timezone);
+
+  // A new timezone prop replaces the pick of the user.
+  if (timezone !== propTimezone) {
+    setPropTimezone(timezone);
+    setCurrentTimezone(undefined);
+  }
+
   const currentTimezone = selectedTimezone || getCurrentTimezone(timezone, timezones, browserTimezone);
 
   return (

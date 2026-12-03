@@ -1,0 +1,48 @@
+@use '../../../../styles/layout' as layout;
+
+// Text and media side by side from the tablet breakpoint, stacked below it, with the text first.
+.text-media {
+  @include layout.full-width-container;
+
+  @include layout.from-tablet {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  @include layout.until-tablet {
+    flex-direction: column;
+  }
+
+  display: flex;
+  gap: var(--ods-semantic-size-space-gap-section);
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+
+  &--media-start {
+    @include layout.from-tablet {
+      flex-direction: row-reverse;
+    }
+  }
+
+  // The source's highlighted variant: the same layout on the decorative surface, as a full-width band.
+  &--decorative {
+    background-color: var(--ods-semantic-color-surface-accent-subtle);
+  }
+}
+
+.text-media__text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.text-media__media {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+
+  img {
+    display: block;
+    margin-inline: auto;
+    max-width: 100%;
+    height: auto;
+  }
+}

@@ -8,6 +8,7 @@ packages:
   - "packages/ods-react/src/components/*"
   - "packages/ods-recipes"
   - "packages/ods-recipes/src/components/*"
+  - "packages/ods-website"
   - "packages/themes"
 
 allowBuilds:

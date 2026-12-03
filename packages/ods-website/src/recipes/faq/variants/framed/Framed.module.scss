@@ -1,0 +1,55 @@
+@use '../../../../styles/layout' as layout;
+
+.framed {
+  @include layout.container;
+
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.framed__title {
+  margin-block-end: var(--ods-semantic-size-space-gap-section);
+  padding-inline: var(--ods-semantic-size-space-gap-group);
+  text-align: center;
+}
+
+.framed__layout {
+  @include layout.from-desktop {
+    flex-direction: row;
+  }
+
+  @include layout.until-desktop {
+    flex-direction: column;
+  }
+
+  display: flex;
+  gap: var(--ods-semantic-size-space-gap-section);
+}
+
+.framed__main {
+  @include layout.from-tablet {
+    border-inline: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-container);
+    border-radius: var(--ods-semantic-size-radius-container);
+  }
+
+  flex: 1;
+  border-block: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-container);
+  background-color: var(--ods-semantic-color-surface-raised);
+  padding: var(--ods-semantic-size-space-gap-group);
+  min-width: 0;
+}
+
+.framed__aside {
+  @include layout.from-desktop {
+    padding-inline: 0;
+    width: layout.$website-aside-width;
+  }
+
+  @include layout.until-desktop {
+    padding-inline: var(--ods-semantic-size-space-gap-group);
+    width: 100%;
+  }
+
+  flex-shrink: 0;
+}

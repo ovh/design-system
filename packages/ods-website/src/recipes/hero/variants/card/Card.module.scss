@@ -1,0 +1,55 @@
+@use '../../../../styles/layout' as layout;
+
+// The card sits inside the website container, with the vertical rhythm of a section.
+.hero-card {
+  @include layout.container;
+
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+}
+
+// The solid brand surface, the text and the media side by side from the tablet breakpoint.
+.hero-card__card {
+  @include layout.from-tablet {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  @include layout.until-tablet {
+    flex-direction: column;
+  }
+
+  display: flex;
+  gap: var(--ods-semantic-size-space-gap-section);
+  border-radius: var(--ods-semantic-size-radius-container);
+  background-color: var(--ods-semantic-color-surface-brand);
+  padding: var(--ods-semantic-size-space-gap-group);
+  color: var(--ods-semantic-color-content-on-brand-solid);
+}
+
+.hero-card__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-group);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero-card__visual {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-group);
+  min-width: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// The description moves under the media, on the media side of the card.
+.hero-card--description-aside .hero-card__visual {
+  justify-content: space-between;
+}

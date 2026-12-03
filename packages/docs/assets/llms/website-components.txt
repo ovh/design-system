@@ -1,0 +1,19 @@
+---
+title: "Website Components"
+slug: website-components
+category: generic
+type: overview
+version: 20.0.0
+tokens: 135
+source: https://ovh.github.io/design-system/v20.0.0/llms/website-components.txt
+---
+
+# Website Components
+
+Website components and recipes: the blocks of an OVHcloud website, built from ODS components. Each entry ships copyable source code in the online documentation: https://ovh.github.io/design-system/v20.0.0/website/components
+
+## Rich Text
+
+Renders HTML produced by a content editor, such as a paragraph, a list, a link or a table, with the typography and the colours of the design system. Use it when the text comes from a CMS as HTML and must keep its own structure, instead of being split into props.
+
+Tags: content

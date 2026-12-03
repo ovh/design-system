@@ -1,0 +1,65 @@
+{
+  "name": "@ovhcloud/ods-website",
+  "version": "20.0.0",
+  "description": "ODS Website components and recipes",
+  "author": "OVH SAS",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ovh/design-system.git",
+    "directory": "packages/ods-website"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./json": {
+      "default": "./dist/ods-website.json"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build:prod": "rimraf dist && node scripts/check-tokens.mjs --require-tokens 'src/**/*.scss' && tsc -b && vite build && node scripts/generate-website-json.mjs",
+    "clean": "rimraf dist",
+    "lint:scss": "pnpm run lint:tokens && stylelint 'src/**/*.scss' --allow-empty-input",
+    "lint:tokens": "node scripts/check-tokens.mjs 'src/**/*.scss'",
+    "lint:ts": "eslint 'src/**/*.{ts,tsx}'",
+    "test:spec": "vitest run && node --test 'scripts/tests/*.spec.mjs'",
+    "test:spec:ci": "pnpm run test:spec",
+    "test:ssr": "node scripts/test-ssr.mjs"
+  },
+  "dependencies": {
+    "@ovhcloud/ods-react": "workspace:*",
+    "@ovhcloud/ods-themes": "workspace:*",
+    "classnames": "2.5.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@vitejs/plugin-react": "5.2.0",
+    "glob": "13.0.6",
+    "jsdom": "29.1.1",
+    "postcss": "8.5.26",
+    "postcss-scss": "4.0.9",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sass": "1.101.0",
+    "typescript": "6.0.3",
+    "vite": "6.2.0",
+    "vite-plugin-dts": "5.0.3",
+    "vite-plugin-lib-inject-css": "2.2.2",
+    "vitest": "4.1.9"
+  }
+}

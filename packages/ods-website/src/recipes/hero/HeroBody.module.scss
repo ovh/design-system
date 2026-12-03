@@ -1,0 +1,96 @@
+@use '../../styles/layout' as layout;
+
+// The text of a hero, shared by the variants. The text sits on a brand surface, so it takes the on-brand content colour.
+// The doubled class raises the specificity above the Text preset, whose own colour and size would otherwise win.
+
+.hero__title.hero__title {
+  @include layout.from-desktop {
+    line-height: layout.$website-display-line-height;
+    font-size: layout.$website-display-font-size;
+  }
+
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--ods-semantic-color-content-on-brand-solid);
+}
+
+.hero__eyebrow.hero__eyebrow {
+  align-self: stretch;
+  border-block-end: var(--ods-semantic-border-thickness) solid currentcolor;
+  padding-block-end: var(--ods-semantic-size-space-gap-inline);
+  overflow-wrap: anywhere;
+  color: var(--ods-semantic-color-content-on-brand-solid);
+  font-weight: var(--ods-semantic-font-weight-bold);
+}
+
+.hero__description.hero__description {
+  overflow-wrap: anywhere;
+  color: var(--ods-semantic-color-content-on-brand-solid);
+}
+
+.hero__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-inline);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: var(--ods-semantic-size-space-gap-inline);
+    align-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--ods-semantic-color-content-on-brand-solid);
+    font-weight: var(--ods-semantic-font-weight-bold);
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ods-semantic-size-space-gap-inline);
+
+  // The buttons sit on a brand surface, where the default brand emphasis would vanish. The primary one is filled
+  // with the control surface, the inverse of the band, and labelled in the brand content colour. The secondary one
+  // is outlined in the on-brand solid content colour. The ODS mixins read these variables, so they are overridden
+  // here.
+  .hero__action--primary {
+    --ods-button-background-color-brand-high: var(--ods-semantic-color-surface-control);
+    --ods-button-border-color-brand-high: var(--ods-semantic-color-surface-control);
+    --ods-button-text-color-brand-high: var(--ods-semantic-color-content-brand);
+    // On hover, active and focus the fill is the brand interaction colour, with the on-brand label: the
+    // highlight colour is dark in the dark themes, where the brand label would not read on it.
+    --ods-button-background-color-brand-high-hover: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-border-color-brand-high-hover: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-background-color-brand-high-active: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-border-color-brand-high-active: var(--ods-semantic-color-interaction-brand-hover);
+
+    // The ODS brand emphasis changes the fill on hover, focus and press but not the label: the label takes the
+    // on-brand content colour there.
+    &:hover,
+    &:focus-visible,
+    &:active {
+      color: var(--ods-semantic-color-content-on-brand-solid);
+    }
+  }
+
+  .hero__action--secondary {
+    --ods-button-background-color-brand-medium: transparent;
+    --ods-button-border-color-brand-medium: var(--ods-semantic-color-content-on-brand-solid);
+    --ods-button-text-color-brand-medium: var(--ods-semantic-color-content-on-brand-solid);
+    --ods-button-background-color-brand-medium-hover: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-border-color-brand-medium-hover: var(--ods-semantic-color-content-on-brand-solid);
+    --ods-button-text-color-brand-medium-hover: var(--ods-semantic-color-content-on-brand-solid);
+    --ods-button-background-color-brand-medium-active: var(--ods-semantic-color-interaction-brand-hover);
+    --ods-button-border-color-brand-medium-active: var(--ods-semantic-color-content-on-brand-solid);
+    --ods-button-text-color-brand-medium-active: var(--ods-semantic-color-content-on-brand-solid);
+  }
+
+  // The focus ring takes the on-brand solid colour, to stand out from the brand band.
+  > .hero__action--primary:focus-visible,
+  > .hero__action--secondary:focus-visible {
+    outline-color: var(--ods-semantic-color-content-on-brand-solid);
+  }
+}

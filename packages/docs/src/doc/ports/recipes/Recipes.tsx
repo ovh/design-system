@@ -13,7 +13,7 @@ const CATEGORIES: Record<string, string[]> = {
   'Commerce': ['feature-list-product-card', 'media-product-card', 'order-button'],
   'Data display': ['dashboard-card', 'data-grid', 'data-grid-with-query-filter', 'feature-list'],
   'Feedback & status': ['status-message', 'status-modal'],
-  'Form elements': ['config-tile', 'email-field', 'range-input'],
+  'Form elements': ['config-tile', 'email-field', 'password-field', 'range-input'],
 };
 const OTHER_CATEGORY = 'Other';
 

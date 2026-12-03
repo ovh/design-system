@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { type JSX } from 'react';
 import { Combobox, ComboboxContent, ComboboxControl } from '../../src';
 
 const items = [
@@ -15,6 +16,13 @@ function getForm(container: HTMLElement): HTMLFormElement {
 
 function getInput(container: HTMLElement): HTMLInputElement {
   return container.querySelector('[data-ods="combobox-control"] input') as HTMLInputElement;
+}
+
+function pressEnter(container: HTMLElement): void {
+  // jsdom has no implicit submission: the browser submits the form when the Enter keydown is not prevented.
+  if (fireEvent.keyDown(getInput(container), { key: 'Enter' })) {
+    getForm(container).requestSubmit();
+  }
 }
 
 function submitted(form: HTMLFormElement): [string, FormDataEntryValue][] {
@@ -116,16 +124,83 @@ describe('Combobox form submission', () => {
         </Combobox>
       </form>,
     );
-    const input = getInput(container);
 
-    fireEvent.change(input, { target: { value: 'zzz' } });
-
-    // jsdom has no implicit submission: the browser submits the form when the Enter keydown is not prevented.
-    if (fireEvent.keyDown(input, { key: 'Enter' })) {
-      getForm(container).requestSubmit();
-    }
+    fireEvent.change(getInput(container), { target: { value: 'zzz' } });
+    pressEnter(container);
 
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('should submit a required field with Enter once an option is selected', async() => {
+    const onSubmit = jest.fn((event: SubmitEvent) => {
+      event.preventDefault();
+      return submitted(event.target as HTMLFormElement);
+    });
+    const { container } = render(
+      <form onSubmit={ (event) => onSubmit(event.nativeEvent as SubmitEvent) }>
+        <Combobox defaultValue={ ['apple'] } items={ items } name="fruit" required>
+          <ComboboxControl />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    pressEnter(container);
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.results[0].value).toEqual([['fruit', 'apple']]);
+  });
+
+  it('should remove the submitted value with the clear button', async() => {
+    const { container } = render(
+      <form>
+        <Combobox defaultValue={ ['apple'] } items={ items } name="fruit">
+          <ComboboxControl clearable />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    act(() => screen.getByLabelText('Clear input').click());
+
+    expect(getInput(container).value).toBe('');
+    expect(submitted(getForm(container))).toEqual([]);
+  });
+
+  it('should submit the controlled value, and follow it', async() => {
+    const renderForm = (value: string[]): JSX.Element => (
+      <form>
+        <Combobox items={ items } name="fruit" value={ value }>
+          <ComboboxControl />
+          <ComboboxContent />
+        </Combobox>
+      </form>
+    );
+    const { container, rerender } = render(renderForm(['apple']));
+
+    expect(submitted(getForm(container))).toEqual([['fruit', 'apple']]);
+
+    rerender(renderForm(['banana']));
+
+    expect(submitted(getForm(container))).toEqual([['fruit', 'banana']]);
+
+    rerender(renderForm([]));
+
+    expect(submitted(getForm(container))).toEqual([]);
+  });
+
+  it('should still submit its value when read-only', async() => {
+    const { container } = render(
+      <form>
+        <Combobox defaultValue={ ['apple'] } items={ items } name="fruit" readOnly>
+          <ComboboxControl />
+          <ComboboxContent />
+        </Combobox>
+      </form>,
+    );
+
+    expect(getInput(container).readOnly).toBe(true);
+    expect(submitted(getForm(container))).toEqual([['fruit', 'apple']]);
   });
 
   it('should not submit the form with its caret button', async() => {

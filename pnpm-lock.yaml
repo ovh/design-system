@@ -969,6 +969,12 @@ importers:
         specifier: workspace:*
         version: link:../../../../ods-react
 
+  packages/ods-recipes/src/components/checkbox-tile-group:
+    dependencies:
+      '@ovhcloud/ods-react':
+        specifier: workspace:*
+        version: link:../../../../ods-react
+
   packages/ods-recipes/src/components/config-tile:
     dependencies:
       '@ovhcloud/ods-react':
@@ -1018,6 +1024,12 @@ importers:
         version: link:../../../../ods-react
 
   packages/ods-recipes/src/components/order-button:
+    dependencies:
+      '@ovhcloud/ods-react':
+        specifier: workspace:*
+        version: link:../../../../ods-react
+
+  packages/ods-recipes/src/components/radio-tile-group:
     dependencies:
       '@ovhcloud/ods-react':
         specifier: workspace:*

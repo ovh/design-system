@@ -1,0 +1,20 @@
+// The colours Kimsufi adds to the white label palette. The values come from the stylesheet of the
+// Kimsufi website: 100, 500, 600, 700 are its pale, primary, hover and dark blues; 50, 200, 300, 400
+// and 900 are derived on the same hue. 800, its heading blue, is the white label's blue-800, the same
+// hex. 500 is the first accessible stop (4.85:1 on white).
+@use '../white-label/variables' as label;
+
+$ods-palette-kimsufi-blue-50: #f3f8ff;
+$ods-palette-kimsufi-blue-100: #ddecff;
+$ods-palette-kimsufi-blue-200: #bcd9fb;
+$ods-palette-kimsufi-blue-300: #86bbf3;
+$ods-palette-kimsufi-blue-400: #4a97e6;
+$ods-palette-kimsufi-blue-500: #0f71d4;
+$ods-palette-kimsufi-blue-600: #0f60b2;
+$ods-palette-kimsufi-blue-700: #043263;
+$ods-palette-kimsufi-blue-800: label.$ods-palette-blue-800;
+$ods-palette-kimsufi-blue-900: #000d2e;
+
+// One-off colors. twilight is the text ink, as in Blue Jeans; the promotion color is the Kimsufi lime.
+$ods-palette-twilight: #4d5592;
+$ods-palette-kimsufi-lime: #cdfb37;

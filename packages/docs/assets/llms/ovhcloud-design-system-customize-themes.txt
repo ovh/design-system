@@ -4,7 +4,7 @@ slug: ovhcloud-design-system-customize-themes
 category: generic
 type: overview
 version: 20.0.0
-tokens: 2184
+tokens: 2318
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-customize-themes.txt
 ---
 
@@ -16,7 +16,7 @@ A theme names its fonts, but does not load them: loading them is up to you.
 
 ## Available themes
 
-`@ovhcloud/ods-themes` ships six themes, three looks in a light and a dark mode. Each one is a complete stylesheet:
+`@ovhcloud/ods-themes` ships four looks, each in a light and a dark mode. Each one is a complete stylesheet:
 
 - **Default** (`@ovhcloud/ods-themes/default/css`), the Aluminium look.
 - **Aluminium dark** (`@ovhcloud/ods-themes/aluminium-dark/css`), its dark mode.
@@ -24,8 +24,12 @@ A theme names its fonts, but does not load them: loading them is up to you.
 - **Blue Jeans dark** (`@ovhcloud/ods-themes/blue-jeans-dark/css`), its dark mode.
 - **White label** (`@ovhcloud/ods-themes/white-label/css`), a neutral look.
 - **White label dark** (`@ovhcloud/ods-themes/white-label-dark/css`), its dark mode.
+- **Kimsufi** (`@ovhcloud/ods-themes/kimsufi/css`), the look of the Kimsufi website.
+- **Kimsufi dark** (`@ovhcloud/ods-themes/kimsufi-dark/css`), its dark mode.
 
 The white label has no OVHcloud brand color: a graphite primary on slate neutrals, and a blue focus ring. Load it as it is, or as the starting point of a theme of your own (see **Create your own theme**). Over the white label, the brand ramp also paints the checked form controls, the selected items and the text of the ghost and outline Buttons, and its dark mode reads `brand-100` to `brand-500`: re-declare the whole ramp.
+
+The **Kimsufi** theme is built on the white label: a blue primary, a navy heading ink and a lime promotion colour. Its headings name the Recursive font, which the theme does not ship: load it in your page, or the headings fall back to Source Sans 3. Its text and code use the fonts of the other themes, loaded as described under **Fonts**.
 
 ## Load a theme
 
@@ -134,7 +138,7 @@ Style your own elements with the `--ods-semantic-*` tokens, and they follow the 
 
 The [Design Tokens](https://ovh.github.io/design-system/v20.0.0/guides/design-tokens) page explains which tokens to use and lists all of them.
 
-To read the token values from JavaScript (charts, a design tool sync), each theme ships a JSON next to its stylesheet: `@ovhcloud/ods-themes/default/tokens`, `aluminium-dark/tokens`, `blue-jeans/tokens`, `blue-jeans-dark/tokens`, `white-label/tokens` and `white-label-dark/tokens`. Read the one of the theme the page loads. They share the `--ods-semantic-*` keys; the `--ods-palette-*` keys belong to each theme.
+To read the token values from JavaScript (charts, a design tool sync), each theme ships a JSON next to its stylesheet: `@ovhcloud/ods-themes/default/tokens`, `aluminium-dark/tokens`, `blue-jeans/tokens`, `blue-jeans-dark/tokens`, `white-label/tokens`, `white-label-dark/tokens`, `kimsufi/tokens` and `kimsufi-dark/tokens`. Read the one of the theme the page loads. They share the `--ods-semantic-*` keys; the `--ods-palette-*` keys belong to each theme.
 
 ## Create your own theme
 

@@ -7,7 +7,7 @@ import { Input } from '../../../../input/src';
 import { POPOVER_POSITION } from '../../../../popover/src';
 import { TAG_STATUS, Tag } from '../../../../tag/src';
 import { type ComboboxOptionItem, useCombobox } from '../../contexts/useCombobox';
-import { getOptionId, isAtInputStart } from '../../controller/combobox';
+import { findItemByLabel, getOptionId, isAtInputStart } from '../../controller/combobox';
 import style from './comboboxControl.module.scss';
 
 interface ComboboxControlProp extends ComponentPropsWithRef<'div'> {
@@ -47,6 +47,7 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
     inputValue,
     invalid,
     isOpen,
+    items,
     locale,
     multiple,
     name,
@@ -54,6 +55,7 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
     required,
     selection,
     selectHighlightedItem,
+    selectItem,
     setInputValue,
     setIsOpen,
     setSelection,
@@ -148,12 +150,17 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
   }
 
   function handleEnter(e: KeyboardEvent<HTMLInputElement>): void {
+    const typedItem = inputValue.trim() ? findItemByLabel(items, inputValue) : undefined;
+
     if (selection.length && focusedTagIndex >= 0) {
       e.preventDefault();
       removeTag(selection[focusedTagIndex]);
     } else if (highlightedOptionValue) {
       e.preventDefault();
       selectHighlightedItem();
+    } else if (typedItem && !selection.some((item) => item.value === typedItem.value)) {
+      e.preventDefault();
+      selectItem(typedItem);
     } else if (required && !multiple && !selection.length && inputValue) {
       // The typed text is not submitted, so a required field without a selection must not submit the form.
       e.preventDefault();

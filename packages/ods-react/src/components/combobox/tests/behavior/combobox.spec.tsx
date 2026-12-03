@@ -151,6 +151,41 @@ describe('Combobox form submission', () => {
     expect(onSubmit.mock.results[0].value).toEqual([['fruit', 'apple']]);
   });
 
+  it('should select with Enter the option whose label is typed, whatever its case', async() => {
+    const onValueChange = jest.fn();
+    const { container } = render(
+      <form onSubmit={ (event) => event.preventDefault() }>
+        <Combobox items={ items } name="fruit" onValueChange={ onValueChange } required>
+          <ComboboxControl />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    fireEvent.change(getInput(container), { target: { value: 'apple' } });
+
+    expect(fireEvent.keyDown(getInput(container), { key: 'Enter' })).toBe(false);
+    expect(onValueChange).toHaveBeenLastCalledWith({ value: ['apple'] });
+    expect(getInput(container).value).toBe('Apple');
+    expect(submitted(getForm(container))).toEqual([['fruit', 'apple']]);
+  });
+
+  it('should add with Enter the option whose label is typed, in multiple mode', async() => {
+    const { container } = render(
+      <form>
+        <Combobox defaultValue={ ['banana'] } items={ items } multiple name="fruits">
+          <ComboboxControl />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    fireEvent.change(getInput(container), { target: { value: 'Apple' } });
+    fireEvent.keyDown(getInput(container), { key: 'Enter' });
+
+    expect(submitted(getForm(container))).toEqual([['fruits', 'banana'], ['fruits', 'apple']]);
+  });
+
   it('should deselect when the text is erased, in single mode', async() => {
     const onValueChange = jest.fn();
     const { container } = render(

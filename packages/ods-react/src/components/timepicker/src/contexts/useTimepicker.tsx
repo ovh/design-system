@@ -107,9 +107,10 @@ function getServerTimezone(): string {
    that their markup matches; React then renders again with the time zone of the browser. */
 function TimepickerProvider({ children, timezone, timezones, ...prop }: TimepickerProviderProp): JSX.Element {
   const browserTimezone = useSyncExternalStore(subscribe, getBrowserTimezone, getServerTimezone);
-  // Undefined until the user picks one: until then, the time zone follows the props and the browser.
+  // Undefined until the user picks one: until then, the time zone follows the browser.
   const [selectedTimezone, setCurrentTimezone] = useState<Timezone>();
-  const currentTimezone = selectedTimezone || getCurrentTimezone(timezone, timezones, browserTimezone);
+  // A timezone prop controls the selection, the user one only applies without it.
+  const currentTimezone = timezone ? getCurrentTimezone(timezone, timezones, browserTimezone) : selectedTimezone || getCurrentTimezone(undefined, timezones, browserTimezone);
 
   return (
     <TimepickerContext.Provider value={{

@@ -25,10 +25,10 @@
   overflow: auto;
 }
 
+/* The ground the recipe is designed for: the page, or a raised surface for RAISED_RECIPES. */
 .recipe-card__inner__canvas__preview {
   background-color: var(--ods-semantic-color-surface-page);
   padding: 8px;
-  color: var(--ods-semantic-color-content-text);
 }
 
 .recipe-card__inner__canvas__preview--raised {

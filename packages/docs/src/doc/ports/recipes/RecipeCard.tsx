@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectControl, type SelectItem, type SelectValue
 import { TABS_SIZE, TABS_VARIANT, Tab, TabContent, TabList, Tabs } from '../../../../../ods-react/src/components/tabs/src';
 import { Link } from '../../../ods';
 import { useCodeTheme } from '../../CodeBlock';
+import { cx } from '../cx';
 import styles from './recipeCard.module.css';
 
 type Recipe = ComponentMetadataWithSources;
@@ -44,7 +45,7 @@ const RecipePreview = ({ recipe }: { recipe: Recipe }) => {
 
   return (
     <div className={ styles['recipe-card__inner__canvas'] }>
-      <div className={ [styles['recipe-card__inner__canvas__preview'], RAISED_RECIPES.has(recipe.reactTag) && styles['recipe-card__inner__canvas__preview--raised']].filter(Boolean).join(' ') }>
+      <div className={ cx(styles['recipe-card__inner__canvas__preview'], RAISED_RECIPES.has(recipe.reactTag) && styles['recipe-card__inner__canvas__preview--raised']) }>
         { Preview && <Preview /> }
       </div>
     </div>

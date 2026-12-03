@@ -222,10 +222,15 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
           locale={ locale }
           onChange={ (e) => {
             resetTagFocus();
+
+            // An emptied field holds no value: the clear button and the erased text both deselect.
+            if (!multiple && !e.target.value && selection.length) {
+              setSelection([]);
+            }
+
             setInputValue(e.target.value);
             setIsOpen(true);
           }}
-          onClear={ () => !multiple && setSelection([]) }
           onClick={ () => setIsOpen(true) }
           onFocus={ () => setIsFocused(true) }
           onKeyDown={ handleInputKeyDown }

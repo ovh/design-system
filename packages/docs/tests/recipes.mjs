@@ -2,7 +2,7 @@
 // sub-heading, a TODO placeholder), the components and source sections, the preview on a phone,
 // the gallery filters, the scroll position when a gallery card opens its page and back, the card
 // headings on a component page, the feature list tooltip triggers, and the preview in the theme picked.
-import { makeChecker, waitHydrated } from './helpers.mjs';
+import { makeChecker, pickScheme, waitHydrated } from './helpers.mjs';
 
 async function suite(browser, { base, version }) {
   const results = [];
@@ -190,57 +190,58 @@ async function suite(browser, { base, version }) {
     }
   });
 
-  await check('the preview paints the raised or page surface of the brand and scheme picked in the topbar (chat, feature-list)', async () => {
-    const pickScheme = async (label) => {
-      await waitHydrated(page);
-      await page.locator('[data-testid="theme-menu"]').click();
-      await page.getByRole('menuitem', { name: label }).click();
-      await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, label === 'Dark', { timeout: 5000 });
-    };
+  await check('the preview paints the surface and the text color of the brand and scheme picked in the topbar (chat, feature-list)', async () => {
     const pickBrand = async (label) => {
       await waitHydrated(page);
       await page.getByRole('combobox', { name: 'Theme' }).click();
       await page.getByRole('option', { name: label }).click();
     };
-    // The background each preview paints, against the surface the page itself resolves.
-    const readGrounds = async () => {
-      const grounds = {};
+    // The background each preview paints and the color of its first text, against the surface and the text color the
+    // page itself resolves.
+    const readColors = async () => {
+      const colors = {};
       for (const [key, surface] of [['chat', 'raised'], ['feature-list', 'page']]) {
         await open(key);
-        grounds[key] = await page.locator('[class*="recipe-card__inner__canvas__preview"]').evaluate((preview, name) => {
+        colors[key] = await page.locator('[class*="recipe-card__inner__canvas__preview"]').evaluate((preview, name) => {
           const probe = document.body.appendChild(document.createElement('div'));
           probe.style.backgroundColor = `var(--ods-semantic-color-surface-${name})`;
-          const expected = getComputedStyle(probe).backgroundColor;
+          probe.style.color = 'var(--ods-semantic-color-content-text)';
+          const { backgroundColor, color } = getComputedStyle(probe);
           probe.remove();
-          return { expected, painted: getComputedStyle(preview).backgroundColor };
+          return {
+            ground: { expected: backgroundColor, painted: getComputedStyle(preview).backgroundColor },
+            text: { expected: color, painted: getComputedStyle(preview.querySelector('[data-ods="text"]')).color },
+          };
         }, surface);
       }
-      return grounds;
+      return colors;
     };
 
-    await open('chat');
-    const aluminiumLight = await readGrounds();
-    await pickScheme('Dark');
-    const aluminiumDark = await readGrounds();
-    await pickScheme('Light');
+    const aluminiumLight = await readColors();
+    await pickScheme(page, 'Dark');
+    const aluminiumDark = await readColors();
+    await pickScheme(page, 'Light');
     await pickBrand('Blue Jeans');
-    const blueJeansLight = await readGrounds();
+    const blueJeansLight = await readColors();
     await pickBrand('Aluminium');
-    await pickScheme('System');
+    await pickScheme(page, 'System');
 
     const failures = [];
-    for (const [theme, grounds] of Object.entries({ aluminiumDark, aluminiumLight, blueJeansLight })) {
-      for (const [key, { expected, painted }] of Object.entries(grounds)) {
-        if (painted !== expected) {
-          failures.push(`${theme} ${key}: ${painted} painted, ${expected} on the page`);
+    for (const [theme, colors] of Object.entries({ aluminiumDark, aluminiumLight, blueJeansLight })) {
+      for (const [key, recipe] of Object.entries(colors)) {
+        for (const [part, { expected, painted }] of Object.entries(recipe)) {
+          if (painted !== expected) {
+            failures.push(`${theme} ${key} ${part}: ${painted} painted, ${expected} on the page`);
+          }
         }
       }
     }
-    // Each theme picked must change the ground the default one gives, or the check proves nothing.
-    for (const [theme, key] of [['aluminiumDark', 'chat'], ['aluminiumDark', 'feature-list'], ['blueJeansLight', 'feature-list']]) {
-      const grounds = { aluminiumDark, blueJeansLight }[theme];
-      if (grounds[key].expected === aluminiumLight[key].expected) {
-        failures.push(`${theme} ${key}: same ground as aluminiumLight (${aluminiumLight[key].expected})`);
+    // Each pair below differs from the default theme by design: an equal value would mean the theme was not applied.
+    const pairs = [['aluminiumDark', 'chat', 'ground'], ['aluminiumDark', 'chat', 'text'], ['aluminiumDark', 'feature-list', 'ground'], ['blueJeansLight', 'feature-list', 'ground']];
+    for (const [theme, key, part] of pairs) {
+      const { expected } = { aluminiumDark, blueJeansLight }[theme][key][part];
+      if (expected === aluminiumLight[key][part].expected) {
+        failures.push(`${theme} ${key} ${part}: same as aluminiumLight (${expected})`);
       }
     }
     if (failures.length) {

@@ -12,6 +12,7 @@ interface FileUploadDropzoneProp {
   dropzoneLabel: string,
   error?: string,
   invalid?: boolean,
+  labelledBy?: string,
   maxFile?: number,
   maxFileLabel?: string,
   maxSize?: number,
@@ -26,6 +27,7 @@ const FileUploadDropzone: FC<FileUploadDropzoneProp> = ({
   dropzoneLabel,
   error,
   invalid,
+  labelledBy,
   maxFile,
   maxFileLabel,
   maxSize,
@@ -34,6 +36,7 @@ const FileUploadDropzone: FC<FileUploadDropzoneProp> = ({
   variant,
 }): JSX.Element => {
   const ruleBlockId = useId();
+  const triggerLabelId = useId();
   const { disabled, dragging, getFileSize } = useFileUploadContext();
   const hasRule = useMemo(() => !!acceptedFileLabel || !!maxFileLabel || !!maxSizeLabel, [acceptedFileLabel, maxFileLabel, maxSizeLabel]);
   const isCompact = variant === FILE_UPLOAD_VARIANT.compact;
@@ -87,14 +90,15 @@ const FileUploadDropzone: FC<FileUploadDropzoneProp> = ({
         </span>
 
         { /* The file input is hidden from assistive technologies: the trigger is the control they
-             reach, so it carries the description and the state of the field. */ }
+             reach, so it carries the name, the description and the state of the field. */ }
         <FileUpload.Trigger asChild>
           <Button
             aria-describedby={ [hasRule ? ruleBlockId : '', describedBy].filter(Boolean).join(' ') || undefined }
             aria-invalid={ invalid || undefined }
+            aria-labelledby={ labelledBy ? `${labelledBy} ${triggerLabelId}` : undefined }
             emphasis={ BUTTON_EMPHASIS.low }
             size={ BUTTON_SIZE.md }>
-            <Icon name={ ICON_NAME.upload } /> { triggerLabel }
+            <Icon name={ ICON_NAME.upload } /> <span id={ triggerLabelId }>{ triggerLabel }</span>
           </Button>
         </FileUpload.Trigger>
       </div>

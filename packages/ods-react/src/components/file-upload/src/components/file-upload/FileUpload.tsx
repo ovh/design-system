@@ -78,6 +78,7 @@ const FileUpload: FC<FileUploadProp> = forwardRef(({
             dropzoneLabel={ dropzoneLabel }
             error={ error }
             invalid={ isInvalid }
+            labelledBy={ fieldContext?.labelId }
             maxFile={ maxFile }
             maxFileLabel={ maxFileLabel }
             maxSize={ maxSize }

@@ -42,8 +42,9 @@ function isSameAsDateValue(date: Date, dateValue: DateValue): boolean {
   return dateAsString === dateValue.toString();
 }
 
+// The calendar date at local midnight, so that its local fields, read back by toDateValue, are that date.
 function toDate(value: DateValue): Date {
-  return value.toDate('Europe/Paris');
+  return new Date(value.year, value.month - 1, value.day);
 }
 
 function toDateValue(value?: Date | string | null): DateValue | null | undefined {

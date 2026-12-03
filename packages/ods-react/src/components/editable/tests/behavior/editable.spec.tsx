@@ -158,6 +158,23 @@ describe('Editable behavior', () => {
     });
   });
 
+  describe('display with its own onDoubleClick', () => {
+    it('should open the field and call the onDoubleClick of the display', () => {
+      const onDoubleClick = jest.fn();
+      render(
+        <Editable>
+          <EditableDisplay onDoubleClick={ onDoubleClick }>Label</EditableDisplay>
+          <EditableInput><input /></EditableInput>
+        </Editable>,
+      );
+
+      act(() => fireEvent.doubleClick(screen.getByText('Label')));
+
+      expect(onDoubleClick).toHaveBeenCalledTimes(1);
+      expect(isInputShown()).toBe(true);
+    });
+  });
+
   describe('uncontrolled', () => {
     it('should call onEditChange when the trigger opens it, not on mount', () => {
       const onEditChange = jest.fn();

@@ -4,6 +4,8 @@ import aluminiumDarkUrl from '@ovhcloud/ods-themes/aluminium-dark/css?url';
 import blueJeansDarkUrl from '@ovhcloud/ods-themes/blue-jeans-dark/css?url';
 import whiteLabelUrl from '@ovhcloud/ods-themes/white-label/css?url';
 import whiteLabelDarkUrl from '@ovhcloud/ods-themes/white-label-dark/css?url';
+import kimsufiUrl from '@ovhcloud/ods-themes/kimsufi/css?url';
+import kimsufiDarkUrl from '@ovhcloud/ods-themes/kimsufi-dark/css?url';
 import { type ReactElement, useEffect, useState } from 'react';
 
 /* Each theme is a complete stylesheet. The page starts on the default one (index.css, which also sets
@@ -19,6 +21,8 @@ const THEMES: Record<string, string | null> = {
   'Blue Jeans dark': blueJeansDarkUrl,
   'White label': whiteLabelUrl,
   'White label dark': whiteLabelDarkUrl,
+  'Kimsufi': kimsufiUrl,
+  'Kimsufi dark': kimsufiDarkUrl,
 };
 
 function App(): ReactElement {

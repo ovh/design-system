@@ -3,7 +3,7 @@
  */
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { type JSX, useState } from 'react';
-import { Editable, EditableDisplay, EditableEditTrigger, type EditableEditingChangeDetail, EditableInput } from '../../src';
+import { Editable, EditableCancelTrigger, EditableDisplay, EditableEditTrigger, type EditableEditingChangeDetail, EditableInput, EditableSubmitTrigger } from '../../src';
 
 function isInputShown(): boolean {
   return !!document.querySelector('[data-ods="editable-input"]');
@@ -73,6 +73,88 @@ describe('Editable behavior', () => {
 
       expect(onClick).toHaveBeenCalledTimes(1);
       expect(isInputShown()).toBe(true);
+    });
+  });
+
+  describe('trigger with its own onClick', () => {
+    it('should open the field, call onEditChange and the onClick of the trigger', () => {
+      const onClick = jest.fn();
+      const onEditChange = jest.fn();
+      render(
+        <Editable onEditChange={ onEditChange }>
+          <EditableDisplay>Label</EditableDisplay>
+          <EditableInput><input /></EditableInput>
+          <EditableEditTrigger onClick={ onClick } />
+        </Editable>,
+      );
+
+      act(() => fireEvent.click(screen.getByLabelText('Edit')));
+
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onEditChange.mock.calls).toEqual([[{ editing: true }]]);
+      expect(isInputShown()).toBe(true);
+    });
+
+    it('should open the field when the onClick is set on an asChild trigger', () => {
+      const onClick = jest.fn();
+      render(
+        <Editable>
+          <EditableDisplay>Label</EditableDisplay>
+          <EditableInput><input /></EditableInput>
+          { /* @ts-expect-error onClick is only typed on the Button variant, but it is passed on */ }
+          <EditableEditTrigger asChild onClick={ onClick }>
+            <button>Change</button>
+          </EditableEditTrigger>
+        </Editable>,
+      );
+
+      act(() => fireEvent.click(screen.getByText('Change')));
+
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(isInputShown()).toBe(true);
+    });
+
+    it('should not open the field when the onClick of the trigger prevents the default', () => {
+      render(
+        <Editable>
+          <EditableDisplay>Label</EditableDisplay>
+          <EditableInput><input /></EditableInput>
+          <EditableEditTrigger onClick={ (event) => event.preventDefault() } />
+        </Editable>,
+      );
+
+      act(() => fireEvent.click(screen.getByLabelText('Edit')));
+
+      expect(isInputShown()).toBe(false);
+    });
+
+    it('should submit and cancel, and call the onClick of each trigger', () => {
+      const onCancel = jest.fn();
+      const onCancelClick = jest.fn();
+      const onSubmit = jest.fn();
+      const onSubmitClick = jest.fn();
+      render(
+        <Editable defaultEditing onCancel={ onCancel } onSubmit={ onSubmit }>
+          <EditableDisplay>Label</EditableDisplay>
+          <EditableInput><input /></EditableInput>
+          <EditableEditTrigger />
+          <EditableSubmitTrigger onClick={ onSubmitClick } />
+          <EditableCancelTrigger onClick={ onCancelClick } />
+        </Editable>,
+      );
+
+      act(() => fireEvent.click(screen.getByLabelText('Submit')));
+
+      expect(onSubmitClick).toHaveBeenCalledTimes(1);
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      expect(isInputShown()).toBe(false);
+
+      act(() => fireEvent.click(screen.getByLabelText('Edit')));
+      act(() => fireEvent.click(screen.getByLabelText('Cancel')));
+
+      expect(onCancelClick).toHaveBeenCalledTimes(1);
+      expect(onCancel).toHaveBeenCalledTimes(1);
+      expect(isInputShown()).toBe(false);
     });
   });
 

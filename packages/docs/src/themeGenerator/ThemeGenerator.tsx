@@ -15,7 +15,7 @@ import styles from './themeGenerator.module.css';
    left, preview every component's ThemeGenerator story on the right. Unlike
    the original (inline style on an in-document div), the preview renders in a
    DemoFrame with hot token overrides — the plumbing built for it: portals
-   stay themed and the docs dark skin never bleeds into the preview. */
+   stay themed. */
 
 const ThemeGenerator = (): JSX.Element => {
   const [fullscreen, setFullscreen] = useState(false);

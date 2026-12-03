@@ -20,7 +20,7 @@
     row-gap: calc(var(--ods-semantic-size-space-gap-block) / 2);
     margin: var(--ods-semantic-size-space-gap-block) 0 0;
     padding: 0;
-    list-style: none;
+    list-style-type: "";
 
     &__rule {
       display: flex;

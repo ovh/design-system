@@ -151,6 +151,43 @@ describe('Combobox form submission', () => {
     expect(onSubmit.mock.results[0].value).toEqual([['fruit', 'apple']]);
   });
 
+  it('should deselect when the text is erased, in single mode', async() => {
+    const onValueChange = jest.fn();
+    const { container } = render(
+      <form>
+        <Combobox defaultValue={ ['apple'] } items={ items } name="fruit" onValueChange={ onValueChange }>
+          <ComboboxControl />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    fireEvent.change(getInput(container), { target: { value: 'App' } });
+
+    expect(submitted(getForm(container))).toEqual([['fruit', 'apple']]);
+
+    fireEvent.change(getInput(container), { target: { value: '' } });
+
+    expect(onValueChange).toHaveBeenLastCalledWith({ value: [] });
+    expect(submitted(getForm(container))).toEqual([]);
+  });
+
+  it('should keep the tags when the text is erased, in multiple mode', async() => {
+    const { container } = render(
+      <form>
+        <Combobox defaultValue={ ['apple', 'banana'] } items={ items } multiple name="fruits">
+          <ComboboxControl />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    fireEvent.change(getInput(container), { target: { value: 'ch' } });
+    fireEvent.change(getInput(container), { target: { value: '' } });
+
+    expect(submitted(getForm(container))).toEqual([['fruits', 'apple'], ['fruits', 'banana']]);
+  });
+
   it('should remove the submitted value with the clear button', async() => {
     const { container } = render(
       <form>

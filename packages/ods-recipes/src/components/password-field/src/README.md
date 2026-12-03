@@ -18,7 +18,7 @@ It needs `@ovhcloud/ods-react` 20.1 or later, the first version with the Visuall
 
 ### Don't
 
-- Don't use it on a sign-in form: the strength and the rules only make sense for a new password.
-- Don't rate the strength by the number of rules met: a password as easy to guess as Password123! meets them all.
-- Don't rely on the strength shown in the browser alone: check the password again on the server, against a list of
-  common and breached passwords.
+- Use it on a sign-in form: the strength and the rules only make sense for a new password.
+- Rate the strength by the number of rules met: a password as easy to guess as Password123! meets them all.
+- Rely on the strength shown in the browser alone: it sees the length, not a repetition such as
+  Password123!Password123!. Check the password again on the server, against a list of common and breached passwords.

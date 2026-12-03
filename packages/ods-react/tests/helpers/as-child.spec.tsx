@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { fireEvent, render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import { type JSX, createRef } from 'react';
 import { AsChildSlot } from '../../src/helpers/AsChild';
 
 describe('AsChildSlot', () => {
@@ -32,6 +32,24 @@ describe('AsChildSlot', () => {
     fireEvent.click(screen.getByText('Child'));
 
     expect(onComponentClick).not.toHaveBeenCalled();
+  });
+
+  it('should call both handlers when the child calls them without an event', () => {
+    const onComponentClick = jest.fn();
+    const onChildClick = jest.fn();
+    function Child({ onClick }: { onClick: () => void }): JSX.Element {
+      return <button onClick={ () => onClick() }>Child</button>;
+    }
+    render(
+      <AsChildSlot onClick={ onComponentClick }>
+        <Child onClick={ onChildClick } />
+      </AsChildSlot>,
+    );
+
+    fireEvent.click(screen.getByText('Child'));
+
+    expect(onChildClick).toHaveBeenCalledTimes(1);
+    expect(onComponentClick).toHaveBeenCalledTimes(1);
   });
 
   it('should merge the class names and the styles, the child winning on a shared style', () => {

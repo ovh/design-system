@@ -36,6 +36,7 @@ type HeroSearchProp = HeroBaseProp & {
   onSearch?: (query: string) => void,
   /** The accessible name of the search field. */
   searchLabel: string,
+  /** The visible hint inside the field. Without it, the field shows searchLabel, so a sighted reader always has one. */
   searchPlaceholder?: string,
   /** The text of the submit button. */
   submitLabel: string,

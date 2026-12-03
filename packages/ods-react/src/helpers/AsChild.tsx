@@ -1,6 +1,7 @@
 import classNames from 'classnames';
-import { type CSSProperties, Children, type HTMLAttributes, type ReactElement, type ReactNode, type RefAttributes, cloneElement, forwardRef, isValidElement } from 'react';
+import { type CSSProperties, Children, type HTMLAttributes, type ReactElement, type ReactNode, type RefAttributes, cloneElement, forwardRef, isValidElement, useMemo } from 'react';
 import { type EventHandler, composeEventHandlers } from '../utils/event';
+import { composeRefs, getElementRef } from '../utils/ref';
 
 type StyleProp = {
   className?: string,
@@ -27,10 +28,13 @@ const AsChildSlot = forwardRef<HTMLElement, HTMLAttributes<HTMLElement> & { chil
   children,
   ...props
 }, ref): ReactElement | null => {
+  const childRef = isValidElement(children) ? getElementRef<HTMLElement>(children) : undefined;
+  const composedRef = useMemo(() => (ref && childRef ? composeRefs(ref, childRef) : (ref ?? childRef)), [ref, childRef]);
+
   if (isValidElement(children)) {
     const child = children as ReactElement<HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement>>;
+
     return cloneElement(child, {
-      ref,
       ...props,
       ...child.props,
       ...composeHandlers(props, child.props),
@@ -38,6 +42,8 @@ const AsChildSlot = forwardRef<HTMLElement, HTMLAttributes<HTMLElement> & { chil
         props.className,
         child.props.className,
       ),
+      // Set after the child props, which hold the child's own ref under React 19.
+      ref: composedRef,
       style: {
         ...props.style,
         ...child.props.style,

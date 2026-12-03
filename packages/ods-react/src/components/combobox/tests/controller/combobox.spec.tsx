@@ -1,5 +1,5 @@
 import { type ComboboxItem } from '../../src';
-import { filterItems, findItemByValue, getDefaultInputValue, getDefaultSelection, getOptionId, isAtInputStart, isGroup } from '../../src/controller/combobox';
+import { filterItems, findItemByLabel, findItemByValue, getDefaultInputValue, getDefaultSelection, getOptionId, isAtInputStart, isGroup } from '../../src/controller/combobox';
 
 describe('Combobox controller', () => {
   const dummyItems: ComboboxItem[] = [
@@ -76,6 +76,23 @@ describe('Combobox controller', () => {
         },
         { label: 'item 3', value: 'item-3' },
       ]);
+    });
+  });
+
+  describe('findItemByLabel', () => {
+    it('should return undefined if no label matches', () => {
+      expect(findItemByLabel([], 'item 1')).toBe(undefined);
+      expect(findItemByLabel(dummyItems, 'item')).toBe(undefined);
+      expect(findItemByLabel(dummyItems, 'group1')).toBe(undefined);
+    });
+
+    it('should return the item whose label matches, whatever the case and the surrounding spaces', () => {
+      expect(findItemByLabel(dummyItems, 'item 2')).toEqual({ label: 'item 2', value: 'item-2' });
+      expect(findItemByLabel(dummyItems, ' Child 1 ')).toEqual({ label: 'child 1', value: 'child-1' });
+    });
+
+    it('should return undefined if several items have the label', () => {
+      expect(findItemByLabel(dummyItems.concat({ label: 'Item 2', value: 'item-2-bis' }), 'item 2')).toBe(undefined);
     });
   });
 

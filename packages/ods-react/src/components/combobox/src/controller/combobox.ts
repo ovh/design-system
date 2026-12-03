@@ -64,6 +64,23 @@ function findItemByValue(items: ComboboxItem[], value: string): ComboboxOptionIt
   return foundItem;
 }
 
+// Compared as the "Add" entry compares them, so that a text it does not offer to add selects its option instead.
+function findItemByLabel(items: ComboboxItem[], label: string): ComboboxOptionItem | undefined {
+  const matches: ComboboxOptionItem[] = [];
+
+  items.forEach((item) => {
+    someOptions(item, (option) => {
+      if (isSameLabel(option.label, label)) {
+        matches.push(option);
+      }
+      return false;
+    });
+  });
+
+  // Two options with the same label: the text alone cannot tell which one the user means.
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 function getDefaultInputValue(items: ComboboxItem[], multiple: boolean, defaultValue?: string[]): string {
   if (multiple || !defaultValue?.length) {
     return '';
@@ -110,17 +127,18 @@ function isGroup(item: ComboboxItem): item is ComboboxGroupItem {
   return 'options' in item;
 }
 
-function itemAlreadyExists(items: ComboboxItem[], inputValue: string, multiple?: boolean): boolean {
-  const testValue = inputValue.trim().toLocaleLowerCase();
+function isSameLabel(label: string, inputValue: string): boolean {
+  return label.trim().toLocaleLowerCase() === inputValue.trim().toLocaleLowerCase();
+}
 
+function itemAlreadyExists(items: ComboboxItem[], inputValue: string, multiple?: boolean): boolean {
   return items.some((item) => {
     return someOptions(item, (option: ComboboxOptionItem) => {
       if (multiple) {
-        return option.label.trim().toLocaleLowerCase() === testValue.toLocaleLowerCase()
-          || option.value.trim().toLocaleLowerCase() === testValue.toLocaleLowerCase();
+        return isSameLabel(option.label, inputValue) || isSameLabel(option.value, inputValue);
       }
 
-      return option.label.trim().toLocaleLowerCase() === testValue.toLocaleLowerCase();
+      return isSameLabel(option.label, inputValue);
     });
   });
 }
@@ -134,6 +152,7 @@ function someOptions(item: ComboboxItem, fn: (option: ComboboxOptionItem) => boo
 
 export {
   filterItems,
+  findItemByLabel,
   findItemByValue,
   getDefaultInputValue,
   getDefaultSelection,

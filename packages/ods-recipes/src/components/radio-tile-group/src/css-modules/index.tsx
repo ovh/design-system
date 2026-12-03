@@ -12,6 +12,7 @@ const OPTIONS = [
 
 const RadioTileGroup = (): JSX.Element => {
   const [value, setValue] = useState('viewer');
+  // aria-describedby goes on the Radio root, which hands it to the input: a Checkbox takes it on its CheckboxControl instead.
   const id = useId();
 
   return (
@@ -22,6 +23,7 @@ const RadioTileGroup = (): JSX.Element => {
 
       <RadioGroup
         className={ style['radio-tile-group__tiles'] }
+        name="role"
         onValueChange={ (detail) => setValue(detail.value ?? '') }
         value={ value }>
         {

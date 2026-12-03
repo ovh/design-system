@@ -7,11 +7,12 @@ const OPTIONS = [
   { description: 'See the projects, their resources and their settings.', label: 'Read', value: 'read' },
   { description: 'Create, change and delete resources.', label: 'Write', value: 'write' },
   { description: 'Invite people and give them a role.', label: 'Manage users', value: 'users' },
-  { description: 'See the invoices and change the means of payment.', disabled: true, label: 'Billing', value: 'billing' },
+  { description: 'See the invoices and change the means of payment. Only the owner of the account has it.', disabled: true, label: 'Billing', value: 'billing' },
 ];
 
 const CheckboxTileGroup = (): JSX.Element => {
   const [value, setValue] = useState(['read']);
+  // aria-describedby goes on CheckboxControl, which hands it to the input: a Radio takes it on its root instead.
   const id = useId();
 
   return (
@@ -22,6 +23,7 @@ const CheckboxTileGroup = (): JSX.Element => {
 
       <CheckboxGroup
         className={ style['checkbox-tile-group__tiles'] }
+        name="rights"
         onValueChange={ setValue }
         value={ value }>
         {

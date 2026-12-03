@@ -1,8 +1,8 @@
 // Recipe pages: the README cases the page lays out (Do's & don'ts, a README opening on a
 // sub-heading, a TODO placeholder), the components and source sections, the preview on a phone,
 // the gallery filters, the scroll position when a gallery card opens its page and back, the card
-// headings on a component page, the feature list tooltip triggers, and the preview in the scheme picked.
-import { makeChecker } from './helpers.mjs';
+// headings on a component page, the feature list tooltip triggers, and the preview in the theme picked.
+import { makeChecker, waitHydrated } from './helpers.mjs';
 
 async function suite(browser, { base, version }) {
   const results = [];
@@ -190,19 +190,61 @@ async function suite(browser, { base, version }) {
     }
   });
 
-  await check('the preview follows the scheme picked in the topbar, like the component demos (chat)', async () => {
-    await open('chat');
+  await check('the preview paints the raised or page surface of the brand and scheme picked in the topbar (chat, feature-list)', async () => {
     const pickScheme = async (label) => {
+      await waitHydrated(page);
       await page.locator('[data-testid="theme-menu"]').click();
       await page.getByRole('menuitem', { name: label }).click();
       await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, label === 'Dark', { timeout: 5000 });
     };
+    const pickBrand = async (label) => {
+      await waitHydrated(page);
+      await page.getByRole('combobox', { name: 'Theme' }).click();
+      await page.getByRole('option', { name: label }).click();
+    };
+    // The background each preview paints, against the surface the page itself resolves.
+    const readGrounds = async () => {
+      const grounds = {};
+      for (const [key, surface] of [['chat', 'raised'], ['feature-list', 'page']]) {
+        await open(key);
+        grounds[key] = await page.locator('[class*="recipe-card__inner__canvas__preview"]').evaluate((preview, name) => {
+          const probe = document.body.appendChild(document.createElement('div'));
+          probe.style.backgroundColor = `var(--ods-semantic-color-surface-${name})`;
+          const expected = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return { expected, painted: getComputedStyle(preview).backgroundColor };
+        }, surface);
+      }
+      return grounds;
+    };
+
+    await open('chat');
+    const aluminiumLight = await readGrounds();
     await pickScheme('Dark');
-    const [preview, root] = await page.locator('[class*="recipe-card__inner__canvas__preview"]').evaluate((el) => [el, document.documentElement]
-      .map((node) => getComputedStyle(node).getPropertyValue('--ods-semantic-color-surface-page').trim()));
+    const aluminiumDark = await readGrounds();
+    await pickScheme('Light');
+    await pickBrand('Blue Jeans');
+    const blueJeansLight = await readGrounds();
+    await pickBrand('Aluminium');
     await pickScheme('System');
-    if (preview !== root) {
-      throw new Error(`surface-page ${preview} in the preview, ${root} on the page`);
+
+    const failures = [];
+    for (const [theme, grounds] of Object.entries({ aluminiumDark, aluminiumLight, blueJeansLight })) {
+      for (const [key, { expected, painted }] of Object.entries(grounds)) {
+        if (painted !== expected) {
+          failures.push(`${theme} ${key}: ${painted} painted, ${expected} on the page`);
+        }
+      }
+    }
+    // Each theme picked must change the ground the default one gives, or the check proves nothing.
+    for (const [theme, key] of [['aluminiumDark', 'chat'], ['aluminiumDark', 'feature-list'], ['blueJeansLight', 'feature-list']]) {
+      const grounds = { aluminiumDark, blueJeansLight }[theme];
+      if (grounds[key].expected === aluminiumLight[key].expected) {
+        failures.push(`${theme} ${key}: same ground as aluminiumLight (${aluminiumLight[key].expected})`);
+      }
+    }
+    if (failures.length) {
+      throw new Error(failures.join('; '));
     }
   });
 

@@ -185,6 +185,18 @@ describe('Hero', () => {
       expect(screen.getByRole('textbox', { name: 'Search a domain' })).toHaveAttribute('name', 'q');
     });
 
+    it('shows the label as the placeholder when no placeholder is given', () => {
+      render(<Hero {...searchProps} />);
+
+      expect(screen.getByRole('textbox', { name: 'Search a domain' })).toHaveAttribute('placeholder', 'Search a domain');
+    });
+
+    it('shows the placeholder when given', () => {
+      render(<Hero {...searchProps} searchPlaceholder="example.com" />);
+
+      expect(screen.getByRole('textbox', { name: 'Search a domain' })).toHaveAttribute('placeholder', 'example.com');
+    });
+
     it('names the input with inputName when given', () => {
       render(<Hero {...searchProps} inputName="domain" />);
 

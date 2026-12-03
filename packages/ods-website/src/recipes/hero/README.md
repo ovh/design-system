@@ -20,7 +20,7 @@ The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero
 - Pass `breadcrumb` as an element, for example an ODS Breadcrumb, when the page sits below other pages.
 - Give each call to action a label that says what the link does, and pass `href` for each.
 - Pass the tracking and CMS editing attributes in the action or the media object, for example `data-tc-clic` on an action or `data-dam-id` on the media.
-- Pass `inputName` and `searchLabel` in the language of the page, and point `action` at the URL that answers the query. `searchLabel` names the field for assistive technology and is not shown: pass `searchPlaceholder` too, since the placeholder is the only text that tells a sighted reader what the field is for.
+- Pass `inputName` and `searchLabel` in the language of the page, and point `action` at the URL that answers the query. `searchLabel` names the field for assistive technology and is not shown as a label: the field shows `searchPlaceholder` as its hint, or `searchLabel` when no placeholder is given, so a sighted reader always sees what the field is for.
 - Keep the feature checklist to short items, three or four at most.
 - Leave the media's `loading` alone: a hero sits above the fold, so its media loads eagerly. Pass `loading: 'lazy'` in the media object only for an image that is not visible on first render.
 

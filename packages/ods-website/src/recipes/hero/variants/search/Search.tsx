@@ -61,7 +61,7 @@ const Search = ({
             <Input
               className={styles['hero-search__input']}
               name={inputName}
-              placeholder={searchPlaceholder}
+              placeholder={searchPlaceholder ?? searchLabel}
             />
           </FormField>
           <Button className={styles['hero-search__submit']} type="submit">

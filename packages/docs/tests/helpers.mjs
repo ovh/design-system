@@ -22,4 +22,13 @@ function waitHydrated(page, timeout = 15000) {
   }, null, { timeout });
 }
 
-export { makeChecker, waitHydrated };
+/* Picks a scheme from the Color scheme menu, as a reader would: it loads the dark theme stylesheet,
+   which a bare data-theme attribute does not. */
+async function pickScheme(page, label) {
+  await waitHydrated(page);
+  await page.locator('[data-testid="theme-menu"]').click();
+  await page.getByRole('menuitem', { name: label }).click();
+  await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, label === 'Dark', { timeout: 5000 });
+}
+
+export { makeChecker, pickScheme, waitHydrated };

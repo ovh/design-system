@@ -1,5 +1,6 @@
 import classNames from 'classnames';
 import { type ComponentPropsWithRef, type FC, type JSX, forwardRef } from 'react';
+import { composeEventHandlers } from '../../../../../utils/event';
 import { useEditable } from '../../contexts/useEditable';
 import style from './editableDisplay.module.scss';
 
@@ -7,6 +8,7 @@ interface EditableDisplayProp extends ComponentPropsWithRef<'div'> {}
 
 const EditableDisplay: FC<EditableDisplayProp> = forwardRef(({
   className,
+  onDoubleClick,
   ...props
 }, ref): JSX.Element => {
   const { isEditing, setIsEditing } = useEditable();
@@ -19,7 +21,7 @@ const EditableDisplay: FC<EditableDisplayProp> = forwardRef(({
         { [style['editable-display--hidden']]: isEditing },
       )}
       data-ods="editable-display"
-      onDoubleClick={ () => setIsEditing(true) }
+      onDoubleClick={ composeEventHandlers(onDoubleClick, () => setIsEditing(true)) }
       ref={ ref }
       { ...props }>
     </div>

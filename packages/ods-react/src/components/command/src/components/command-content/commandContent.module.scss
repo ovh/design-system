@@ -5,6 +5,7 @@
     --ods-command-padding-vertical: calc(var(--ods-semantic-size-space-inset-block) * 2);
     --ods-command-padding-horizontal: calc(var(--ods-semantic-size-space-inset-inline) * 2);
 
+    box-shadow: none;
     background-color: transparent;
     max-width: var(--ods-command-width, 380px);
     height: clamp(100px, var(--default-height), 70dvh);
@@ -13,6 +14,7 @@
       display: flex;
       flex-direction: column;
       gap: calc(var(--ods-command-padding-vertical) / 2);
+      box-shadow: var(--ods-semantic-shadow-overlay);
       background-color: var(--ods-semantic-color-surface-overlay);
       padding: var(--ods-command-padding-vertical) var(--ods-command-padding-horizontal);
       overflow: hidden;

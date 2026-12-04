@@ -2555,6 +2555,7 @@ interface FileUploadDropzoneProp {
     dropzoneLabel: string;
     error?: string;
     invalid?: boolean;
+    labelledBy?: string;
     maxFile?: number;
     maxFileLabel?: string;
     maxSize?: number;
@@ -7195,6 +7196,15 @@ declare function getValidChildren(element: ReactNode): ReactElement[];
 declare function highlightNode(node: ReactNode | string, searchText: string, markWrapper: MarkWrapper): ReactNode;
 export { elementParentHasAttribute, getElementText, getValidChildren, highlightNode, };
 
+// ==================== utils/event.d.ts ====================
+type EventHandler<Event> = (event: Event) => void;
+/**
+ * Run the integrator handler first, then the component one unless the integrator prevented the
+ * default: the component keeps its behavior and the integrator can still opt out of it.
+ */
+declare function composeEventHandlers<Event>(integratorHandler: EventHandler<Event> | undefined, componentHandler: EventHandler<Event>): EventHandler<Event>;
+export { composeEventHandlers, type EventHandler, };
+
 // ==================== utils/format.d.ts ====================
 /**
  * Format a numeric value to a price matching given locale format with expected currency.
@@ -7277,6 +7287,20 @@ declare enum OVERLAY_POSITION {
 type OverlayPosition = `${OVERLAY_POSITION}`;
 declare const OVERLAY_POSITIONS: readonly OVERLAY_POSITION[];
 export { OVERLAY_POSITION, OVERLAY_POSITIONS, type OverlayPosition, };
+
+// ==================== utils/ref.d.ts ====================
+import { ReactElement, Ref, RefCallback } from 'react';
+/**
+ * Give the node to every ref. A callback ref that returns a cleanup (React 19) gets it called
+ * instead of being called with null.
+ */
+declare function composeRefs<T>(...refs: Array<Ref<T> | undefined>): RefCallback<T>;
+/**
+ * The ref set on an element: React 19 moved it to its props, and each version warns when the
+ * other place is read.
+ */
+declare function getElementRef<T>(element: ReactElement): Ref<T> | undefined;
+export { composeRefs, getElementRef, };
 
 // ==================== utils/warn-once.d.ts ====================
 /**

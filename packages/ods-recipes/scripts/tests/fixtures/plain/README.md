@@ -1,0 +1,3 @@
+# plain
+
+A fixture recipe.

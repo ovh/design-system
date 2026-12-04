@@ -1,6 +1,6 @@
 import 'jest-puppeteer';
 import { type Page } from 'puppeteer';
-import { gotoStory } from '../../../../helpers/test';
+import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 async function getActiveDescendantLabel(page: Page): Promise<string | null> {
   return page.$eval('[role="combobox"]', (el) => document.getElementById(el.getAttribute('aria-activedescendant') ?? '')?.textContent ?? null);
@@ -74,5 +74,13 @@ describe('Combobox accessibility', () => {
     await page.waitForFunction(() => document.querySelectorAll('[role="option"]')[1]?.hasAttribute('data-highlighted'));
 
     expect(await getActiveDescendantLabel(page)).toBe('Banana');
+  });
+
+  describe('axe', () => {
+    it.each(['group', 'multiple', 'single'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
   });
 });

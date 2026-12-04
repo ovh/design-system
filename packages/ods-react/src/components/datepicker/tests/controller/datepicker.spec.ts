@@ -1,5 +1,6 @@
+import { parseDate } from '@ark-ui/react/date-picker';
 import { DATEPICKER_VIEW } from '../../src/constants/datepicker-view';
-import { getDefaultView } from '../../src/controller/datepicker';
+import { getDefaultView, getWeekDay } from '../../src/controller/datepicker';
 
 describe('Datepicker controller', () => {
   describe('getDefaultView', () => {
@@ -96,6 +97,15 @@ describe('Datepicker controller', () => {
         expect(getDefaultView(DATEPICKER_VIEW.year, DATEPICKER_VIEW.year, DATEPICKER_VIEW.month)).toBe(DATEPICKER_VIEW.year);
         expect(getDefaultView(DATEPICKER_VIEW.year, DATEPICKER_VIEW.year, DATEPICKER_VIEW.year)).toBe(DATEPICKER_VIEW.year);
       });
+    });
+  });
+
+  // The spec script runs this file again west of Paris (TZ=America/New_York), where the date
+  // at midnight in Paris, read in local time, falls on the day before.
+  describe('getWeekDay', () => {
+    it('should return the day of the date itself', () => {
+      expect(getWeekDay(parseDate('2026-12-07'))).toBe(1);
+      expect(getWeekDay(parseDate('2026-12-13'))).toBe(0);
     });
   });
 });

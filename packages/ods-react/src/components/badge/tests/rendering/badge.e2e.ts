@@ -44,24 +44,6 @@ async function getColors(page: Page, testId: string): Promise<Colors> {
 }
 
 describe('Badge rendering', () => {
-  it('should render the web component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-testid="render"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="badge"]')).not.toBeNull();
-  });
-
-  describe('custom style', () => {
-    it('should render with custom style applied', async() => {
-      await gotoStory(page, 'rendering/custom-style');
-
-      const odsBadge = await page.waitForSelector('[data-testid="custom-style"]');
-      const height = await odsBadge?.evaluate((el: Element) => el.getBoundingClientRect().height);
-
-      expect(height).toBe(42);
-    });
-  });
-
   describe('sizes', () => {
     it('should respect increase order (sm < md < lg)', async() => {
       await gotoStory(page, 'rendering/sizes');

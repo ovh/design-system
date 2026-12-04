@@ -27,6 +27,10 @@ describe('Phone Number controller', () => {
       expect(getCurrentIsoCode('ww')).toBe(FALLBACK_ISO_CODE);
     });
 
+    it('should return the first given country if no languages are passed', () => {
+      expect(getCurrentIsoCode(undefined, undefined, ['de', 'gb'])).toBe('de');
+    });
+
     it('should return a matching iso code from the given languages', () => {
       // @ts-ignore for test purpose
       expect(getCurrentIsoCode('ww', ['en-US'])).toBe('us');

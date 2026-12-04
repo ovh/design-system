@@ -27,12 +27,6 @@ export const ClearableValue = () => (
     value="Some value" />
 );
 
-export const CustomStyle = () => (
-  <Input
-    data-testid="custom-style"
-    style={{ height: '42px' }} />
-);
-
 // The geometry stories below back the pixel-parity assertions in input.e2e.ts. There is no
 // visual regression suite in this repo, so they are the only guard against the in-field
 // spacing drifting when the padding moves between the container and the parts.

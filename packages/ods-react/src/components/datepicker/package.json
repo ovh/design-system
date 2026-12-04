@@ -16,7 +16,7 @@
     "start:storybook": "storybook dev -p 3000 --no-open",
     "test:e2e": "E2E=true start-server-and-test 'pnpm run start:storybook' 3000 'jest -i --detectOpenHandles'",
     "test:e2e:ci": "CI=true pnpm run test:e2e",
-    "test:spec": "jest --passWithNoTests",
+    "test:spec": "jest --passWithNoTests && TZ=America/New_York jest tests/behavior tests/controller",
     "test:spec:ci": "pnpm run test:spec"
   }
 }

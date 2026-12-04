@@ -74,9 +74,11 @@ const FileUpload: FC<FileUploadProp> = forwardRef(({
           onDrop={ (e) => e.preventDefault() }>
           <FileUploadDropzone
             acceptedFileLabel={ acceptedFileLabel }
+            describedBy={ props['aria-describedby'] || fieldContext?.ariaDescribedBy }
             dropzoneLabel={ dropzoneLabel }
             error={ error }
             invalid={ isInvalid }
+            labelledBy={ fieldContext?.labelId }
             maxFile={ maxFile }
             maxFileLabel={ maxFileLabel }
             maxSize={ maxSize }

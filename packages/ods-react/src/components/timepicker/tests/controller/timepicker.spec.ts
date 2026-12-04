@@ -18,6 +18,16 @@ describe('Timepicker controller', () => {
       // @ts-ignore for test purpose
       expect(getCurrentTimezone('XXX', ['YYY'])).toBe(FALLBACK_TIMEZONE);
     });
+
+    it('should match the browser time zone exactly, not as a part of another one', () => {
+      expect(getCurrentTimezone(undefined, undefined, '-1')).toBe('UTC-1');
+      expect(getCurrentTimezone(undefined, undefined, '+1')).toBe('UTC+1');
+    });
+
+    it('should return the first time zone of the list for a browser time zone no list holds', () => {
+      expect(getCurrentTimezone(undefined, ['UTC+1', 'UTC-12'], '+5.5')).toBe('UTC+1');
+      expect(getCurrentTimezone(undefined, ['UTC+1', 'UTC-12'], '')).toBe('UTC+1');
+    });
   });
 
   describe('getTimezoneList', () => {

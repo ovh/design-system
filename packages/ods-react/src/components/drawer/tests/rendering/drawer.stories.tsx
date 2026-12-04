@@ -5,19 +5,6 @@ export default {
   title: 'Tests rendering',
 };
 
-export const render = () => (
-  <Drawer>
-    <DrawerTrigger data-testid="render">
-      Trigger
-    </DrawerTrigger>
-    <DrawerContent>
-      <DrawerBody>
-        Content
-      </DrawerBody>
-    </DrawerContent>
-  </Drawer>
-);
-
 export const withBackdrop = () => (
   <Drawer backdrop defaultOpen>
     <DrawerTrigger data-testid="render-backdrop">

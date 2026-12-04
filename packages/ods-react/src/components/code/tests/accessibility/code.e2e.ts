@@ -1,5 +1,5 @@
 import 'jest-puppeteer';
-import { gotoStory, stubClipboardWrite } from '../../../../helpers/test';
+import { getA11yViolations, gotoStory, stubClipboardWrite } from '../../../../helpers/test';
 
 describe('Code accessibility', () => {
   describe('role', () => {
@@ -26,5 +26,13 @@ describe('Code accessibility', () => {
     await page.waitForFunction(() => document.querySelector('[role="status"]')?.textContent === 'Snippet copied');
 
     expect(await page.$eval('[role="status"]', (el) => el.closest('[data-ods="code"]') !== null)).toBe(true);
+  });
+
+  describe('axe', () => {
+    it.each(['copy-status', 'role'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
   });
 });

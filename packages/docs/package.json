@@ -9,6 +9,7 @@
     "generate:versions": "node scripts/generate-version-list.cjs 'assets/ods-versions.json'",
     "preview": "vite preview --port 6100",
     "start": "vite --port 6100",
+    "test:e2e:ci": "node tests/offline.mjs",
     "test:smoke": "node tests/run.mjs"
   },
   "dependencies": {

@@ -7,15 +7,6 @@ export default {
   title: 'Tests rendering',
 };
 
-export const customStyle = () => (
-  <Link
-    data-testid="custom-style"
-    href="#"
-    style={{ height: '42px' }}>
-    Custom Style
-  </Link>
-);
-
 // A label rendered by a component, as a translation would be: no text in the children of the Link.
 const Label = () => <>Component label</>;
 
@@ -84,10 +75,3 @@ export const restUnderline = () => (
   </>
 );
 
-export const render = () => (
-  <Link
-    data-testid="render"
-    href="#">
-    Render
-  </Link>
-);

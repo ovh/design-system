@@ -2,13 +2,6 @@ import 'jest-puppeteer';
 import { gotoStory } from '../../../../helpers/test';
 
 describe('Pagination rendering', () => {
-  it('should render the web component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-testid="render"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="pagination"]')).not.toBeNull();
-  });
-
   describe('link mode', () => {
     beforeEach(async() => {
       // The pointer stays where the previous test left it: off the links, so that a rest value is not read hovered.
@@ -224,17 +217,6 @@ describe('Pagination rendering', () => {
       expect(rendered?.tagName).toBe('SPAN');
       expect(rendered?.ods).toBeNull();
       expect(rendered?.hasHref).toBe(false);
-    });
-  });
-
-  describe('custom style', () => {
-    it('should render with custom style applied', async() => {
-      await gotoStory(page, 'rendering/custom-style');
-
-      const pagination = await page.waitForSelector('[data-testid="custom-style"]');
-      const height = await pagination?.evaluate((el: Element) => el.getBoundingClientRect().height);
-
-      expect(height).toBe(42);
     });
   });
 

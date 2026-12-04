@@ -5,7 +5,7 @@ import { useI18n } from '../../../../../hooks/useI18n';
 import { useFormField } from '../../../../form-field/src';
 import { DATEPICKER_I18N, TRANSLATION } from '../../constants/datepicker-i18n';
 import { DatepickerProvider , type DatepickerRootProp } from '../../contexts/useDatepicker';
-import { getDefaultView, isSameAsDateValue, toDate, toDateValue } from '../../controller/datepicker';
+import { getDefaultView, getWeekDay, isSameAsDateValue, toDate, toDateValue } from '../../controller/datepicker';
 import style from './datepicker.module.scss';
 
 interface DatepickerProp extends Omit<ComponentPropsWithRef<'div'>, 'defaultValue'>, DatepickerRootProp {}
@@ -79,7 +79,7 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
   const convertedValue = useMemo(() => toDateValue(value), [value]);
 
   const isDateUnavailable = useCallback((date: DateValue) => {
-    if (disabledWeekDays && (disabledWeekDays || []).indexOf(toDate(date).getDay()) > -1) {
+    if (disabledWeekDays && (disabledWeekDays || []).indexOf(getWeekDay(date)) > -1) {
       return true;
     }
 
@@ -119,6 +119,7 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
         fixedWeeks={ true }
         format={ dateFormatter ? formatDate : undefined }
         id={ id || fieldContext?.id }
+        invalid={ invalid || fieldContext?.invalid }
         isDateUnavailable={ isDateUnavailable }
         // Without a locale, the dates follow the language of the translations.
         locale={ locale || translationLocale }

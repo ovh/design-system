@@ -1,8 +1,8 @@
 import { Switch } from '@ark-ui/react/switch';
 import classNames from 'classnames';
-import { type ComponentPropsWithRef, type FC, type JSX, type ReactNode, forwardRef } from 'react';
+import { type ComponentPropsWithRef, type FC, type JSX, type ReactNode, forwardRef, useId } from 'react';
 import { warnOnce } from '../../../../../utils/warn-once';
-import { useFormField } from '../../../../form-field/src';
+import { useFormField, useFormFieldId } from '../../../../form-field/src';
 import { ToggleProvider, type ToggleRootProp } from '../../contexts/useToggle';
 import style from './toggle.module.scss';
 
@@ -29,6 +29,12 @@ const Toggle: FC<ToggleProp> = forwardRef(({
   ...props
 }, ref): JSX.Element => {
   const fieldContext = useFormField();
+  const defaultId = useId();
+  const rootId = id || fieldContext?.id || defaultId;
+  // The hidden input is the labelable element. Its id keeps the format Ark would derive.
+  const inputId = `switch:${rootId}:input`;
+
+  useFormFieldId(inputId);
 
   if (children == null) {
     warnOnce('Toggle.children', 'Toggle renders its children only: please render a <ToggleControl />, otherwise neither the control nor its form input is rendered.');
@@ -42,7 +48,8 @@ const Toggle: FC<ToggleProp> = forwardRef(({
         data-ods="toggle"
         defaultChecked={ defaultChecked }
         disabled={ disabled }
-        id={ id || fieldContext?.id }
+        id={ rootId }
+        ids={{ hiddenInput: inputId }}
         invalid={ invalid || fieldContext?.invalid }
         name={ name }
         onCheckedChange={ onCheckedChange }

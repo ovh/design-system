@@ -2071,10 +2071,11 @@ export { type DatepickerContextType, type DatepickerFormatterArg, type Datepicke
 import { DateValue } from '@ark-ui/react/date-picker';
 import { DatepickerView } from '../constants/datepicker-view';
 declare function getDefaultView(defaultView?: DatepickerView, maxView?: DatepickerView, minView?: DatepickerView): DatepickerView | undefined;
+declare function getWeekDay(value: DateValue): number;
 declare function isSameAsDateValue(date: Date, dateValue: DateValue): boolean;
 declare function toDate(value: DateValue): Date;
 declare function toDateValue(value?: Date | string | null): DateValue | null | undefined;
-export { getDefaultView, isSameAsDateValue, toDate, toDateValue, };
+export { getDefaultView, getWeekDay, isSameAsDateValue, toDate, toDateValue, };
 
 // ==================== components/datepicker/src/index.d.ts ====================
 import { DatepickerProp } from './components/datepicker/Datepicker';
@@ -2550,9 +2551,11 @@ import { FC } from 'react';
 import { FileUploadVariant } from '../../constants/file-upload-variant';
 interface FileUploadDropzoneProp {
     acceptedFileLabel?: string;
+    describedBy?: string;
     dropzoneLabel: string;
     error?: string;
     invalid?: boolean;
+    labelledBy?: string;
     maxFile?: number;
     maxFileLabel?: string;
     maxSize?: number;
@@ -6561,7 +6564,7 @@ import { TimezonesPreset } from '../constants/timepicker-timezone-preset';
 import { TIMEZONE, Timezone } from '../constants/timepicker-timezones';
 declare const FALLBACK_TIMEZONE = TIMEZONE.UTC;
 declare function getBrowserTimezone(): string;
-declare function getCurrentTimezone(timezone?: Timezone, timezones?: Timezone[] | TimezonesPreset): Timezone;
+declare function getCurrentTimezone(timezone?: Timezone, timezones?: Timezone[] | TimezonesPreset, browserTimezone?: string): Timezone;
 declare function getTimezoneList(timezones?: Timezone[] | TimezonesPreset): readonly Timezone[];
 export { FALLBACK_TIMEZONE, getBrowserTimezone, getCurrentTimezone, getTimezoneList, };
 
@@ -7142,7 +7145,11 @@ declare function gotoStory(page: Page, story: string): Promise<void>;
 declare function stubClipboardWrite(page: Page): Promise<void>;
 declare function getStatusStyle(page: Page, testId: string): Promise<string>;
 declare function getTokenColor(page: Page, token: string): Promise<string>;
-export { getStatusStyle, getTokenColor, gotoStory, stubClipboardWrite, };
+declare function getA11yViolations(page: Page, { exclude, selector }?: {
+    exclude?: string[];
+    selector?: string;
+}): Promise<string[]>;
+export { getA11yViolations, getStatusStyle, getTokenColor, gotoStory, stubClipboardWrite, };
 
 // ==================== hooks/useDevice.d.ts ====================
 interface UseDevice {
@@ -7188,6 +7195,15 @@ declare function getElementText(element: ReactNode | ReactNode[]): string;
 declare function getValidChildren(element: ReactNode): ReactElement[];
 declare function highlightNode(node: ReactNode | string, searchText: string, markWrapper: MarkWrapper): ReactNode;
 export { elementParentHasAttribute, getElementText, getValidChildren, highlightNode, };
+
+// ==================== utils/event.d.ts ====================
+type EventHandler<Event> = (event: Event) => void;
+/**
+ * Run the integrator handler first, then the component one unless the integrator prevented the
+ * default: the component keeps its behavior and the integrator can still opt out of it.
+ */
+declare function composeEventHandlers<Event>(integratorHandler: EventHandler<Event> | undefined, componentHandler: EventHandler<Event>): EventHandler<Event>;
+export { composeEventHandlers, type EventHandler, };
 
 // ==================== utils/format.d.ts ====================
 /**
@@ -7271,6 +7287,20 @@ declare enum OVERLAY_POSITION {
 type OverlayPosition = `${OVERLAY_POSITION}`;
 declare const OVERLAY_POSITIONS: readonly OVERLAY_POSITION[];
 export { OVERLAY_POSITION, OVERLAY_POSITIONS, type OverlayPosition, };
+
+// ==================== utils/ref.d.ts ====================
+import { ReactElement, Ref, RefCallback } from 'react';
+/**
+ * Give the node to every ref. A callback ref that returns a cleanup (React 19) gets it called
+ * instead of being called with null.
+ */
+declare function composeRefs<T>(...refs: Array<Ref<T> | undefined>): RefCallback<T>;
+/**
+ * The ref set on an element: React 19 moved it to its props, and each version warns when the
+ * other place is read.
+ */
+declare function getElementRef<T>(element: ReactElement): Ref<T> | undefined;
+export { composeRefs, getElementRef, };
 
 // ==================== utils/warn-once.d.ts ====================
 /**

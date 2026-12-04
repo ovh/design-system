@@ -1,4 +1,4 @@
-import { type JSX, type ReactNode, createContext, useEffect, useRef, useState } from 'react';
+import { type JSX, type ReactNode, createContext, useEffect, useState } from 'react';
 import { useContext } from '../../../../utils/context';
 import { type Locale } from '../../../../utils/locales';
 import { type EDITABLE_I18N } from '../constants/editable-i18n';
@@ -59,23 +59,37 @@ function EditableProvider({
   onEditChange,
   onSubmit,
 }: EditableProviderProp): JSX.Element {
-  const isMountedRef = useRef(false);
-  const [isEditing, setIsEditing] = useState(defaultEditing ?? false);
+  const [uncontrolledEditing, setUncontrolledEditing] = useState(defaultEditing ?? false);
   const isControlled = typeof editing === 'boolean';
+  const isEditing = isControlled ? editing : uncontrolledEditing;
 
+  const [change, setChange] = useState<{ editing: boolean }>();
+
+  /* Sent once per user action, after the render, so that the field the action shows is there to
+     focus. An effect on the state instead ran again with each new inline onEditChange, and missed
+     the changes of a controlled editing. */
   useEffect(() => {
-    if (!isMountedRef.current) {
-      isMountedRef.current = true;
+    if (change) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the change is sent once
+      setChange(undefined);
+      onEditChange?.(change);
+    }
+  }, [change, onEditChange]);
+
+  function setIsEditing(value: boolean): void {
+    if (value === isEditing) {
       return;
     }
-
-    onEditChange?.({ editing: isEditing });
-  }, [isEditing, onEditChange]);
+    if (!isControlled) {
+      setUncontrolledEditing(value);
+    }
+    setChange({ editing: value });
+  }
 
   return (
     <EditableContext.Provider value={{
       i18n,
-      isEditing: isControlled ? editing : isEditing,
+      isEditing,
       locale,
       onCancel,
       onEditChange,

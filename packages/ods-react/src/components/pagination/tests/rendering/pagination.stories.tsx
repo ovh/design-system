@@ -9,15 +9,6 @@ function getPageUrl({ page, pageSize }: PaginationPageUrlDetail): string {
   return `#page-${page}-size-${pageSize}`;
 }
 
-export const customStyle = () => (
-  <Pagination
-    totalItems={20}
-    data-testid="custom-style"
-    style={{ height: '42px' }}>
-    <PaginationPages />
-  </Pagination>
-);
-
 export const link = () => (
   <Pagination
     data-testid="link"
@@ -43,13 +34,6 @@ export const pages = () => (
   <Pagination
     data-testid="pages"
     totalItems={ 200 }>
-    <PaginationPages />
-  </Pagination>
-);
-
-export const render = () => (
-  <Pagination
-    totalItems={20} data-testid="render">
     <PaginationPages />
   </Pagination>
 );

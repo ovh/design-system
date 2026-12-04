@@ -24,13 +24,3 @@ export const ClearableValue = () => (
     locale="en"
     value="Some value" />
 );
-
-export const CustomStyle = () => (
-  <Password
-    data-testid="custom-style"
-    style={{ height: '42px' }} />
-);
-
-export const Render = () => (
-  <Password data-testid="render" />
-);

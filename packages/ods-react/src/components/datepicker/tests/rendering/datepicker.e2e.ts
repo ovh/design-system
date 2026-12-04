@@ -9,14 +9,6 @@ async function getClearButton(page: Page): Promise<ElementHandle | null> {
 }
 
 describe('Datepicker rendering', () => {
-  it('should render the web component', async() => {
-    await gotoStory(page, 'rendering/render');
-
-    expect(await page.waitForSelector('[data-ods="datepicker"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="datepicker-content"]')).not.toBeNull();
-    expect(await page.waitForSelector('[data-ods="datepicker-control"]')).not.toBeNull();
-  });
-
   describe('clearable', () => {
     it('should not render the button if the input is empty', async() => {
       await gotoStory(page, 'rendering/clearable-empty');

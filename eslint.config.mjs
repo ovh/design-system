@@ -173,6 +173,26 @@ export default [
     },
   },
 
+  // A focused test silences the rest of its file and a skipped one itself, while CI stays green.
+  {
+    files: ['**/tests/**/*.{ts,tsx,mjs}'],
+    rules: {
+      'no-restricted-globals': ['error',
+        ...['fdescribe', 'fit', 'xdescribe', 'xit', 'xtest'].map((name) => ({
+          message: 'Commit no focused or skipped test.',
+          name,
+        })),
+      ],
+      'no-restricted-properties': ['error',
+        ...['describe', 'it', 'test'].flatMap((object) => ['only', 'skip'].map((property) => ({
+          message: 'Commit no focused or skipped test.',
+          object,
+          property,
+        }))),
+      ],
+    },
+  },
+
   // Dev stories — linted with relaxed rules, but keep the barrel-import guard
   {
     files: ['**/src/dev.stories.tsx'],

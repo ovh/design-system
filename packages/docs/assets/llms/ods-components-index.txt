@@ -82,9 +82,9 @@
 
 ## Combobox
 
-- [Overview](./react-components-combobox.txt) (~801 tokens)
-- [Documentation](./react-components-combobox--documentation.txt) (~1954 tokens)
-- [Technical Information](./react-components-combobox--technical-information.txt) (~1023 tokens)
+- [Overview](./react-components-combobox.txt) (~805 tokens)
+- [Documentation](./react-components-combobox--documentation.txt) (~2364 tokens)
+- [Technical Information](./react-components-combobox--technical-information.txt) (~1027 tokens)
 - [Examples](./react-components-combobox--examples.txt) (~1769 tokens)
 
 ## Command

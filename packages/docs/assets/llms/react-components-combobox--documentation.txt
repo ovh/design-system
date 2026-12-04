@@ -4,7 +4,7 @@ slug: combobox
 category: component
 type: documentation
 version: 20.0.0
-tokens: 1954
+tokens: 2364
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-combobox--documentation.txt
 ---
 
@@ -79,7 +79,11 @@ Selecting an item triggers a custom event, allowing integrators to process the s
 
 Clicking on an item selects it, closes the dropdown, and updates the Input field value.
 
+Typing the exact label of an item, whatever its case, then pressing `Enter` selects it, as a click on it would.
+
 If the user exits the field without selecting an item, the input reverts to the placeholder or the last selected value (if any).
+
+Erasing the whole text of the Input field deselects the item, as the clearable Button does.
 
 ### Creating new entries
 
@@ -120,6 +124,19 @@ Items can be categorized into groups in both single and multiple selection modes
 
 Group titles cannot be selected, clicked and are excluded from search.
 
+### Form submission
+
+With a `name`, the **Combobox** submits its selection with its form, as a native `select` does:
+
+* the form receives the `value` of the selected item, not its label: `fruit=apple`, not `fruit=Apple`
+* in multiple selection mode, the form receives one entry per selected value, under the same name: `fruits=apple&fruits=banana`
+* without a selection, the form receives nothing under that name, not even an empty string
+* a disabled **Combobox** submits nothing; a read-only one still submits its selection
+* text typed without selecting an item is not submitted. With `allowCustomValue`, the typed value is submitted once the user selects its "Add entry" option
+* a `required` **Combobox** in single selection mode does not submit its form with `Enter` while no item is selected
+
+The `name` goes on hidden inputs, one per selected value, rendered after the Input field: `form.elements.fruit` and `input[name="fruit"]` return them. The Input field the user types in has no `name`, so the `event.target.name` of its change and blur events is empty. A form library that finds the field through that name (Formik `handleBlur`, a react-hook-form `register` spread on the component) cannot: set the value from `onValueChange` and mark the field as touched yourself, see [Form Guidelines](https://ovh.github.io/design-system/v20.0.0/guides/forms).
+
 ## Navigation
 
 ### Focus management
@@ -136,7 +153,7 @@ Pressing `Arrow Up`/`Arrow Down` navigates through items in the dropdown.
 
 Pressing `Backspace` deletes the last character in the Input field (it does not clear the entire field at once).
 
-Pressing `Enter` selects the hovered item and closes the dropdown.
+Pressing `Enter` selects the hovered item and closes the dropdown. Without a hovered item, it selects the item whose label is typed, if any.
 
 Pressing `Escape` closes the dropdown without selection.
 

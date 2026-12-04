@@ -4,7 +4,7 @@ slug: ovhcloud-design-system-build-forms
 category: generic
 type: overview
 version: 20.0.0
-tokens: 6900
+tokens: 7391
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-build-forms.txt
 ---
 
@@ -909,14 +909,22 @@ Regardless of the library used, you can also use a schema validator to manage yo
 
 These will mork on most ODS components, but some specific one may still need to rely on the lib `Controller` component.
 
+The **Combobox** is one of them: the input the user types in shows the label and does not carry the `name`, so `register` cannot read the value from its events. Set the value from `onValueChange` through `Controller`, as for the **Datepicker**. `onValueChange` gives an array of values, even in single selection mode.
+
 ```tsx
-import { BUTTON_EMPHASIS, Button, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
+import { BUTTON_EMPHASIS, Button, Combobox, ComboboxContent, ComboboxControl, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
 import { Controller, useForm } from 'react-hook-form';
 
 type FormData = {
+  combobox: string,
   datepicker: string,
   input: string,
 }
+
+const fruits = [
+  { label: 'Apple', value: 'apple' },
+  { label: 'Banana', value: 'banana' },
+];
 
 const FormHookForm = () => {
   const {
@@ -958,6 +966,28 @@ const FormHookForm = () => {
           </FormField>
         )} />
 
+      <Controller
+        control={ control }
+        name="combobox"
+        rules={{ required: true }}
+        render={ ({ field }) => (
+          <FormField invalid={ !!errors.combobox }>
+            <FormFieldLabel>
+              Combobox:
+            </FormFieldLabel>
+
+            <Combobox
+              items={ fruits }
+              name={ field.name }
+              onBlur={ field.onBlur }
+              onValueChange={ ({ value }) => field.onChange(value[0] ?? '') }>
+              <ComboboxControl />
+
+              <ComboboxContent />
+            </Combobox>
+          </FormField>
+        )} />
+
       <Button emphasis={ BUTTON_EMPHASIS.high } type="submit">
         Submit button
       </Button>
@@ -970,14 +1000,22 @@ const FormHookForm = () => {
 
 Here is another example using [Formik](https://formik.org) library.
 
+`formik.handleBlur` finds the field through the `name` of the blurred element. The visible input of the **Combobox** has none, so mark the field as touched with `formik.setFieldTouched` instead.
+
 ```tsx
-import { BUTTON_EMPHASIS, Button, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
+import { BUTTON_EMPHASIS, Button, Combobox, ComboboxContent, ComboboxControl, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
 import { useFormik } from 'formik';
 
 type FormData = {
+  combobox: string,
   datepicker: string,
   input: string,
 }
+
+const fruits = [
+  { label: 'Apple', value: 'apple' },
+  { label: 'Banana', value: 'banana' },
+];
 
 const FormFormik = () => {
   const formik = useFormik<FormData>({
@@ -1016,6 +1054,24 @@ const FormFormik = () => {
 
           <DatepickerContent />
         </Datepicker>
+      </FormField>
+
+      <FormField invalid={ formik.touched.combobox && !!formik.errors.combobox }>
+        <FormFieldLabel>
+          Combobox:
+        </FormFieldLabel>
+
+        <Combobox
+          items={ fruits }
+          name="combobox"
+          onBlur={ () => formik.setFieldTouched('combobox', true) }
+          onValueChange={ ({ value }) => {
+            formik.setFieldValue('combobox', value[0] ?? '');
+          }}>
+          <ComboboxControl />
+
+          <ComboboxContent />
+        </Combobox>
       </FormField>
 
       <Button emphasis={ BUTTON_EMPHASIS.high } type="submit">

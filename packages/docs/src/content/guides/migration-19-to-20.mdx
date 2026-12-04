@@ -697,6 +697,29 @@ These apply whichever React version you use.
 }
 ```
 
+- **Combobox** with a `name`: a form now receives the values of the selected options, one entry per value as with a native `select`, where v19 and v20.0.0 submitted the text of the input: the label of the selection, the typed text without a selection, and an empty string in multiple selection mode. Text typed without selecting an option is no longer submitted: with `allowCustomValue`, the user selects it as a new option. A `required` Combobox no longer submits its form with Enter while its text matches no selection. Enter on the exact label of an option, whatever its case, now selects it, where v19 and v20.0.0 needed the option highlighted first. In single selection mode, erasing the whole text now deselects the option and calls `onValueChange` with `[]`, as the clear button does, where v19 and v20.0.0 kept the selection behind an empty field. Three things follow for your code:
+  - A server that read the label of the selection receives its value: give the items the value the server expects.
+  - The visible input no longer carries the `name`, so the `event.target.name` of its change and blur events is empty. A form library that finds the field through it no longer does: Formik `handleBlur` marks the generated id as touched instead of your field, and a react-hook-form `register` spread on the Combobox ignores its events. Mark the field yourself, and set its value from `onValueChange`, as for the Datepicker. To find them: `grep -rnE 'handleBlur|register\(' src/`, then keep the matches on a Combobox.
+  - The `name` now selects the hidden inputs: `form.elements.fruit` and `input[name="fruit"]` return them, one per selected value, and nothing without a selection. Reach the visible input through `[data-ods="combobox-control"] input` or its `combobox` role.
+
+**before**
+```tsx
+<Combobox
+  items={ items }
+  name="fruit"
+  onBlur={ formik.handleBlur }
+  onValueChange={ ({ value }) => formik.setFieldValue('fruit', value[0]) }>
+```
+
+**after**
+```tsx
+<Combobox
+  items={ items }
+  name="fruit"
+  onBlur={ () => formik.setFieldTouched('fruit', true) }
+  onValueChange={ ({ value }) => formik.setFieldValue('fruit', value[0]) }>
+```
+
 <Heading label="Breaking changes" level={ 2 } />
 
 These changes require a code update: each one comes with its before and after.

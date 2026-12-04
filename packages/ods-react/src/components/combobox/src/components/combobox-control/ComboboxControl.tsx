@@ -7,7 +7,7 @@ import { Input } from '../../../../input/src';
 import { POPOVER_POSITION } from '../../../../popover/src';
 import { TAG_STATUS, Tag } from '../../../../tag/src';
 import { type ComboboxOptionItem, useCombobox } from '../../contexts/useCombobox';
-import { getOptionId, isAtInputStart } from '../../controller/combobox';
+import { findItemByLabel, getOptionId, isAtInputStart } from '../../controller/combobox';
 import style from './comboboxControl.module.scss';
 
 interface ComboboxControlProp extends ComponentPropsWithRef<'div'> {
@@ -47,6 +47,7 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
     inputValue,
     invalid,
     isOpen,
+    items,
     locale,
     multiple,
     name,
@@ -54,6 +55,7 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
     required,
     selection,
     selectHighlightedItem,
+    selectItem,
     setInputValue,
     setIsOpen,
     setSelection,
@@ -135,16 +137,7 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
         }
         break;
       case 'Enter':
-        if (selection.length && focusedTagIndex >= 0) {
-          e.preventDefault();
-          removeTag(selection[focusedTagIndex]);
-          break;
-        }
-
-        if (highlightedOptionValue) {
-          e.preventDefault();
-          selectHighlightedItem();
-        }
+        handleEnter(e);
         break;
       case 'Escape':
         e.preventDefault();
@@ -153,6 +146,24 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
         break;
       default:
         break;
+    }
+  }
+
+  function handleEnter(e: KeyboardEvent<HTMLInputElement>): void {
+    const typedItem = inputValue.trim() ? findItemByLabel(items, inputValue) : undefined;
+
+    if (selection.length && focusedTagIndex >= 0) {
+      e.preventDefault();
+      removeTag(selection[focusedTagIndex]);
+    } else if (highlightedOptionValue) {
+      e.preventDefault();
+      selectHighlightedItem();
+    } else if (typedItem && !selection.some((item) => item.value === typedItem.value)) {
+      e.preventDefault();
+      selectItem(typedItem);
+    } else if (required && !multiple && !selection.length && inputValue) {
+      // The typed text is not submitted, so a required field without a selection must not submit the form.
+      e.preventDefault();
     }
   }
 
@@ -218,14 +229,18 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
           locale={ locale }
           onChange={ (e) => {
             resetTagFocus();
+
+            // An emptied field holds no value: the clear button and the erased text both deselect.
+            if (!multiple && !e.target.value && selection.length) {
+              setSelection([]);
+            }
+
             setInputValue(e.target.value);
             setIsOpen(true);
           }}
-          onClear={ () => !multiple && setSelection([]) }
           onClick={ () => setIsOpen(true) }
           onFocus={ () => setIsFocused(true) }
           onKeyDown={ handleInputKeyDown }
-          name={ name }
           placeholder={ placeholder }
           readOnly={ readOnly }
           ref={ inputRef }
@@ -255,6 +270,20 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
             name={ ICON_NAME.chevronDown } />
         </button>
       </div>
+
+      {
+        // The input shows the label: these submit the selected values, as a native select would.
+        // Disabled with the field, they are left out of the form data, as the options of a disabled select.
+        // Rendered last, so that the first input of the control stays the visible one.
+        name && selection.map((item) => (
+          <input
+            disabled={ disabled }
+            key={ item.value }
+            name={ name }
+            type="hidden"
+            value={ item.value } />
+        ))
+      }
     </div>
   );
 });

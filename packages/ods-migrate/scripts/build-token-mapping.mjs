@@ -10,8 +10,8 @@
  * - the public names of ods-react that v20 removes or stops reading (component tokens, SCSS
  *   variables and mixins of `@ovhcloud/ods-react/style`), found by comparing the last v19 release
  *   with the ref, and resolved by the REMOVED and MIXINS tables below;
- * - the internal class modifiers, the SCSS numbers that became a var() and the Tailwind keys of the
- *   guide, each checked against both refs.
+ * - the internal class modifiers and the SCSS numbers that became a var(), each checked against
+ *   both refs, and the Tailwind keys of the v19 guide, paired with the v20 preset.
  *
  * Usage: node scripts/build-token-mapping.mjs [--ref <git ref>] [--from <v19 tag>] [--repo <path>] [--out <file>]
  * The ref defaults to origin/master, where the v20 changes are merged; build on the release ref
@@ -851,21 +851,18 @@ if (sass) {
 /* -------------------------------------------------------------------------- the Tailwind keys */
 
 /*
- * The keys of the Tailwind v3 config that the guide documents, v19 → v20, paired by the token
- * they read: the v19 key's token, migrated, is the token the v20 key reads. A v19 key whose token
- * has no documented v20 key is left out (its value still migrates).
+ * The ODS keys of a Tailwind v3 config, v19 → v20, paired by the token they read: the v19 key's
+ * token, migrated, is the token the v20 key reads. v19 has them in its guide; v20 in the preset of
+ * packages/tailwind, which holds every key (the v20 guide shows an excerpt of it). Only the plain
+ * rename (`to`) pairs them: a v19 colour has one v20 token per role, so no one v20 key can stand
+ * for the `bg-`, `text-` and `border-` utilities its v19 key served. A v19 key with no v20 key is
+ * kept with a null target: its definition and utilities are marked, its value still migrates.
  */
-const TAILWIND_GUIDE = {
-  from: 'packages/storybook/stories/ovhcloud-design-system/design-and-style/tailwind.mdx',
-  to: 'packages/docs/src/content/guides/tailwind.mdx',
-};
-const tailwindConfig = (ref, path) => {
-  let text;
-  try {
-    text = git('show', `${ref}:${path}`);
-  } catch {
-    return null;
-  }
+const TAILWIND_V19_GUIDE = 'packages/storybook/stories/ovhcloud-design-system/design-and-style/tailwind.mdx';
+const TAILWIND_V20_PRESET = 'packages/tailwind/ods-tailwind.preset.cjs';
+/* The three sections of the v19 config (the preset's others have no v19 key to pair). A key is read
+   only quoted, as the v19 guide and the preset write the ODS ones. */
+const tailwindSections = (text) => {
   const sections = {};
   for (const [, section, body] of text.matchAll(/(borderRadius|colors|fontFamily)\s*:\s*\{([^}]*)\}/g)) {
     sections[section] ??= [...body.matchAll(/'([\w-]+)'\s*:\s*'var\((--ods-[a-z0-9-]+)\)'/g)].map(([, key, token]) => ({ key, token }));
@@ -873,20 +870,34 @@ const tailwindConfig = (ref, path) => {
   return sections;
 };
 const tailwindKeys = {};
-const tailwind19 = tailwindConfig(from, TAILWIND_GUIDE.from);
-const tailwind20 = tailwindConfig(options.ref, TAILWIND_GUIDE.to);
-if (!tailwind19 || !tailwind20) {
-  console.warn('the Tailwind guide is missing on one of the refs: no Tailwind key is renamed');
-} else {
-  for (const [section, keys] of Object.entries(tailwind19)) {
-    for (const { key, token } of keys) {
-      const entry = tokens[token];
-      const targets = new Set([entry?.to, ...Object.values(entry?.byRole ?? {})].filter(Boolean));
-      const match = (tailwind20[section] ?? []).find((candidate) => targets.has(candidate.token));
-      if (match && match.key !== key) tailwindKeys[key] = match.key;
-      // No documented v20 key: its utilities are marked, never renamed (the guide names the roles to pick).
-      else if (!match) tailwindKeys[key] = null;
-    }
+const tailwindKeysAt = (ref, path) => {
+  let text = '';
+  try {
+    text = git('show', `${ref}:${path}`);
+  } catch {
+    // Missing on the ref: thrown below, with the other case that gives no key.
+  }
+  const sections = tailwindSections(text);
+  // A missing or unreadable source would write a mapping with no Tailwind key, that renames and marks
+  // no utility: the preset is not on a ref older than packages/tailwind/ods-tailwind.preset.cjs.
+  if (!Object.values(sections).flat().some(({ key }) => key.startsWith('ods-'))) {
+    throw new Error(`no ODS Tailwind key read in ${path} at ${ref}`);
+  }
+  return sections;
+};
+const tailwind19 = tailwindKeysAt(from, TAILWIND_V19_GUIDE);
+const tailwind20 = tailwindKeysAt(options.ref, TAILWIND_V20_PRESET);
+for (const [section, keys] of Object.entries(tailwind19)) {
+  for (const { key, token } of keys) {
+    const target = tokens[token]?.to;
+    // An ODS key only: the preset's sans and mono read the body and code fonts too (unquoted today,
+    // so not read; quoted, sans would come before ods-body).
+    const match = target && (tailwind20[section] ?? []).find((candidate) => candidate.key.startsWith('ods-') && candidate.token === target);
+    // The same name in v20 needs no entry: an entry would mark its utilities for a rename to itself.
+    if (match && match.key !== key) tailwindKeys[key] = match.key;
+    // No v20 key: its utilities are marked, never renamed (the Tailwind CSS section of the migration
+    // guide gives the class to use).
+    else if (!match) tailwindKeys[key] = null;
   }
 }
 

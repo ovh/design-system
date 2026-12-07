@@ -6,8 +6,7 @@ import { type WebsiteAction } from '../../constants/action';
 import { ActionLink } from '../../shared';
 import styles from './HeroBody.module.scss';
 
-// The text of a hero, shared by the variants. Every variant sits on a brand surface, so the text is drawn in the
-// on-brand content colour, and the markup lives here once.
+// The title, the eyebrow, the description, the features and the actions of a hero, shared by the variants.
 
 type HeroTitleProp = Pick<HeroBaseProp, 'headingLevel' | 'title'>;
 

@@ -1,7 +1,8 @@
 /**
- * Fails when a stylesheet of the package uses anything other than ODS v20 design tokens:
- * colour literals, v19 tokens, foreign custom properties, raw lengths, typography written in
- * the stylesheet, or unknown tokens.
+ * Fails when a stylesheet of the package uses anything other than ODS v20 semantic tokens:
+ * colour literals, v19 tokens, palette tokens, foreign custom properties, raw lengths, typography
+ * written in the stylesheet, unknown tokens, a colour token of another role than the property it
+ * paints, or a redefined ODS token.
  *
  * Usage: node scripts/check-tokens.mjs [--require-tokens] 'src/**\/*.scss'   (from packages/ods-website)
  *

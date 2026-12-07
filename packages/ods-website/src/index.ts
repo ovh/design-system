@@ -12,7 +12,7 @@ export { Hero, type HeroProp, HeroEntry } from './recipes/hero';
 export { TextMedia, type TextMediaProp, TextMediaEntry } from './recipes/text-media';
 export { type DataAttributes, type WebsiteAction, type WebsiteMedia } from './constants/action';
 
-/** Every website component and recipe, keyed by its reactTag. Filled by the entries added to the package. */
+/** Every website component and recipe, keyed by its reactTag. */
 export const WEBSITE_ENTRIES: Record<string, WebsiteEntry> = {
   Faq: FaqEntry,
   Hero: HeroEntry,

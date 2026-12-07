@@ -1,9 +1,8 @@
 @use '../../styles/layout' as layout;
 
 // The text of a hero, shared by the variants. The text sits on a brand surface, so it takes the on-brand content colour.
-// The doubled class raises the specificity above the Text preset, whose own colour and size would otherwise win.
 
-.hero__title.hero__title {
+.hero__title {
   @include layout.from-desktop {
     line-height: layout.$website-display-line-height;
     font-size: layout.$website-display-font-size;
@@ -14,7 +13,7 @@
   color: var(--ods-semantic-color-content-on-brand-solid);
 }
 
-.hero__eyebrow.hero__eyebrow {
+.hero__eyebrow {
   align-self: stretch;
   border-block-end: var(--ods-semantic-border-thickness) solid currentcolor;
   padding-block-end: var(--ods-semantic-size-space-gap-inline);
@@ -23,7 +22,7 @@
   font-weight: var(--ods-semantic-font-weight-bold);
 }
 
-.hero__description.hero__description {
+.hero__description {
   overflow-wrap: anywhere;
   color: var(--ods-semantic-color-content-on-brand-solid);
 }

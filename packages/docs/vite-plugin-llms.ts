@@ -632,7 +632,7 @@ function readWebsite(): WebsiteJson | null {
   return readBuild<WebsiteJson>('../ods-website/dist/ods-website.json', '@ovhcloud/ods-website');
 }
 
-// The first paragraph of the README after its title: the one-sentence summary of the entry README shape.
+// The first paragraph of the README after its title, on one line.
 const readmeSummary = (readme: string): string => readme.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).find((paragraph) => paragraph && !paragraph.startsWith('#'))?.replace(/\s*\n\s*/g, ' ') ?? '';
 
 function websiteDoc(kind: 'component' | 'recipe'): Doc | null {

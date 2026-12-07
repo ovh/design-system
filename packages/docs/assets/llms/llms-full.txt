@@ -3958,7 +3958,7 @@ _**Combobox** allows users to search, select, and add items from a dynamic or pr
 | `items` | `ComboboxItem<CustomData>[]` | Yes | undefined | The list of items |
 | `locale` | `'fr' | 'de' | 'en' | 'es' | 'it' | 'nl' | 'pl' | 'pt'` | No | undefined | The locale used for the translation of the internal elements. |
 | `multiple` | `boolean` | No | undefined | Whether the multiple selection is allowed. |
-| `name` | `string` | No | undefined | The name of the form element. Useful for form submission. |
+| `name` | `string` | No | undefined | The name under which a form submits the values of the selected options. |
 | `newElementLabel` | `string` | No | undefined | Label displayed in front of a custom new value to add. |
 | `noResultLabel` | `string` | No | undefined | Label displayed when no values match the current input value. |
 | `onInputValueChange` | `(value: ComboboxInputValueChangeDetails) => void` | No | undefined | Callback fired when the input value changes. |
@@ -4067,7 +4067,11 @@ Selecting an item triggers a custom event, allowing integrators to process the s
 
 Clicking on an item selects it, closes the dropdown, and updates the Input field value.
 
+Typing the exact label of an item, whatever its case, then pressing `Enter` selects it, as a click on it would.
+
 If the user exits the field without selecting an item, the input reverts to the placeholder or the last selected value (if any).
+
+Erasing the whole text of the Input field deselects the item, as the clearable Button does.
 
 ### Creating new entries
 
@@ -4108,6 +4112,20 @@ Items can be categorized into groups in both single and multiple selection modes
 
 Group titles cannot be selected, clicked and are excluded from search.
 
+### Form submission
+
+With a `name`, the **Combobox** submits its selection with its form, as a native `select` does:
+
+* the form receives the `value` of the selected item, not its label: `fruit=apple`, not `fruit=Apple`
+* in multiple selection mode, the form receives one entry per selected value, under the same name: `fruits=apple&fruits=banana`
+* without a selection, the form receives nothing under that name, not even an empty string
+* a disabled **Combobox** submits nothing; a read-only one still submits its selection
+* text typed without selecting an item is not submitted. With `allowCustomValue`, the typed value is submitted once the user selects its "Add entry" option
+* a `required` **Combobox** in single selection mode does not submit its form with `Enter` while no item is selected
+* in single selection mode, `Enter` does not submit the form while the Input field shows another text than the selected item: the field gets the label of the selection back once it loses the focus
+
+The `name` goes on hidden inputs, one per selected value, rendered after the Input field: `form.elements.fruit` and `input[name="fruit"]` return them. The Input field the user types in has no `name`, so the `event.target.name` of its change and blur events is empty. A form library that finds the field through that name (Formik `handleBlur`, a react-hook-form `register` spread on the component) cannot: set the value from `onValueChange` and mark the field as touched yourself, see [Form Guidelines](https://ovh.github.io/design-system/v20.0.0/guides/forms).
+
 ## Navigation
 
 ### Focus management
@@ -4124,7 +4142,7 @@ Pressing `Arrow Up`/`Arrow Down` navigates through items in the dropdown.
 
 Pressing `Backspace` deletes the last character in the Input field (it does not clear the entire field at once).
 
-Pressing `Enter` selects the hovered item and closes the dropdown.
+Pressing `Enter` selects the hovered item and closes the dropdown. Without a hovered item, it selects the item whose label is typed, if any.
 
 Pressing `Escape` closes the dropdown without selection.
 
@@ -4220,7 +4238,7 @@ To provide more context on the interactive elements, you can provide your own cu
 | `items` | `ComboboxItem<CustomData>[]` | Yes | undefined | The list of items |
 | `locale` | `'fr' | 'de' | 'en' | 'es' | 'it' | 'nl' | 'pl' | 'pt'` | No | undefined | The locale used for the translation of the internal elements. |
 | `multiple` | `boolean` | No | undefined | Whether the multiple selection is allowed. |
-| `name` | `string` | No | undefined | The name of the form element. Useful for form submission. |
+| `name` | `string` | No | undefined | The name under which a form submits the values of the selected options. |
 | `newElementLabel` | `string` | No | undefined | Label displayed in front of a custom new value to add. |
 | `noResultLabel` | `string` | No | undefined | Label displayed when no values match the current input value. |
 | `onInputValueChange` | `(value: ComboboxInputValueChangeDetails) => void` | No | undefined | Callback fired when the input value changes. |
@@ -24671,14 +24689,22 @@ Regardless of the library used, you can also use a schema validator to manage yo
 
 These will mork on most ODS components, but some specific one may still need to rely on the lib `Controller` component.
 
+The **Combobox** is one of them: the input the user types in shows the label and does not carry the `name`, so `register` cannot read the value from its events. Set the value from `onValueChange` through `Controller`, as for the **Datepicker**. `onValueChange` gives an array of values, even in single selection mode.
+
 ```tsx
-import { BUTTON_EMPHASIS, Button, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
+import { BUTTON_EMPHASIS, Button, Combobox, ComboboxContent, ComboboxControl, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
 import { Controller, useForm } from 'react-hook-form';
 
 type FormData = {
+  combobox: string,
   datepicker: string,
   input: string,
 }
+
+const fruits = [
+  { label: 'Apple', value: 'apple' },
+  { label: 'Banana', value: 'banana' },
+];
 
 const FormHookForm = () => {
   const {
@@ -24720,6 +24746,28 @@ const FormHookForm = () => {
           </FormField>
         )} />
 
+      <Controller
+        control={ control }
+        name="combobox"
+        rules={{ required: true }}
+        render={ ({ field }) => (
+          <FormField invalid={ !!errors.combobox }>
+            <FormFieldLabel>
+              Combobox:
+            </FormFieldLabel>
+
+            <Combobox
+              items={ fruits }
+              name={ field.name }
+              onBlur={ field.onBlur }
+              onValueChange={ ({ value }) => field.onChange(value[0] ?? '') }>
+              <ComboboxControl />
+
+              <ComboboxContent />
+            </Combobox>
+          </FormField>
+        )} />
+
       <Button emphasis={ BUTTON_EMPHASIS.high } type="submit">
         Submit button
       </Button>
@@ -24732,14 +24780,22 @@ const FormHookForm = () => {
 
 Here is another example using [Formik](https://formik.org) library.
 
+`formik.handleBlur` finds the field through the `name` of the blurred element. The visible input of the **Combobox** has none, so mark the field as touched with `formik.setFieldTouched` instead. Pass `false` as its third argument: a click on an option blurs the input before Formik has the new value, and validating there would show the field invalid while it holds one. `setFieldValue` validates it.
+
 ```tsx
-import { BUTTON_EMPHASIS, Button, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
+import { BUTTON_EMPHASIS, Button, Combobox, ComboboxContent, ComboboxControl, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
 import { useFormik } from 'formik';
 
 type FormData = {
+  combobox: string,
   datepicker: string,
   input: string,
 }
+
+const fruits = [
+  { label: 'Apple', value: 'apple' },
+  { label: 'Banana', value: 'banana' },
+];
 
 const FormFormik = () => {
   const formik = useFormik<FormData>({
@@ -24778,6 +24834,24 @@ const FormFormik = () => {
 
           <DatepickerContent />
         </Datepicker>
+      </FormField>
+
+      <FormField invalid={ formik.touched.combobox && !!formik.errors.combobox }>
+        <FormFieldLabel>
+          Combobox:
+        </FormFieldLabel>
+
+        <Combobox
+          items={ fruits }
+          name="combobox"
+          onBlur={ () => formik.setFieldTouched('combobox', true, false) }
+          onValueChange={ ({ value }) => {
+            formik.setFieldValue('combobox', value[0] ?? '');
+          }}>
+          <ComboboxControl />
+
+          <ComboboxContent />
+        </Combobox>
       </FormField>
 
       <Button emphasis={ BUTTON_EMPHASIS.high } type="submit">
@@ -29232,6 +29306,29 @@ These apply whichever React version you use.
 [data-ods="combobox-content"] [role="option"][data-highlighted] {
   outline: 2px solid currentColor;
 }
+```
+
+- **Combobox** with a `name`: a form now receives the values of the selected options, one entry per value as with a native `select`, where v19 and v20.0.0 submitted the text of the input: the label of the selection, the typed text without a selection, and an empty string in multiple selection mode. Text typed without selecting an option is no longer submitted: with `allowCustomValue`, the user selects it as a new option. A `required` Combobox no longer submits its form with Enter while its text matches no selection. Enter on the exact label of an option, whatever its case, now selects it, where v19 and v20.0.0 needed the option highlighted first. In single selection mode, erasing the whole text now deselects the option and calls `onValueChange` with `[]`, as the clear button does, where v19 and v20.0.0 kept the selection behind an empty field. Three things follow for your code:
+  - A server that read the label of the selection receives its value: give the items the value the server expects.
+  - The visible input no longer carries the `name`, so the `event.target.name` of its change and blur events is empty. A form library that finds the field through it no longer does: Formik `handleBlur` marks the generated id as touched instead of your field, and a react-hook-form `register` spread on the Combobox ignores its events. Mark the field yourself, and set its value from `onValueChange`, as for the Datepicker. To find them: `grep -rnE 'handleBlur|register\(' src/`, then keep the matches on a Combobox.
+  - The `name` now selects the hidden inputs: `form.elements.fruit` and `input[name="fruit"]` return them, one per selected value, and nothing without a selection. Reach the visible input through `[data-ods="combobox-control"] input` or its `combobox` role.
+
+**before**
+```tsx
+<Combobox
+  items={ items }
+  name="fruit"
+  onBlur={ formik.handleBlur }
+  onValueChange={ ({ value }) => formik.setFieldValue('fruit', value[0]) }>
+```
+
+**after**
+```tsx
+<Combobox
+  items={ items }
+  name="fruit"
+  onBlur={ () => formik.setFieldTouched('fruit', true, false) }
+  onValueChange={ ({ value }) => formik.setFieldValue('fruit', value[0]) }>
 ```
 
 ## Breaking changes

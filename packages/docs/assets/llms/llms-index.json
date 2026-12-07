@@ -309,17 +309,17 @@
       "pages": {
         "overview": {
           "type": "overview",
-          "tokens": 801,
+          "tokens": 805,
           "url": "./react-components-combobox.txt"
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 1954,
+          "tokens": 2413,
           "url": "./react-components-combobox--documentation.txt"
         },
         "technical-information": {
           "type": "technical-information",
-          "tokens": 1023,
+          "tokens": 1027,
           "url": "./react-components-combobox--technical-information.txt"
         },
         "examples": {
@@ -1559,7 +1559,7 @@
       "slug": "ovhcloud-design-system-build-forms",
       "title": "Forms",
       "type": "overview",
-      "tokens": 6900,
+      "tokens": 7444,
       "url": "./ovhcloud-design-system-build-forms.txt"
     },
     {
@@ -1671,7 +1671,7 @@
       "slug": "ovhcloud-design-system-upgrade-migration-19-x-to-20-x",
       "title": "Migration 19.x to 20.x",
       "type": "overview",
-      "tokens": 21429,
+      "tokens": 21969,
       "url": "./ovhcloud-design-system-upgrade-migration-19-x-to-20-x.txt"
     },
     {

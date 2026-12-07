@@ -18,6 +18,7 @@ Calls to action are real links, so they work with no JavaScript. The text is ser
 - Keep the badges short, one or two words each, and at most five of them.
 - Give each call to action a label that says what the link does, and pass `href` for each.
 - Pass the tracking and CMS editing attributes in the action or the media object, for example `data-tc-clic` on an action or `data-dam-id` on the media.
+- Pass the image's intrinsic `width` and `height` in the media object: the browser then reserves its space before it loads, and the page does not shift. The image still scales to its column.
 - Alternate `mediaPosition` between successive sections of a page, so that the sides change down the page.
 - Pass `headingLevel={3}` when the section sits under an `h2`, so the title stays in the outline order.
 
@@ -32,7 +33,7 @@ Calls to action are real links, so they work with no JavaScript. The text is ser
 ## Differences from the source
 
 - The source's Bootstrap grid is replaced by the recipe's own flex layout: the split columns are half each from the tablet breakpoint, and the source's `order-md-*` reversal is a modifier class.
-- The `surface="decorative"` band uses `--ods-semantic-color-surface-information-subtle`, the pale cyan surface of the design system, in place of the source's cyan-to-blue gradient. The v20 theme has no `--ods-semantic-color-surface-decorative` token: its decorative surfaces are the `-alpha`, `-beta`, `-new` and `-promotion` ones, which are vivid rather than a cyan-blue tint.
+- The `surface="decorative"` band uses `--ods-semantic-color-surface-accent-subtle`, a neutral accent tint, in place of the source's cyan-to-blue gradient: the status surfaces (information, success…) are kept for statuses.
 - The title uses the design system's 24px heading preset for both layouts. The source's 36px title of the baremetal stacked section is not reproduced.
 - The calls to action are design system buttons on anchors: the primary is the filled look and the secondary the outlined look.
 - The stacked media uses the design system's container radius, in place of the source's pill radius.

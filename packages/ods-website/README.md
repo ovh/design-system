@@ -12,7 +12,8 @@ The package has two kinds of entry:
 ## Private, and why
 
 `package.json` sets `"private": true`: nothing from this package is published to npm. The package is the website's own sections,
-not part of the design system's public release, so it is not versioned or released with ODS. Its consumers are the docs site
+not part of the design system's public release. Lerna still bumps it with each ODS release, as it does every private package
+of the repository, so its version follows ODS and its `feat(website)` and `fix(website)` commits appear in the root `CHANGELOG.md`. Its consumers are the docs site
 (`packages/docs`), which reads its JSON and renders its entries, and the OVHcloud websites that import it.
 It must stay out of `packages/mcp`, which is published to npm.
 
@@ -29,7 +30,7 @@ It must stay out of `packages/mcp`, which is published to npm.
 - `src/styles/_link.scss`: the link of running text, shared by the rich text and the text media body.
 - `src/index.ts`: exports the components, the recipes, their types and `WEBSITE_ENTRIES`, keyed by `reactTag`.
 - Unlike `packages/ods-recipes`, this package has no Tailwind source, no Storybook and no plop generator: its entries are SCSS modules
-  with their README and their metadata. The stories of the entries live in `packages/docs/stories/`.
+  with their README and their metadata. The docs render the `examples` of each entry's `index.ts`.
 - `dist/ods-website.json` (`@ovhcloud/ods-website/json`): the metadata, README, sources and variant sources of every entry, written by
   `scripts/generate-website-json.mjs`. The docs read it.
 

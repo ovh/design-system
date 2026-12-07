@@ -12,7 +12,7 @@
 - [Accessibility](./ovhcloud-design-system-build-accessibility.txt) (~4597 tokens)
 - [Apply ODS Style](./ovhcloud-design-system-customize-apply-ods-style.txt) (~350 tokens)
 - [Charts](./ovhcloud-design-system-build-charts.txt) (~1039 tokens)
-- [Components](./recipes-components.txt) (~719 tokens)
+- [Components](./recipes-components.txt) (~807 tokens)
 - [Design Tokens](./ovhcloud-design-system-customize-design-tokens.txt) (~5391 tokens)
 - [FAQ](./ovhcloud-design-system-f-a-q.txt) (~975 tokens)
 - [formatPrice](./helpers-formatprice.txt) (~109 tokens)

@@ -30540,6 +30540,12 @@ Tags: ai, interactive
 
 ODS components used: Avatar, Button, Clipboard, ClipboardTrigger, FileThumbnail, Icon, MessageBubble, Text, PromptInput, PromptInputControls, PromptInputFileUploadButton, PromptInputFiles, PromptInputSendButton, PromptInputTextControl
 
+## Checkbox Tile Group
+
+Tags: form, interactive
+
+ODS components used: Checkbox, CheckboxControl, CheckboxGroup, CheckboxLabel, FormField, FormFieldHelper, FormFieldLabel, Text, Tile
+
 ## Config Tile
 
 Tags: interactive
@@ -30599,6 +30605,12 @@ ODS components used: Icon
 Tags: form, interactive
 
 ODS components used: FormField, FormFieldHelper, FormFieldLabel, Icon, Meter, Password, Text, VisuallyHidden
+
+## Radio Tile Group
+
+Tags: form, interactive
+
+ODS components used: FormField, FormFieldHelper, FormFieldLabel, Radio, RadioControl, RadioGroup, RadioLabel, Text, Tile
 
 ## Range Input
 

@@ -625,7 +625,7 @@ const FormHookForm = () => {
 
 Here is another example using <ExternalLink href="https://formik.org">Formik</ExternalLink> library.
 
-`formik.handleBlur` finds the field through the `name` of the blurred element. The visible input of the **Combobox** has none, so mark the field as touched with `formik.setFieldTouched` instead.
+`formik.handleBlur` finds the field through the `name` of the blurred element. The visible input of the **Combobox** has none, so mark the field as touched with `formik.setFieldTouched` instead. Pass `false` as its third argument: a click on an option blurs the input before Formik has the new value, and validating there would show the field invalid while it holds one. `setFieldValue` validates it.
 
 ```tsx
 import { BUTTON_EMPHASIS, Button, Combobox, ComboboxContent, ComboboxControl, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
@@ -689,7 +689,7 @@ const FormFormik = () => {
         <Combobox
           items={ fruits }
           name="combobox"
-          onBlur={ () => formik.setFieldTouched('combobox', true) }
+          onBlur={ () => formik.setFieldTouched('combobox', true, false) }
           onValueChange={ ({ value }) => {
             formik.setFieldValue('combobox', value[0] ?? '');
           }}>

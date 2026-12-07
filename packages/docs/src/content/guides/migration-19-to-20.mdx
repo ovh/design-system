@@ -716,7 +716,7 @@ These apply whichever React version you use.
 <Combobox
   items={ items }
   name="fruit"
-  onBlur={ () => formik.setFieldTouched('fruit', true) }
+  onBlur={ () => formik.setFieldTouched('fruit', true, false) }
   onValueChange={ ({ value }) => formik.setFieldValue('fruit', value[0]) }>
 ```
 

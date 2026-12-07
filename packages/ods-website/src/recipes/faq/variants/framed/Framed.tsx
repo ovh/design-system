@@ -27,7 +27,7 @@ const Framed = ({
 
       <div className={styles.framed__layout}>
         <div className={styles.framed__main}>
-          <FaqItems headingLevel={headingLevel} items={items} onToggle={onToggle} />
+          <FaqItems headingLevel={headingLevel} items={items} onToggle={onToggle} underTitle={!!title} />
         </div>
 
         {aside && <aside className={styles.framed__aside}>{aside}</aside>}

@@ -13,7 +13,7 @@ The questions are native `details` and `summary` elements, so every answer is in
 - Give each item a stable `id`: it is the first argument of `onToggle`.
 - Pass `open` on an item to have it open on first render. The visitor then toggles it with no JavaScript needed. `onToggle` is not called for the toggle a browser fires when such an item is inserted: it reports the visitor's toggles only.
 - Pass the tracking and CMS editing attributes of an item as its own props, for example `data-tc-clic` or `data-aiwf-*`. Any other `details` attribute (`className`, `lang`) is forwarded the same way.
-- Pass `headingLevel={3}` when the FAQ sits under an `h2`, so the title stays in the outline order.
+- Pass `headingLevel={3}` when the FAQ sits under an `h2`, so the title stays in the outline order. Without a title, the questions take that level themselves.
 - Pass `aside` only with `variant="framed"`, and keep it short: it sits beside the questions on desktop and below them on mobile.
 
 ### Don't

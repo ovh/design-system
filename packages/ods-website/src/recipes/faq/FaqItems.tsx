@@ -5,12 +5,14 @@ import { type FaqItem } from './Faq.types';
 import styles from './FaqItems.module.scss';
 
 type FaqItemsProp = {
+  /** The level of the FAQ: the questions take it when there is no title, and the next one under a title. */
   headingLevel: 2 | 3,
   items: FaqItem[],
   onToggle?: (id: string, open: boolean) => void,
+  underTitle: boolean,
 };
 
-type FaqRowProp = FaqItem & Pick<FaqItemsProp, 'onToggle'> & { questionTag: 'h3' | 'h4' };
+type FaqRowProp = FaqItem & Pick<FaqItemsProp, 'onToggle'> & { questionTag: 'h2' | 'h3' | 'h4' };
 
 /** One question: a details element with its summary and its answer. */
 const FaqRow = ({ answer, className, id, onToggle, open, question, questionTag, ...attributes }: FaqRowProp): ReactElement => {
@@ -49,8 +51,9 @@ const FaqRow = ({ answer, className, id, onToggle, open, question, questionTag, 
 };
 
 /** The questions of a FAQ: native details and summary rows, shared by every variant. */
-const FaqItems = ({ headingLevel, items, onToggle }: FaqItemsProp): ReactElement => {
-  const questionTag = headingLevel === 3 ? 'h4' : 'h3';
+const FaqItems = ({ headingLevel, items, onToggle, underTitle }: FaqItemsProp): ReactElement => {
+  const questionLevel = underTitle ? headingLevel + 1 : headingLevel;
+  const questionTag = `h${questionLevel}` as FaqRowProp['questionTag'];
 
   return (
     <div className={styles['faq-items']}>

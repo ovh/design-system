@@ -118,10 +118,17 @@ describe('Faq', () => {
       expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(2);
     });
 
-    it('renders no title heading when there is no title', () => {
+    it('renders the questions at the FAQ heading level when there is no title', () => {
       render(<Faq items={items} />);
 
-      expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+      expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(['Question one?', 'Question two?']);
+      expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+    });
+
+    it('renders the questions at the given heading level when there is no title', () => {
+      render(<Faq headingLevel={3} items={items} variant="framed" />);
+
+      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2);
     });
 
     it('renders the title with no details when there are no items', () => {

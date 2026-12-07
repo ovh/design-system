@@ -29,7 +29,7 @@ const Plain = ({
         </Text>
       )}
 
-      <FaqItems headingLevel={headingLevel} items={items} onToggle={onToggle} />
+      <FaqItems headingLevel={headingLevel} items={items} onToggle={onToggle} underTitle={!!title} />
     </section>
   );
 };

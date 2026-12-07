@@ -18,7 +18,7 @@ const TextMediaEntry: WebsiteEntry<TextMediaProp> = {
     split: {
       badges: ['Push email', 'Multi-device', 'Real-time'],
       description: 'Your mail, contacts and calendar follow you to every device, without any manual refresh.',
-      media: { alt: 'Diagram of a mailbox synchronised with three devices', src: PLACEHOLDER_SRC },
+      media: { alt: 'Diagram of a mailbox synchronised with three devices', height: 400, src: PLACEHOLDER_SRC, width: 640 },
       primaryAction: { href: '#get-started', label: 'Get started' },
       secondaryAction: { href: '#learn-more', label: 'Learn more' },
       title: 'Keep every device in sync',
@@ -26,7 +26,7 @@ const TextMediaEntry: WebsiteEntry<TextMediaProp> = {
     },
     stacked: {
       description: 'A short case study of the project, with the result it reached and the way it was built.',
-      media: { alt: 'Abstract illustration of the project', src: PLACEHOLDER_SRC },
+      media: { alt: 'Abstract illustration of the project', height: 400, src: PLACEHOLDER_SRC, width: 640 },
       mediaRatio: '16/9',
       title: 'A full-width visual, under the text',
       variant: 'stacked',

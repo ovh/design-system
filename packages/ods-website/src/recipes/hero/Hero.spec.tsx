@@ -170,7 +170,7 @@ describe('Hero', () => {
     it('renders a search landmark with a textbox and a button, both named', () => {
       render(<Hero {...searchProps} />);
 
-      const search = screen.getByRole('search');
+      const search = screen.getByRole('search', { name: 'Search a domain' });
       expect(search).toContainElement(screen.getByRole('textbox', { name: 'Search a domain' }));
       expect(search).toContainElement(screen.getByRole('button', { name: 'Search' }));
     });

@@ -64,7 +64,7 @@ describe('FormField contract', () => {
       const { container, label } = await renderInFormField(field, false);
       const target = label.htmlFor ? document.getElementById(label.htmlFor) : null;
       // A label targeting an element hidden from assistive technologies names nothing they reach.
-      const named = controls(container).filter((element) => element.id === label.htmlFor || ids(element, 'aria-labelledby').includes(label.id));
+      const named = controls(container).filter((element) => (label.htmlFor && element.id === label.htmlFor) || ids(element, 'aria-labelledby').includes(label.id));
 
       expect(named.length).toBeGreaterThan(0);
       if (label.htmlFor) {

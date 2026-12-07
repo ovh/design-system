@@ -7,7 +7,7 @@ import { Input } from '../../../../input/src';
 import { POPOVER_POSITION } from '../../../../popover/src';
 import { TAG_STATUS, Tag } from '../../../../tag/src';
 import { type ComboboxOptionItem, useCombobox } from '../../contexts/useCombobox';
-import { findItemByLabel, getOptionId, isAtInputStart } from '../../controller/combobox';
+import { findItemByLabel, getOptionId, isAtInputStart, isSameLabel } from '../../controller/combobox';
 import style from './comboboxControl.module.scss';
 
 interface ComboboxControlProp extends ComponentPropsWithRef<'div'> {
@@ -97,11 +97,7 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
     }
 
     if (!multiple) {
-      if (selection.length) {
-        setInputValue(selection[0].isNewElement ? selection[0].value : selection[0].label);
-      } else {
-        setInputValue('');
-      }
+      setInputValue(getSelectionText());
     }
 
     resetTagFocus();
@@ -164,7 +160,19 @@ const ComboboxControl: FC<ComboboxControlProp> = forwardRef(({
     } else if (required && !multiple && !selection.length && inputValue) {
       // The typed text is not submitted, so a required field without a selection must not submit the form.
       e.preventDefault();
+    } else if (!multiple && selection.length && !isSameLabel(getSelectionText(), inputValue)) {
+      // The form would submit the selection while the field shows another text.
+      e.preventDefault();
     }
+  }
+
+  // The text of a single selection, the one the input shows once it loses the focus.
+  function getSelectionText(): string {
+    if (!selection.length) {
+      return '';
+    }
+
+    return selection[0].isNewElement ? selection[0].value : selection[0].label;
   }
 
   function removeTag(item: ComboboxOptionItem): void {

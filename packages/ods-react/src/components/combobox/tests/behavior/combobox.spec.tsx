@@ -207,6 +207,41 @@ describe('Combobox form submission', () => {
     expect(submitted(getForm(container))).toEqual([]);
   });
 
+  it('should not submit with Enter a selection the field no longer shows, in single mode', async() => {
+    const onSubmit = jest.fn((event: Event) => event.preventDefault());
+    const { container } = render(
+      <form onSubmit={ (event) => onSubmit(event.nativeEvent) }>
+        <Combobox defaultValue={ ['apple'] } items={ items } name="fruit">
+          <ComboboxControl />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    fireEvent.change(getInput(container), { target: { value: 'Ban' } });
+    pressEnter(container);
+
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(submitted(getForm(container))).toEqual([['fruit', 'apple']]);
+  });
+
+  it('should submit with Enter a selection whose label is typed in another case', async() => {
+    const onSubmit = jest.fn((event: Event) => event.preventDefault());
+    const { container } = render(
+      <form onSubmit={ (event) => onSubmit(event.nativeEvent) }>
+        <Combobox defaultValue={ ['apple'] } items={ items } name="fruit">
+          <ComboboxControl />
+          <ComboboxContent createPortal={ false } />
+        </Combobox>
+      </form>,
+    );
+
+    fireEvent.change(getInput(container), { target: { value: 'apple ' } });
+    pressEnter(container);
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
   it('should keep the tags when the text is erased, in multiple mode', async() => {
     const { container } = render(
       <form>

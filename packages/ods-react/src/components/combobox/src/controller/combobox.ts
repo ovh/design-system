@@ -159,4 +159,5 @@ export {
   getOptionId,
   isAtInputStart,
   isGroup,
+  isSameLabel,
 };

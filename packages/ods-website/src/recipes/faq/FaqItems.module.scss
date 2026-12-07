@@ -1,3 +1,5 @@
+@use '@ovhcloud/ods-react/style' as ods;
+
 .faq-items {
   display: flex;
   flex-direction: column;
@@ -29,6 +31,10 @@
 
   &::marker {
     display: none;
+  }
+
+  &:focus-visible {
+    @include ods.ods-focus;
   }
 }
 

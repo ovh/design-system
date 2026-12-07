@@ -21,8 +21,7 @@ const contrast = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-// The title of the hero preview, its colour, and the colours of the surface it sits on: the two stops of a
-// gradient band, or the background of the nearest ancestor that paints one.
+// The title of the hero preview, its colour, and the background of the nearest ancestor that paints one.
 const heroTitleAndSurfaces = () => {
   const title = document.querySelector('[class*="website-preview"] [class*="hero__title"]');
   if (!title) {
@@ -30,11 +29,9 @@ const heroTitleAndSurfaces = () => {
   }
   const surfaces = [];
   for (let el = title; el && el !== document.body && !surfaces.length; el = el.parentElement) {
-    const style = getComputedStyle(el);
-    if (style.backgroundImage.includes('gradient')) {
-      surfaces.push(...(style.backgroundImage.match(/rgba?\([^)]*\)/g) ?? []));
-    } else if (style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.backgroundColor !== 'transparent') {
-      surfaces.push(style.backgroundColor);
+    const { backgroundColor } = getComputedStyle(el);
+    if (backgroundColor !== 'rgba(0, 0, 0, 0)' && backgroundColor !== 'transparent') {
+      surfaces.push(backgroundColor);
     }
   }
   return { color: getComputedStyle(title).color, surfaces };

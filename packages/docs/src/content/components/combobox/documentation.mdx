@@ -124,6 +124,7 @@ With a `name`, the **Combobox** submits its selection with its form, as a native
 * a disabled **Combobox** submits nothing; a read-only one still submits its selection
 * text typed without selecting an item is not submitted. With `allowCustomValue`, the typed value is submitted once the user selects its "Add entry" option
 * a `required` **Combobox** in single selection mode does not submit its form with <Kbd>Enter</Kbd> while no item is selected
+* in single selection mode, <Kbd>Enter</Kbd> does not submit the form while the Input field shows another text than the selected item: the field gets the label of the selection back once it loses the focus
 
 The `name` goes on hidden inputs, one per selected value, rendered after the Input field: `form.elements.fruit` and `input[name="fruit"]` return them. The Input field the user types in has no `name`, so the `event.target.name` of its change and blur events is empty. A form library that finds the field through that name (Formik `handleBlur`, a react-hook-form `register` spread on the component) cannot: set the value from `onValueChange` and mark the field as touched yourself, see <DocLink to="/guides/forms">Form Guidelines</DocLink>.
 

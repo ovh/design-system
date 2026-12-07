@@ -4,7 +4,7 @@ slug: website-recipes
 category: generic
 type: overview
 version: 20.0.0
-tokens: 592
+tokens: 596
 source: https://ovh.github.io/design-system/v20.0.0/llms/website-recipes.txt
 ---
 
@@ -35,7 +35,7 @@ Variants:
 - card: A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description beside the media.
 - search: A solid rounded card with a title, a description and the media, and a search form across its bottom edge that submits to a URL.
 
-ODS components used: Icon, Text, Badge, Button, FormField, FormFieldLabel, Input
+ODS components used: Icon, Text, Badge, Button, FormField, FormFieldLabel, Input, VisuallyHidden
 
 ## Text Media
 

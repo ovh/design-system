@@ -69,14 +69,6 @@
   min-width: 0;
 }
 
-// The label is announced with the field but not shown: the placeholder is what reads on screen.
-.hero-search__label {
-  position: absolute;
-  clip-path: inset(50%);
-  overflow: hidden;
-  white-space: nowrap;
-}
-
 .hero-search__input {
   width: 100%;
 }

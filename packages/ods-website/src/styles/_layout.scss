@@ -66,6 +66,10 @@ $website-display-line-height: 1.15;
 /// Full-width box whose content is centred in the website container. The box keeps its own background
 /// across the page, and its inline padding steps with the breakpoints, like the max-width of the container.
 @mixin full-width-container {
+  @include until-tablet {
+    padding-inline: var(--ods-semantic-size-space-gap-group);
+  }
+
   @include from-tablet {
     padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-container-max-width-tablet) / 2));
   }
@@ -82,7 +86,6 @@ $website-display-line-height: 1.15;
     padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-content-max-width) / 2));
   }
 
-  padding-inline: var(--ods-semantic-size-space-gap-group);
   width: 100%;
 }
 

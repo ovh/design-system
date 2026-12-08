@@ -749,7 +749,7 @@ goes under the v20 modal.
 - **Link**: the hover color is the rest color, `--ods-semantic-color-content-brand`, where 19.7.3
   darkened it. The colors are read from `--ods-link-text-color`, `--ods-link-text-color-hover` and
   `--ods-link-text-color-visited`, also declared by the `ods-link()` mixin. Keep the 19.7.3 hover:
-  `:where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="breadcrumb"] li > button) { --ods-link-text-color-hover: var(--ods-semantic-color-interaction-brand-hover); }`
+  `:where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"], [data-ods="breadcrumb"] li > button) { --ods-link-text-color-hover: var(--ods-semantic-color-interaction-brand-hover); }`
   (the last selector is the `Breadcrumb` ellipsis, which has no `data-ods`). An element styled with
   `ods-link()` declares the property itself: set it in the same rule, after the `@include`.
   The underline is there at rest, 1px in the link color, so that a link is not told by its color
@@ -761,8 +761,8 @@ goes under the v20 modal.
   ODS icons and the `Breadcrumb` ellipsis have no underline at rest, the page links and the chevrons
   of a `Pagination` keep a 1px hover underline, and a disabled link keeps its rest underline, dimmed
   with it. Closest to 19.7.3, without the sweep:
-  `:root { --ods-link-underline-thickness: 0; --ods-link-underline-thickness-hover: 1px; }`. With the sweep on `Link` and the
-  `Breadcrumb` links too:
+  `:root { --ods-link-underline-thickness: 0; --ods-link-underline-thickness-hover: 1px; }`. With the sweep on `Link`, the
+  `Breadcrumb` links and the `Skip Link` links too:
 
   ```css
   :root {
@@ -770,23 +770,23 @@ goes under the v20 modal.
     --ods-link-underline-thickness-hover: 1px;
   }
 
-  :where([data-ods="link"], [data-ods="breadcrumb-link"]) {
+  :where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"]) {
     --ods-link-underline-thickness: 1px;
   }
 
-  :where([data-ods="link"], [data-ods="breadcrumb-link"])::after {
+  :where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"])::after {
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform var(--ods-semantic-motion-duration-medium) var(--ods-semantic-motion-easing-enter);
   }
 
-  :where([data-ods="link"], [data-ods="breadcrumb-link"]):is(:hover, :focus-visible):not([aria-disabled="true"])::after {
+  :where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"]):is(:hover, :focus-visible):not([aria-disabled="true"])::after {
     transform: scaleX(1);
   }
   ```
 
-  The sweep only reaches `Link` and the `Breadcrumb` links: the ellipsis and the elements styled
-  with `ods-link()` have no `data-ods`, and keep the thicknesses with no sweep.
+  The sweep only reaches `Link`, the `Breadcrumb` links and the `Skip Link` links: the ellipsis and
+  the elements styled with `ods-link()` have no `data-ods`, and keep the thicknesses with no sweep.
   A `Link` that wraps a `Button` or an image now draws its line under that element at rest: set
   `--ods-link-underline-thickness: 0` on that `Link`, or, when it runs an action rather than a
   navigation, render a `Button` instead. The underline is a pseudo-element, not a

@@ -1,0 +1,31 @@
+---
+title: "Skip Link"
+slug: skip-link
+category: component
+type: overview
+version: 20.0.0
+tokens: 184
+source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-skip-link.txt
+---
+
+# Skip Link
+
+_**Skip Link** lets keyboard and screen reader users jump over the blocks repeated on every page, straight to a region of the page._
+
+## Props
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `i18n` | `Partial<Record>` | No | undefined | Internal translations override. |
+| `locale` | `'de' | 'en' | 'es' | 'fr' | 'it' | 'nl' | 'pl' | 'pt'` | No | undefined | The locale used for the translation of the internal elements. |
+
+## Examples
+
+- Default
+- Regions
+
+## Documentation pages
+
+- [Documentation](./react-components-skip-link--documentation.txt)
+- [Technical Information](./react-components-skip-link--technical-information.txt)
+- [Examples](./react-components-skip-link--examples.txt)

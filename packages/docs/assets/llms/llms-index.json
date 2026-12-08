@@ -1188,6 +1188,32 @@
       }
     },
     {
+      "slug": "skip-link",
+      "title": "Skip Link",
+      "pages": {
+        "overview": {
+          "type": "overview",
+          "tokens": 184,
+          "url": "./react-components-skip-link.txt"
+        },
+        "documentation": {
+          "type": "documentation",
+          "tokens": 1305,
+          "url": "./react-components-skip-link--documentation.txt"
+        },
+        "technical-information": {
+          "type": "technical-information",
+          "tokens": 253,
+          "url": "./react-components-skip-link--technical-information.txt"
+        },
+        "examples": {
+          "type": "examples",
+          "tokens": 174,
+          "url": "./react-components-skip-link--examples.txt"
+        }
+      }
+    },
+    {
       "slug": "spinner",
       "title": "Spinner",
       "pages": {
@@ -1531,7 +1557,7 @@
       "slug": "ovhcloud-design-system-welcome",
       "title": "Welcome",
       "type": "overview",
-      "tokens": 256,
+      "tokens": 259,
       "url": "./ovhcloud-design-system-welcome.txt"
     },
     {
@@ -1671,7 +1697,7 @@
       "slug": "ovhcloud-design-system-upgrade-migration-19-x-to-20-x",
       "title": "Migration 19.x to 20.x",
       "type": "overview",
-      "tokens": 21429,
+      "tokens": 21469,
       "url": "./ovhcloud-design-system-upgrade-migration-19-x-to-20-x.txt"
     },
     {

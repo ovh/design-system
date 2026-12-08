@@ -3228,6 +3228,7 @@ export * from './markdown/src';
 export * from './query-filter/src';
 export * from './command/src';
 export * from './visually-hidden/src';
+export * from './skip-link/src';
 
 // ==================== components/input/src/components/input-actions/InputActions.d.ts ====================
 import { FC } from 'react';
@@ -6020,6 +6021,67 @@ export { Skeleton, type SkeletonProp, };
 
 // ==================== components/skeleton/src/index.d.ts ====================
 export { Skeleton, type SkeletonProp } from './components/skeleton/Skeleton';
+
+// ==================== components/skip-link/src/components/skip-link-item/SkipLinkItem.d.ts ====================
+import { ComponentPropsWithRef, FC } from 'react';
+interface SkipLinkItemProp extends ComponentPropsWithRef<'a'> {
+    /**
+     * The anchor of the page region to reach, like '#main'.
+     */
+    href: string;
+}
+declare const SkipLinkItem: FC<SkipLinkItemProp>;
+export { SkipLinkItem, type SkipLinkItemProp, };
+
+// ==================== components/skip-link/src/components/skip-link/SkipLink.d.ts ====================
+import { ComponentPropsWithRef, FC } from 'react';
+import { Locale } from '../../../../../utils/locales';
+import { SKIP_LINK_I18N } from '../../constants/skip-link-i18n';
+interface SkipLinkProp extends ComponentPropsWithRef<'nav'> {
+    /**
+     * Internal translations override.
+     */
+    i18n?: Partial<Record<SKIP_LINK_I18N, string>>;
+    /**
+     * The locale used for the translation of the internal elements.
+     */
+    locale?: Locale;
+}
+declare const SkipLink: FC<SkipLinkProp>;
+export { SkipLink, type SkipLinkProp, };
+
+// ==================== components/skip-link/src/constants/skip-link-i18n.d.ts ====================
+declare enum SKIP_LINK_I18N {
+    navigation = "skip-link.navigation"
+}
+declare const TRANSLATION: {
+    "skip-link.navigation": {
+        de: string;
+        en: string;
+        es: string;
+        fr: string;
+        it: string;
+        nl: string;
+        pl: string;
+        pt: string;
+    };
+};
+export { SKIP_LINK_I18N, TRANSLATION, };
+
+// ==================== components/skip-link/src/controller/skip-link.d.ts ====================
+declare function focusTarget(link: HTMLAnchorElement, focusedClassName: string): boolean;
+export { focusTarget, };
+
+// ==================== components/skip-link/src/index.d.ts ====================
+import { SkipLinkProp } from './components/skip-link/SkipLink';
+import { SkipLinkItem, SkipLinkItemProp } from './components/skip-link-item/SkipLinkItem';
+declare const SkipLink: import('react').FC<SkipLinkProp> & {
+    Item: import('react').FC<SkipLinkItemProp>;
+};
+export { SkipLink };
+export { SkipLinkItem };
+export type { SkipLinkProp, SkipLinkItemProp };
+export { SKIP_LINK_I18N } from './constants/skip-link-i18n';
 
 // ==================== components/spinner/src/components/spinner/Spinner.d.ts ====================
 import { ComponentPropsWithRef, FC } from 'react';

@@ -45,6 +45,7 @@ import * as RadioGroupStories from '../../stories/components/radio-group/radio-g
 import * as RangeStories from '../../stories/components/range/range.stories';
 import * as SelectStories from '../../stories/components/select/select.stories';
 import * as SkeletonStories from '../../stories/components/skeleton/skeleton.stories';
+import * as SkipLinkStories from '../../stories/components/skip-link/skip-link.stories';
 import * as SpinnerStories from '../../stories/components/spinner/spinner.stories';
 import * as TableStories from '../../stories/components/table/table.stories';
 import * as TabsStories from '../../stories/components/tabs/tabs.stories';
@@ -111,6 +112,7 @@ const THEME_STORY_MODULES: Record<string, Record<string, unknown>> = {
   Range: RangeStories,
   Select: SelectStories,
   Skeleton: SkeletonStories,
+  SkipLink: SkipLinkStories,
   Spinner: SpinnerStories,
   Table: TableStories,
   Tabs: TabsStories,

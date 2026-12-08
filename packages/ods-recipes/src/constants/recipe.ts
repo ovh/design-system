@@ -33,14 +33,17 @@ type ComponentSource = {
 type ComponentMetadataWithSources = ComponentMetadata & {
   odsComponents: string[],
   source: ComponentSource,
-  /** The source files of each variant: variant name, then file name, then content. */
+  /** The source files of each variant: variant name, then file name, then content. Not rendered by the docs yet. */
   variantSource?: Record<string, Record<string, string>>,
 }
 
 type ComponentRecipe<T = Record<string, never>> = {
   CssModule: (prop: T) => ReactElement,
   Tailwind: (prop: T) => ReactElement | null,
-  /** Props that render the recipe: one entry per variant name, or `default` for a recipe without variants. */
+  /**
+   * Props that render the recipe: one entry per variant name, or `default` for a recipe without variants.
+   * Not rendered by the docs yet.
+   */
   examples?: Record<string, T>,
   metadata: ComponentMetadata,
 }

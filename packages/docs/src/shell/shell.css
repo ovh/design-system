@@ -15,25 +15,6 @@
   }
 }
 
-/* Skip link: off-screen until focused. */
-.shell__skip {
-  position: fixed;
-  top: var(--ods-semantic-size-space-inset-block);
-  left: var(--ods-semantic-size-space-inset-inline);
-  transform: translateY(-150%);
-  transition: transform var(--ods-semantic-motion-duration-medium) var(--ods-semantic-motion-easing);
-  z-index: calc(var(--ods-semantic-z-index-modal) + 1);
-  border: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-brand);
-  border-radius: var(--ods-semantic-size-radius-control);
-  background: var(--ods-semantic-color-surface-page);
-  padding: var(--ods-semantic-size-space-inset-block) var(--ods-semantic-size-space-inset-inline);
-  color: var(--ods-semantic-color-content-brand);
-}
-
-.shell__skip:focus {
-  transform: translateY(0);
-}
-
 /* Base shell: ODS ships tokens but no body-level application. */
 body {
   margin: 0;

@@ -33,7 +33,7 @@
     "generate:json": "npm run build:scripts && node scripts/generate-recipes-json.js",
     "lint:ts": "eslint 'src/constants/**/*.{ts,tsx}'",
     "test:e2e:ci": "node scripts/test-ssr.mjs",
-    "test:spec": "node --test 'scripts/tests/*.spec.mjs'",
+    "test:spec": "node --test scripts/tests/*.spec.mjs",
     "test:spec:ci": "pnpm run test:spec"
   },
   "dependencies": {

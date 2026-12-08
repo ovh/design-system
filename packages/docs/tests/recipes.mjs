@@ -113,7 +113,7 @@ async function suite(browser, { base, version }) {
     .map((recipe) => recipe.name)
     .sort();
   const galleryNames = page.locator('[class*="recipe-card__inner__header"] a');
-  const tagFilter = page.getByRole('combobox', { name: 'Filter by tag' });
+  const tagFilter = page.getByRole('combobox', { exact: true, name: 'Filter by tag (match all)' });
   // The trailing slash: tests/ghpages-server.mjs redirects a folder without it, and drops the query.
   const openGallery = async (query = '') => {
     await page.goto(`${root}/recipes/components/${query}`, { waitUntil: 'domcontentloaded' });
@@ -149,7 +149,7 @@ async function suite(browser, { base, version }) {
     throw new Error(`${label}: shows ${last.shown.join(', ') || 'none'}, count ${last.counted}, empty state ${last.empty}, selected ${last.selected.join(', ') || 'none'}`);
   };
 
-  await check('the gallery filter is named "Filter by tag" and offers the tags the recipes declare', async () => {
+  await check('the gallery filter is named "Filter by tag (match all)" and offers the tags the recipes declare', async () => {
     await openGallery();
     await tagFilter.click();
     const options = await page.locator('[data-ods="combobox-content"] [role="option"]').allTextContents();

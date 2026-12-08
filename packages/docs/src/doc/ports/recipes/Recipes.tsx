@@ -80,8 +80,8 @@ const Recipes = ({ component, searchable = false }: { component?: string, search
         <GalleryToolbar
           categories={ tags }
           categoryItems={ tagItems }
-          categoryLabel="Filter by tag"
-          categoryPlaceholder="Match all tags"
+          categoryLabel="Filter by tag (match all)"
+          categoryPlaceholder="All tags"
           filter={ search }
           noun="recipes"
           onCategoriesChange={ setTags }

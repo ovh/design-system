@@ -3,7 +3,7 @@ import { makeChecker } from './helpers.mjs';
 
 const BRAND_KEY = 'ods-doc-brand';
 
-// The colour a token paints, read from a probe element so that the aliases are resolved.
+// The color a token paints, read from a probe element so that the aliases are resolved.
 const paintedColor = (page, token) => page.evaluate((name) => {
   const probe = document.createElement('span');
   probe.style.backgroundColor = `var(${name})`;
@@ -67,6 +67,25 @@ async function suite(browser, { base, version }) {
   });
 
   await context.close();
+
+  await check('a pre-rendered page paints a stored Kimsufi before the scripts run', async () => {
+    const bootContext = await browser.newContext({ colorScheme: 'light' });
+    await bootContext.addInitScript((key) => localStorage.setItem(key, 'kimsufi'), BRAND_KEY);
+    const bootPage = await bootContext.newPage();
+    try {
+      // No script loads: what shows is the HTML and its boot script alone.
+      await bootPage.route('**/assets/*.js', (route) => route.abort());
+      await bootPage.goto(`${base}/v${version}/guides/get-started`, { waitUntil: 'load' });
+      await bootPage.waitForFunction(() => document.getElementById('ods-doc-theme-boot')?.sheet, null, { timeout: 10000 });
+      const heading = await paintedColor(bootPage, '--ods-semantic-color-content-heading');
+      if (heading !== 'rgb(0, 24, 94)') {
+        throw new Error(`content-heading = ${heading}`);
+      }
+    } finally {
+      await bootContext.close();
+    }
+  });
+
   return results;
 }
 

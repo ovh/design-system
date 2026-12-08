@@ -54,6 +54,16 @@ async function getComponentData(src, module) {
 async function getVariantDirectories(src, metadata) {
   const variantsPath = path.resolve(src, SOURCE.cssModules, VARIANTS_DIRECTORY);
   const declared = (metadata.variants ?? []).map((variant) => variant.name);
+  const duplicates = [...new Set(declared.filter((name, idx) => declared.indexOf(name) !== idx))];
+
+  if (duplicates.length) {
+    throw new Error(`Recipe "${metadata.name}" declares the variant ${duplicates.map((name) => `"${name}"`).join(', ')} more than once.`);
+  }
+
+  if (existsSync(path.resolve(src, SOURCE.tailwind, VARIANTS_DIRECTORY))) {
+    throw new Error(`Recipe "${metadata.name}" has a folder "${SOURCE.tailwind}/${VARIANTS_DIRECTORY}": variants are CSS Modules only, put them in "${SOURCE.cssModules}/${VARIANTS_DIRECTORY}/<name>".`);
+  }
+
   const found = existsSync(variantsPath)
     ? (await fs.readdir(variantsPath, { withFileTypes: true }))
       .filter((dirent) => dirent.isDirectory())

@@ -126,7 +126,8 @@ metadata: {
 ```
 
 Put the files of each variant in `src/css-modules/variants/<name>/`, and keep what the variants share directly in `src/css-modules/`.
-Each declared variant needs its folder, and each folder needs to be declared: the build fails otherwise.
+Each declared variant needs its folder, and each folder needs to be declared: the build fails otherwise. A variant name
+can only be declared once, and the variants are CSS Modules only: a `src/tailwind/variants/` folder fails the build.
 
 ##### Examples
 

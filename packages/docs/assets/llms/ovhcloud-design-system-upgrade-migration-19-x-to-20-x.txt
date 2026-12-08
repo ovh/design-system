@@ -4,7 +4,7 @@ slug: ovhcloud-design-system-upgrade-migration-19-x-to-20-x
 category: generic
 type: overview
 version: 20.0.0
-tokens: 21969
+tokens: 21986
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-upgrade-migration-19-x-to-20-x.txt
 ---
 
@@ -387,7 +387,7 @@ import tokens from '@ovhcloud/ods-themes/default/tokens';
 const brand = tokens.root['--ods-semantic-color-surface-brand'];
 ```
 
-Each theme ships its own JSON: `@ovhcloud/ods-themes/blue-jeans/tokens`, `aluminium-dark/tokens`, `blue-jeans-dark/tokens`, `white-label/tokens` and `white-label-dark/tokens`. They share the `--ods-semantic-*` keys; the `--ods-palette-*` keys belong to each theme. If you move to Blue Jeans to keep the OVHcloud look, read `blue-jeans/tokens`: `default/tokens` gives the Aluminium values.
+Each theme ships its own JSON: `@ovhcloud/ods-themes/blue-jeans/tokens`, `aluminium-dark/tokens`, `blue-jeans-dark/tokens`, `white-label/tokens`, `white-label-dark/tokens`, `kimsufi/tokens` and `kimsufi-dark/tokens`. They share the `--ods-semantic-*` keys; the `--ods-palette-*` keys belong to each theme. If you move to Blue Jeans to keep the OVHcloud look, read `blue-jeans/tokens`: `default/tokens` gives the Aluminium values.
 
 ## Theme names in JavaScript
 
@@ -410,7 +410,7 @@ const themes = ODS_THEMES;
 **after**
 ```ts
 const theme = 'default';
-const themes = ['default', 'aluminium-dark', 'blue-jeans', 'blue-jeans-dark', 'white-label', 'white-label-dark'] as const;
+const themes = ['default', 'aluminium-dark', 'blue-jeans', 'blue-jeans-dark', 'white-label', 'white-label-dark', 'kimsufi', 'kimsufi-dark'] as const;
 ```
 
 Keep the list of themes in your application: list the ones it offers, each loaded through its export path, `@ovhcloud/ods-themes/<theme>/css`.

@@ -1,0 +1,6 @@
+@layer ods-molecules {
+  // Set on the target while it holds the focus it received from a skip link.
+  .skip-link-target {
+    outline: none;
+  }
+}

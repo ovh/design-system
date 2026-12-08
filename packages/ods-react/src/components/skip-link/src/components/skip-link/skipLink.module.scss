@@ -1,0 +1,36 @@
+@use '../../../../../style/overlay';
+
+@layer ods-molecules {
+  .skip-link {
+    --ods-skip-link-gap: var(--ods-semantic-size-space-gap-inline);
+    --ods-skip-link-offset-block: var(--ods-semantic-size-space-inset-block);
+    --ods-skip-link-offset-inline: var(--ods-semantic-size-space-inset-inline);
+
+    @include overlay.ods-overlay();
+
+    box-sizing: border-box;
+    position: fixed;
+    inset-inline-start: var(--ods-skip-link-offset-inline);
+    top: var(--ods-skip-link-offset-block);
+    transform: translateY(calc(-100% - var(--ods-skip-link-offset-block)));
+    transition: transform var(--ods-semantic-motion-duration-medium) var(--ods-semantic-motion-easing);
+    // Over any layer of the application, like a sticky header that would hide the focused link.
+    z-index: calc(infinity);
+    // Out of the screen, the shadow would still reach down into the page.
+    box-shadow: none;
+
+    &:focus-within {
+      transform: none;
+      box-shadow: var(--ods-semantic-shadow-overlay);
+    }
+
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ods-skip-link-gap);
+      margin: 0;
+      padding: 0;
+      list-style-type: "";
+    }
+  }
+}

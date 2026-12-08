@@ -318,6 +318,13 @@
 - [Technical Information](./react-components-skeleton--technical-information.txt) (~149 tokens)
 - [Examples](./react-components-skeleton--examples.txt) (~53 tokens)
 
+## Skip Link
+
+- [Overview](./react-components-skip-link.txt) (~184 tokens)
+- [Documentation](./react-components-skip-link--documentation.txt) (~1305 tokens)
+- [Technical Information](./react-components-skip-link--technical-information.txt) (~253 tokens)
+- [Examples](./react-components-skip-link--examples.txt) (~174 tokens)
+
 ## Spinner
 
 - [Overview](./react-components-spinner.txt) (~166 tokens)

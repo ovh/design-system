@@ -1,0 +1,123 @@
+---
+title: "Skip Link"
+slug: skip-link
+category: component
+type: documentation
+version: 20.0.0
+tokens: 1305
+source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-skip-link--documentation.txt
+---
+
+# Skip Link
+
+_**Skip Link** lets keyboard and screen reader users jump over the blocks repeated on every page, straight to a region of the page._
+
+## Overview
+
+**Skip Link** renders a list of links to the regions of the page. It stays out of the screen until one of its links receives the focus, then shows all of them over the top of the page.
+
+| | |
+|---|---|
+| Name | Skip Link |
+| Also known as | Skip Navigation, Bypass Block, Quick Access |
+| Source | https://github.com/ovh/design-system/tree/master/packages/ods-react/src/components/skip-link |
+
+## Usage
+
+**Skip Link** is used on every page whose content comes after blocks repeated from page to page, like a header and a main menu. Without it, a keyboard user goes through all of them on each page before reaching the content.
+
+### Dos & Don'ts
+
+**Do**
+
+- Link the main content first: in most cases, this one link is enough
+- Add only a few other links, to the regions users need often, like the main menu or the search
+- Name each link after its destination, like "Skip to content" or "Skip to search"
+- Keep the same links, in the same order, on every page
+
+**Don't**
+
+- Don't link to a region that is not on the page: the link would lead nowhere
+- Don't link to every region of the page, or to the ones users rarely need, like the footer: each link is one more stop before the content
+- Don't place it after the header: it would no longer let users skip it
+
+## Placement
+
+**Skip Link** is the first element of the page, before the header, so that it is the first element the `Tab` key reaches. The one exception is a cookie banner: it comes first, and **Skip Link** right after it.
+
+**Skip Link** shows over the top start corner of the page, above every layer of the application, a sticky header included, and does not move the content when it appears.
+
+## Behavior
+
+**Skip Link** takes no room in the layout while none of its links has the focus. When one of them receives it, the whole list shows, so that users see every destination while they move between them.
+
+Following a link moves the focus to its target:
+
+- A region out of the `Tab` sequence, like a `main`, a `section` or a heading, receives the focus for this visit only, without a focus ring around the whole region. The next `Tab` goes to the first focusable element inside it. A focus style of the application outside any `@layer`, like a global `:focus-visible` outline, wins over the ODS styles and still draws that ring.
+- A focusable target, like a search input, receives the focus as usual.
+
+The start of the target is then scrolled to the top of the page, as a regular link does. Under a sticky header, give the page a `scroll-padding-top` of the height of the header, so that the target does not end up under it.
+
+The URL does not change, which keeps **Skip Link** working in an application that routes with the URL hash. A link whose target is not on the page navigates like a regular link, a click with a modifier key keeps its usual behavior, like opening a new tab, and an `onClick` that calls `preventDefault` cancels the focus move.
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#default-content">Skip to content</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    Header <Button>Header button</Button>
+  </header>
+
+  <div id="default-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```
+
+## Variation
+
+### Several regions
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#regions-content">Skip to content</SkipLinkItem>
+    <SkipLinkItem href="#regions-search">Skip to search</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    <input
+      aria-label="Search"
+      id="regions-search"
+      type="search" />
+  </header>
+
+  <div id="regions-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```
+
+## Navigation
+
+### Focus Management
+
+The links of **Skip Link** are the first focusable elements of the page, in the order of the list. Once a link is followed, the focus moves to its target, and navigation goes on from there.
+
+### General Keyboard Shortcuts
+
+* Pressing `Tab` from the top of the page focuses the first link and shows the **Skip Link**
+* Pressing `Tab` or `Shift` + `Tab` moves the focus between the links
+* Pressing `Enter` on a link moves the focus to its target and hides the **Skip Link**
+
+## Accessibility
+
+**Skip Link** helps a page meet the [WCAG Bypass Blocks success criterion (2.4.1)](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html), which asks for a way to skip the blocks repeated on several pages.
+
+### Identifying the Skip Link with aria-label
+
+**Skip Link** renders a navigation landmark. To tell it apart from the other navigation landmarks, it is named "Quick access" by default, in the language of its `locale`. Without a `locale`, the name follows the browser language, not the language of the page: set `locale` to the language of the page, so that screen readers announce the landmark in it. An [aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or an `aria-labelledby` replaces that name.
+
+**Skip Link** links follow the same accessibility guidelines as a standard [Link](https://ovh.github.io/design-system/v20.0.0/components/link).

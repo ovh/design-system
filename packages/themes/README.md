@@ -36,7 +36,10 @@ You'll find the value of each icon content in the `style.css` file in the icomoo
 Each theme has its own folder, `src/aluminium`, `src/blue-jeans`, `src/white-label` and `src/kimsufi`,
 independent of the others, except that `kimsufi` builds on `white-label`. In each, the palette values are in `_variables.scss`, and the semantic roles, which
 point at the palette, are in `light.scss`. `dark.scss` uses `light.scss` and only re-declares what the dark mode
-changes: a value shared by both modes, such as a radius, is set in `light.scss` only.
+changes: a value shared by both modes, such as a radius, is set in `light.scss` only. Kimsufi is the
+exception: each of its modes uses the same mode of the white label, then re-declares what Kimsufi
+changes in it, so its `dark.scss` uses the white label's `dark.scss`, not its own `light.scss`. The
+brand ramp and the heading font, the same in both modes, are in `_shared.scss`.
 
 `pnpm build:prod` compiles each mode to a single stylesheet (`dist/<theme>/<mode>.css`, the two
 modes merged into one `:root` by `scripts/bake-themes.js`) and regenerates its
@@ -79,9 +82,10 @@ to see each ratio:
 ```bash
 node scripts/check-contrast.js --verbose aluminium-dark
 ```
+
 ## The Kimsufi theme
 
-`src/kimsufi` carries the look of the Kimsufi website, in light (`kimsufi/css`) and dark (`kimsufi-dark/css`). It is built on the white label and holds only its differences: a `kimsufi-blue` family as the brand ramp, a navy heading ink, `twilight` text, gray structure borders, a navy overlay shadow, the lime promotion colour and the heading font.
+`src/kimsufi` carries the look of the Kimsufi website, in light (`kimsufi/css`) and dark (`kimsufi-dark/css`). It is built on the white label and holds only its differences: a `kimsufi-blue` family as the brand ramp, a navy heading ink, `twilight` text, gray structure borders, a navy overlay shadow, the lime promotion color and the heading font.
 
 ```ts
 import '@ovhcloud/ods-themes/kimsufi/css';
@@ -116,7 +120,7 @@ The values come from the stylesheet of the website. Each of its variables is lis
 | `--kimsufi-bg-panel` | `#f8f9fc` | none | `gray-50` has no role of its own |
 | `--kimsufi-border-color` | `#cccccc` | `--ods-semantic-color-border-container` (`gray-300`) | see below for controls |
 | `--kimsufi-border-light` | `#e6e6e6` | `--ods-semantic-color-border-separator` (`gray-200`) | same value |
-| `--kimsufi-shadow` | `0 4px 16px` navy at 12% | `--ods-semantic-shadow-overlay` | nearest: the white label's geometry, its colour `brand-800` |
+| `--kimsufi-shadow` | `0 4px 16px` navy at 12% | `--ods-semantic-shadow-overlay` | nearest: the white label's geometry, its color `brand-800` |
 | `--kimsufi-radius-sm` | `4px` | `--ods-semantic-size-radius-control` | same value |
 | `--kimsufi-radius-md` | `8px` | `--ods-semantic-size-radius-container` | same value |
 | `--kimsufi-font-body` | Source Sans 3 | `--ods-semantic-font-family-body` | same value |
@@ -125,7 +129,7 @@ The values come from the stylesheet of the website. Each of its variables is lis
 Where the theme departs from the website:
 
 - The border of a form control stays the white label's `slate-500` (`#64748b`): the website's `#cccccc` gives 1.6:1 on a white field, under the 3:1 a control border needs.
-- The stops 50, 200, 300, 400 and 900 of `kimsufi-blue` are derived on the hue of the primary blue; the website has no value for them. The stop 800 is the white label's `blue-800`, the same hex as the heading.
+- The stops 50, 200, 300 and 400 of `kimsufi-blue` are derived on the hue of the primary blue, and 900 on the hue of 800; the website has no value for them. The stop 800 is the white label's `blue-800`, the same hex as the heading.
 - The brand ink (`--ods-semantic-color-content-brand`: links, outline and ghost buttons) is `brand-600` (`#0f60b2`) in light, not the primary blue: the primary gives 4.33:1 on the muted surface and 4.23:1 on a selected row, under the 4.5:1 a text needs. The primary blue stays the solid fill.
 - The focus ring is the primary blue (`brand-500`) in light, and `brand-300` in dark.
 - The lime is set through `surface-decorative-promotion` in both modes, not through the shared `--ods-palette-decorative-promotion` primitive, which keeps the white label's value.

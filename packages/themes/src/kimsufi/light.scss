@@ -3,13 +3,13 @@
 @use './shared';
 
 :root {
-  /* Surfaces - structure */
+  /* Surfaces - structure: the gray of the website, not the slate of the accent ramp */
   --ods-semantic-color-surface-muted: var(--ods-palette-gray-100);
 
-  /* Surfaces - promotion */
+  /* Surfaces - decorative */
   --ods-semantic-color-surface-decorative-promotion: var(--ods-palette-kimsufi-lime);
 
-  /* Content - text */
+  /* Content - text: the navy heading and the twilight text of the website, not the slate of the accent ramp */
   --ods-semantic-color-content-heading: var(--ods-palette-brand-800);
   --ods-semantic-color-content-text: var(--ods-palette-twilight);
 
@@ -18,7 +18,7 @@
   // 5.62:1 and 5.50:1. The primary blue stays the solid fill of the brand.
   --ods-semantic-color-content-brand: var(--ods-palette-brand-600);
 
-  /* Minor brand button at rest: the brand ink, as the solid one. */
+  /* Minor brand button at rest: the brand ink (content-brand), not the brand-500 of the solid one. */
   --ods-semantic-color-content-brand-minor: var(--ods-palette-brand-600);
 
   /* Borders - structure */

@@ -9,7 +9,7 @@
     "start": "webpack serve --config webpack.config.js --mode=development"
   },
   "dependencies": {
-    "@babel/runtime": "7.23.9",
+    "@babel/runtime": "7.26.10",
     "@ovhcloud/ods-react": "workspace:*",
     "@ovhcloud/ods-themes": "workspace:*",
     "formik": "2.4.6",

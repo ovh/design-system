@@ -6,7 +6,7 @@ import { MESSAGE_STATUS, Message, MessageBody, MessageIcon } from '../../../../.
 import { GalleryToolbar } from '../../../componentGallery/GalleryToolbar';
 import { useHydrated } from '../../../nav/useHydrated';
 import { RecipeCard, type Recipe } from './RecipeCard';
-import { TAGS_PARAM, tagLabel } from './RecipeTags';
+import { TAGS_PARAM, tagLabel } from './galleryTag';
 import styles from './recipes.module.css';
 
 interface RecipeEntry {

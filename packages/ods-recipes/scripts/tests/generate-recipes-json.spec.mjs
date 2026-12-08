@@ -101,4 +101,28 @@ describe('getComponentData', () => {
       },
     );
   });
+
+  it('rejects a variant declared twice, naming the recipe and the variant', async () => {
+    await assert.rejects(
+      getComponentData(fixture('duplicate-variant'), metadata('duplicate-variant', ['a', 'a'])),
+      (error) => {
+        assert.match(error.message, /"duplicate-variant"/);
+        assert.match(error.message, /"a"/);
+        assert.match(error.message, /more than once/);
+        return true;
+      },
+    );
+  });
+
+  it('rejects a variant folder in the tailwind source, since the variants are CSS Modules only', async () => {
+    await assert.rejects(
+      getComponentData(fixture('tailwind-variants'), metadata('tailwind-variants', ['a'])),
+      (error) => {
+        assert.match(error.message, /"tailwind-variants"/);
+        assert.match(error.message, /"tailwind\/variants"/);
+        assert.match(error.message, /CSS Modules only/);
+        return true;
+      },
+    );
+  });
 });

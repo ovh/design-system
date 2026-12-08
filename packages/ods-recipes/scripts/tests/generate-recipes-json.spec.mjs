@@ -8,7 +8,8 @@ import { getComponentData } from '../generate-recipes-json.js';
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
 const fixture = (name) => path.join(fixtures, name);
 const read = (...parts) => fs.readFileSync(path.join(fixtures, ...parts), 'utf8');
-const metadata = (name, variants) => ({
+const metadata = (name, variants, examples) => ({
+  ...(examples ? { examples } : {}),
   metadata: {
     name,
     reactTag: 'Fixture',
@@ -123,6 +124,27 @@ describe('getComponentData', () => {
         assert.match(error.message, /CSS Modules only/);
         return true;
       },
+    );
+  });
+
+  it('accepts the examples keyed by a declared variant or by default', async () => {
+    await getComponentData(fixture('with-variants'), metadata('with-variants', ['a', 'b'], { a: {}, b: {} }));
+    await getComponentData(fixture('plain'), metadata('plain', undefined, { default: {} }));
+  });
+
+  it('rejects an example keyed by neither a declared variant nor default, naming the recipe and the key', async () => {
+    await assert.rejects(
+      getComponentData(fixture('with-variants'), metadata('with-variants', ['a', 'b'], { a: {}, c: {} })),
+      (error) => {
+        assert.match(error.message, /"with-variants"/);
+        assert.match(error.message, /"c"/);
+        assert.match(error.message, /examples/);
+        return true;
+      },
+    );
+    await assert.rejects(
+      getComponentData(fixture('plain'), metadata('plain', undefined, { a: {} })),
+      /"plain".*"a"/,
     );
   });
 });

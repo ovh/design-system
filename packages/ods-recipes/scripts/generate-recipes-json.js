@@ -1,9 +1,9 @@
 #! /usr/bin/env node
 
 import fs from 'fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import path from 'path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const README_FILE = 'README.md';
 const SOURCE = Object.freeze({
@@ -221,7 +221,8 @@ async function main() {
 }
 
 // Only generate when run as a script, so that the tests can import the functions.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// The real path of both, as Node resolves the symlinks of the module URL but not of argv.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main();
 }
 

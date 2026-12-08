@@ -2,14 +2,28 @@
 // sub-heading, a TODO placeholder), the components and source sections, the preview on a phone,
 // the gallery tag filter and its URL, the tags of a recipe as links, the scroll position when a gallery card opens its page and back, the card
 // headings on a component page, the feature list tooltip triggers, and the preview in the theme picked.
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { makeChecker, pickScheme, waitHydrated } from './helpers.mjs';
 
-const recipeJson = createRequire(import.meta.url)('@ovhcloud/ods-recipes/json');
+const here = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+const recipeJson = require('@ovhcloud/ods-recipes/json');
+
+async function loadTsModule(path) {
+  const src = readFileSync(path, 'utf8');
+  const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+  return import(`data:text/javascript,${encodeURIComponent(js)}`);
+}
 
 async function suite(browser, { base, version }) {
   const results = [];
   const check = makeChecker(results);
+  // The labels the gallery and the tag links show.
+  const { tagLabel } = await loadTsModule(resolve(here, '../src/doc/ports/recipes/galleryTag.ts'));
   const root = `${base}/v${version}`;
   const page = await browser.newPage();
   const pageErrors = [];
@@ -93,7 +107,6 @@ async function suite(browser, { base, version }) {
   // What the gallery must show is computed from the recipes themselves, never listed here.
   const recipes = recipeJson.list.components.map((key) => recipeJson.component[key]);
   const allTags = [...new Set(recipes.flatMap((recipe) => recipe.tags))].sort();
-  const tagLabel = (tag) => (tag === 'ai' ? 'AI' : `${tag[0].toUpperCase()}${tag.slice(1)}`);
   const namesWith = (tags, term = '') => recipes
     .filter((recipe) => tags.every((tag) => recipe.tags.includes(tag)))
     .filter((recipe) => !term || recipe.name.toLowerCase().includes(term) || recipe.tags.some((tag) => tag.includes(term)))

@@ -17,7 +17,7 @@ A theme names its fonts, but does not load them: loading them is up to you.
 
 The white label has no OVHcloud brand color: a graphite primary on slate neutrals, and a blue focus ring. Load it as it is, or as the starting point of a theme of your own (see **Create your own theme**). Over the white label, the brand ramp also paints the checked form controls, the selected items and the text of the ghost and outline Buttons, and its dark mode reads `brand-100` to `brand-500`: re-declare the whole ramp.
 
-The **Kimsufi** theme is built on the white label: a blue primary, a navy heading ink and a lime promotion colour. Its headings name the Recursive font, which the theme does not ship: load it in your page, or the headings fall back to Source Sans 3. Its text and code use the fonts of the other themes, loaded as described under **Fonts**.
+The **Kimsufi** theme is built on the white label: a blue primary, a navy heading ink and a lime promotion color. Its headings name the Recursive font, which the theme does not ship: load it in your page, or the headings fall back to Source Sans 3. This documentation does not load it, so its preview of the Kimsufi theme shows the headings in Source Sans 3. Its text and code use the fonts of the other themes, loaded as described under **Fonts**.
 
 <Heading label="Load a theme" level={ 2 } />
 
@@ -41,7 +41,7 @@ Then load the fonts it names (see **Fonts**).
 
 A theme names its fonts in three tokens: `--ods-semantic-font-family-body`, `--ods-semantic-font-family-heading` and `--ods-semantic-font-family-code`. Another theme may name other fonts.
 
-All the themes above use the same two fonts, **Source Sans 3** for text and **Source Code Pro** for code. ODS ships them in `@ovhcloud/ods-themes/default/fonts`, a name kept from v19 though it serves every theme, with **ODS Icon**, the icon font of the components, needed whatever the theme:
+All the themes above use the same two fonts, **Source Sans 3** for text and **Source Code Pro** for code, apart from the Kimsufi headings (see above). ODS ships them in `@ovhcloud/ods-themes/default/fonts`, a name kept from v19 though it serves every theme, with **ODS Icon**, the icon font of the components, needed whatever the theme:
 
 ```typescript
 import '@ovhcloud/ods-themes/default/fonts';

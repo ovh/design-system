@@ -1,9 +1,10 @@
 import odsRecipeJson from '@ovhcloud/ods-recipes/json';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ICON_NAME } from '../../../../../ods-react/src/components/icon/src';
 import { MESSAGE_STATUS, Message, MessageBody, MessageIcon } from '../../../../../ods-react/src/components/message/src';
 import { GalleryToolbar } from '../../../componentGallery/GalleryToolbar';
+import { useHydrated } from '../../../nav/useHydrated';
 import { RecipeCard, type Recipe } from './RecipeCard';
 import { TAGS_PARAM, tagLabel } from './RecipeTags';
 import styles from './recipes.module.css';
@@ -19,10 +20,9 @@ interface RecipeEntry {
 const Recipes = ({ component, searchable = false }: { component?: string, searchable?: boolean }) => {
   const [search, setSearch] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
-  /* The URL is read once mounted: the pre-rendered HTML is the gallery without a filter, and the
+  /* The URL is read once hydrated: the pre-rendered HTML is the gallery without a filter, and the
      hydration must render the same, whatever the URL holds. */
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const hydrated = useHydrated();
 
   const entries = useMemo((): RecipeEntry[] => {
     const map = odsRecipeJson.component as Record<string, Recipe>;
@@ -42,7 +42,7 @@ const Recipes = ({ component, searchable = false }: { component?: string, search
 
   /* Only the gallery reads the URL: the related recipes of a component page are never filtered.
      A tag no recipe declares (mistyped, or removed since the link was made) is ignored. */
-  const tagsParam = searchable && mounted ? searchParams.get(TAGS_PARAM) ?? '' : '';
+  const tagsParam = searchable && hydrated ? searchParams.get(TAGS_PARAM) ?? '' : '';
   const tags = useMemo(
     () => [...new Set(tagsParam.split(','))].filter((tag) => tagItems.some((item) => item.value === tag)),
     [tagItems, tagsParam],

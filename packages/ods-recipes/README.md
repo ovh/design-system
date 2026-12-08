@@ -115,12 +115,12 @@ A recipe can offer several looks for the same content. Declare them in the metad
 
 ```ts
 metadata: {
-  name: 'my-recipe',
+  name: 'My Recipe',
   reactTag: 'MyRecipe',
   tags: [SEARCH_TAG.presentation],
   variants: [
-    { name: 'stacked', description: 'Content above the media.' },
-    { name: 'split', description: 'Content beside the media.' },
+    { description: 'Content above the media.', name: 'stacked' },
+    { description: 'Content beside the media.', name: 'split' },
   ],
 },
 ```

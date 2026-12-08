@@ -132,7 +132,8 @@ can only be declared once, and the variants are CSS Modules only: a `src/tailwin
 ##### Examples
 
 A recipe that needs props to render declares the props to use in `examples`, beside `CssModule` and `Tailwind`:
-one entry per variant name, or a single `default` entry when the recipe has no variant.
+one entry per variant name, or a single `default` entry when the recipe has no variant. Any other key fails the build.
+The documentation does not render the examples yet.
 
 ```ts
 examples: {

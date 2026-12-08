@@ -12,6 +12,7 @@ const SOURCE = Object.freeze({
 });
 const SOURCES = Object.freeze(Object.values(SOURCE));
 const VARIANTS_DIRECTORY = 'variants';
+const DEFAULT_EXAMPLE = 'default';
 
 async function getComponentData(src, module) {
   const data = {
@@ -36,6 +37,7 @@ async function getComponentData(src, module) {
   data.source[README_FILE] = await getComponentReadMe(path.resolve(src));
 
   const variantDirectories = await getVariantDirectories(src, module.metadata);
+  checkExamples(module);
 
   if (variantDirectories.length) {
     data.variantSource = {};
@@ -82,6 +84,16 @@ async function getVariantDirectories(src, metadata) {
   }
 
   return declared.map((name) => ({ name, path: path.resolve(variantsPath, name) }));
+}
+
+// Each example renders a declared variant, or the recipe itself under "default".
+function checkExamples(module) {
+  const allowed = (module.metadata.variants ?? []).map((variant) => variant.name).concat(DEFAULT_EXAMPLE);
+  const unknown = Object.keys(module.examples ?? {}).filter((key) => allowed.indexOf(key) < 0);
+
+  if (unknown.length) {
+    throw new Error(`Recipe "${module.metadata.name}" has the examples ${unknown.map((key) => `"${key}"`).join(', ')}, which are neither a declared variant nor "${DEFAULT_EXAMPLE}".`);
+  }
 }
 
 async function getComponentReadMe(src) {

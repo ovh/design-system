@@ -7,6 +7,7 @@ import { ICON_NAME, Icon } from '../../../ods-react/src/components/icon/src';
 import { Divider } from '../../../ods-react/src/components/divider/src';
 import { Kbd } from '../../../ods-react/src/components/kbd/src';
 import { Link } from '../../../ods-react/src/components/link/src';
+import { SkipLink, SkipLinkItem } from '../../../ods-react/src/components/skip-link/src';
 import { TEXT_PRESET, Text } from '../../../ods-react/src/components/text/src';
 import { TreeView, TreeViewNode, TreeViewNodes } from '../../../ods-react/src/components/tree-view/src';
 import { GUIDES_NAV, REFERENCE_NAV, flattenPages, isPage, toTreeItems, type NavPage, type NavSection } from '../nav/model';
@@ -396,7 +397,9 @@ const Shell = ({ preload }: { preload: (path: string) => Promise<unknown> }) => 
 
   return (
     <div className="shell">
-      <a className="shell__skip" href="#main-content">Skip to content</a>
+      <SkipLink locale="en">
+        <SkipLinkItem href="#main-content">Skip to content</SkipLinkItem>
+      </SkipLink>
       <SearchCommand />
 
       { isNarrow !== true && (

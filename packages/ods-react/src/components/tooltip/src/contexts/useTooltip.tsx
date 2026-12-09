@@ -62,6 +62,8 @@ interface TooltipProviderProp extends Pick<TooltipRootProp, 'positionerStyle'> {
 }
 
 type TooltipContextType = Omit<TooltipProviderProp, 'children'> & {
+  contentId?: string,
+  setContentId: (value?: string) => void,
   setTriggerId: (value: string) => void,
   triggerId?: string,
 };
@@ -69,11 +71,14 @@ type TooltipContextType = Omit<TooltipProviderProp, 'children'> & {
 const TooltipContext = createContext<TooltipContextType | undefined>(undefined);
 
 function TooltipProvider({ children, positionerStyle }: TooltipProviderProp): JSX.Element {
+  const [contentId, setContentId] = useState<string>();
   const [triggerId, setTriggerId] = useState<string>();
 
   return (
     <TooltipContext.Provider value={{
+      contentId,
       positionerStyle,
+      setContentId,
       setTriggerId,
       triggerId,
     }}>

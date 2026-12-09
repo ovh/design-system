@@ -6899,6 +6899,8 @@ interface TooltipProviderProp extends Pick<TooltipRootProp, 'positionerStyle'> {
     children: ReactNode;
 }
 type TooltipContextType = Omit<TooltipProviderProp, 'children'> & {
+    contentId?: string;
+    setContentId: (value?: string) => void;
     setTriggerId: (value: string) => void;
     triggerId?: string;
 };

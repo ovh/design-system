@@ -20,9 +20,9 @@
 ## Badge
 
 - [Overview](./react-components-badge.txt) (~218 tokens)
-- [Documentation](./react-components-badge--documentation.txt) (~2460 tokens)
+- [Documentation](./react-components-badge--documentation.txt) (~2466 tokens)
 - [Technical Information](./react-components-badge--technical-information.txt) (~1619 tokens)
-- [Examples](./react-components-badge--examples.txt) (~891 tokens)
+- [Examples](./react-components-badge--examples.txt) (~885 tokens)
 
 ## Breadcrumb
 

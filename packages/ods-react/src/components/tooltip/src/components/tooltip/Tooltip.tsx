@@ -14,7 +14,7 @@ const TooltipRoot: FC<PropsWithChildren<TooltipProp>> = ({
   overlayConfig,
   ...props
 }): JSX.Element => {
-  const { triggerId } = useTooltip();
+  const { contentId, triggerId } = useTooltip();
 
   return (
     <VendorTooltip.Root
@@ -23,6 +23,7 @@ const TooltipRoot: FC<PropsWithChildren<TooltipProp>> = ({
       closeOnPointerDown={ false }
       closeOnScroll={ false }
       ids={{
+        content: contentId,
         trigger: triggerId,
       }}
       interactive={ true }

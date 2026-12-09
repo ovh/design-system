@@ -1,7 +1,7 @@
 import { Portal } from '@ark-ui/react/portal';
 import { Tooltip, useTooltipContext } from '@ark-ui/react/tooltip';
 import classNames from 'classnames';
-import { type ComponentPropsWithRef, type FC, type JSX, forwardRef } from 'react';
+import { type ComponentPropsWithRef, type FC, type JSX, forwardRef, useEffect } from 'react';
 import { useTooltip } from '../../contexts/useTooltip';
 import style from './tooltipContent.module.scss';
 
@@ -24,7 +24,13 @@ const TooltipContent: FC<TooltipContentProp> = forwardRef(({
   ...props
 }, ref): JSX.Element => {
   const { open } = useTooltipContext();
-  const { positionerStyle } = useTooltip();
+  const { positionerStyle, setContentId } = useTooltip();
+
+  // zag builds the trigger aria-describedby from `ids.content` (see Tooltip): a custom id must
+  // reach it, or the trigger points to the generated id the content no longer has.
+  useEffect(() => {
+    setContentId(props.id);
+  }, [props.id, setContentId]);
 
   return (
     <Portal disabled={ !createPortal }>

@@ -140,13 +140,13 @@ export const AccessibilityWithTooltip: Story = {
     <Tooltip>
       <TooltipTrigger asChild>
         <Badge
-          aria-labelledby="tooltip-a11y"
+          aria-label="Promotion"
           status={ BADGE_STATUS.promotion }>
           <Icon name={ ICON_NAME.tag } />
         </Badge>
       </TooltipTrigger>
 
-      <TooltipContent id="tooltip-a11y">
+      <TooltipContent>
         Promotion valid from November 22 to 26
       </TooltipContent>
     </Tooltip>

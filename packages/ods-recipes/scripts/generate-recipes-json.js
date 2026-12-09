@@ -88,11 +88,13 @@ async function getVariantDirectories(src, metadata) {
 
 // Each example renders a declared variant, or the recipe itself under "default".
 function checkExamples(module) {
-  const allowed = (module.metadata.variants ?? []).map((variant) => variant.name).concat(DEFAULT_EXAMPLE);
+  // One entry per variant, or a single default one for a recipe without variants.
+  const variants = (module.metadata.variants ?? []).map((variant) => variant.name);
+  const allowed = variants.length ? variants : [DEFAULT_EXAMPLE];
   const unknown = Object.keys(module.examples ?? {}).filter((key) => allowed.indexOf(key) < 0);
 
   if (unknown.length) {
-    throw new Error(`Recipe "${module.metadata.name}" has the examples ${unknown.map((key) => `"${key}"`).join(', ')}, which are neither a declared variant nor "${DEFAULT_EXAMPLE}".`);
+    throw new Error(`Recipe "${module.metadata.name}" has the examples ${unknown.map((key) => `"${key}"`).join(', ')}, which are neither a declared variant nor "${DEFAULT_EXAMPLE}" for a recipe without variants.`);
   }
 }
 

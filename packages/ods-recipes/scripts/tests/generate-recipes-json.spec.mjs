@@ -148,6 +148,13 @@ describe('getComponentData', () => {
       /"plain".*"a"/,
     );
   });
+
+  it('rejects a default example on a recipe that declares variants', async () => {
+    await assert.rejects(
+      getComponentData(fixture('with-variants'), metadata('with-variants', ['a', 'b'], { a: {}, default: {} })),
+      /"with-variants".*"default"/,
+    );
+  });
 });
 
 describe('the script guard', () => {

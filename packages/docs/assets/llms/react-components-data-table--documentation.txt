@@ -4,7 +4,7 @@ slug: data-table
 category: component
 type: documentation
 version: 20.0.0
-tokens: 3080
+tokens: 3185
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-data-table--documentation.txt
 ---
 
@@ -364,3 +364,10 @@ The description follows the `locale` prop. To reword it, use the `i18n` prop:
 ```
 
  Screen readers will announce the header button with its description, and the sort direction of the sorted column.
+
+### Row selection
+
+When row selection is enabled, each row checkbox or radio is named "Select row" by default, and the header checkbox "Select all rows".
+With single selection, the header of the selection column is named "Selection".
+
+These names follow the `locale` prop and can be reworded with the `i18n` prop, using `DATA_TABLE_I18N.selectRow`, `DATA_TABLE_I18N.selectAllRows` and `DATA_TABLE_I18N.selectionColumn`.

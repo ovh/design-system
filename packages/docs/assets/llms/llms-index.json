@@ -366,12 +366,12 @@
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 3080,
+          "tokens": 3185,
           "url": "./react-components-data-table--documentation.txt"
         },
         "technical-information": {
           "type": "technical-information",
-          "tokens": 625,
+          "tokens": 664,
           "url": "./react-components-data-table--technical-information.txt"
         },
         "examples": {

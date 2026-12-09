@@ -97,8 +97,8 @@
 ## Data Table
 
 - [Overview](./react-components-data-table.txt) (~636 tokens)
-- [Documentation](./react-components-data-table--documentation.txt) (~3080 tokens)
-- [Technical Information](./react-components-data-table--technical-information.txt) (~625 tokens)
+- [Documentation](./react-components-data-table--documentation.txt) (~3185 tokens)
+- [Technical Information](./react-components-data-table--technical-information.txt) (~664 tokens)
 - [Examples](./react-components-data-table--examples.txt) (~3916 tokens)
 
 ## Datepicker

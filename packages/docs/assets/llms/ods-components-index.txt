@@ -230,9 +230,9 @@
 ## Modal
 
 - [Overview](./react-components-modal.txt) (~480 tokens)
-- [Documentation](./react-components-modal--documentation.txt) (~1686 tokens)
+- [Documentation](./react-components-modal--documentation.txt) (~1704 tokens)
 - [Technical Information](./react-components-modal--technical-information.txt) (~812 tokens)
-- [Examples](./react-components-modal--examples.txt) (~1230 tokens)
+- [Examples](./react-components-modal--examples.txt) (~1249 tokens)
 
 ## Pagination
 

@@ -860,7 +860,7 @@
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 1686,
+          "tokens": 1704,
           "url": "./react-components-modal--documentation.txt"
         },
         "technical-information": {
@@ -870,7 +870,7 @@
         },
         "examples": {
           "type": "examples",
-          "tokens": 1230,
+          "tokens": 1249,
           "url": "./react-components-modal--examples.txt"
         }
       }
@@ -1671,7 +1671,7 @@
       "slug": "ovhcloud-design-system-upgrade-migration-19-x-to-20-x",
       "title": "Migration 19.x to 20.x",
       "type": "overview",
-      "tokens": 21384,
+      "tokens": 21429,
       "url": "./ovhcloud-design-system-upgrade-migration-19-x-to-20-x.txt"
     },
     {

@@ -66,8 +66,11 @@ const RangeRoot: FC<RangeProp> = forwardRef(({
     }
   }, [rangeRef, rootPadding]);
 
+  // Zag only marks the thumbs as aria-disabled. Setting it on the group too lets assistive
+  // technologies (and axe) treat the bounds and tick labels as part of a disabled control.
   return (
     <Slider.Root
+      aria-disabled={ disabled || undefined }
       aria-label={ ariaLabel }
       aria-labelledby={ thumbLabelledBy }
       className={ classNames(style['range'], className) }

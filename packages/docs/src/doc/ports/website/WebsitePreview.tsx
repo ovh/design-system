@@ -5,7 +5,7 @@ import styles from './website.module.css';
 /* The entries render real links and a real search form: inside the docs, a click on a link or a submit
    must not navigate away from the page. Handled here, not in the package. */
 const keepInDocsOnClick = (event: MouseEvent<HTMLDivElement>) => {
-  if ((event.target as Element).closest?.('a[href]')) {
+  if (event.target instanceof Element && event.target.closest('a[href]')) {
     event.preventDefault();
   }
 };

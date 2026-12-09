@@ -76,7 +76,7 @@ async function getVariantDirectories(src, metadata) {
   const extra = found.filter((name) => declared.indexOf(name) < 0);
 
   if (missing.length) {
-    throw new Error(`Recipe "${metadata.name}" declares the variant ${missing.map((name) => `"${name}"`).join(', ')} but has no folder "${SOURCE.cssModules}/${VARIANTS_DIRECTORY}/<name>" for it.`);
+    throw new Error(`Recipe "${metadata.name}" declares the variant ${missing.map((name) => `"${name}"`).join(', ')} but has no folder ${missing.map((name) => `"${SOURCE.cssModules}/${VARIANTS_DIRECTORY}/${name}"`).join(', ')}.`);
   }
 
   if (extra.length) {

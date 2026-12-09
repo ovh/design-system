@@ -8927,8 +8927,8 @@ When you need a specific id (for an anchor, an end-to-end test or an external re
 </FormField>
 ```
 
-**Radio Group** and **Range** have no single element for the label to target: the label names the radio group, or each
-thumb of the range, instead.
+**Radio Group**, **Range** and **Tree View** have no single element for the label to target: the label names the radio
+group, each thumb of the range, or the tree, instead.
 
 ## Form Field
 
@@ -22169,6 +22169,49 @@ Typing an alphanumeric character (`A-Z`, `a-z`) changes focus to the next node s
 
 This component complies with the [Tree View WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/)
 
+### Always provide an explicit label
+
+Every **Tree View** must have a label that says what the tree holds, using **FormField**, `aria-labelledby` pointing to a visible heading, or `aria-label`.
+
+```tsx
+{
+    const items = [
+      {
+        id: 'src',
+        name: 'src',
+        children: [
+          { id: 'app.tsx', name: 'app.tsx' },
+          { id: 'index.ts', name: 'index.ts' },
+          {
+            id: 'components',
+            name: 'components',
+            children: [
+              { id: 'Button.tsx', name: 'Button.tsx' },
+              { id: 'Card.tsx', name: 'Card.tsx' },
+            ],
+          },
+        ],
+      },
+      { id: 'package.json', name: 'package.json' },
+      { id: 'readme.md', name: 'README.md' },
+    ];
+    return (
+      <FormField>
+        <FormFieldLabel>Choose a file</FormFieldLabel>
+        <TreeView items={ items }>
+          <TreeViewNodes>
+            { items.map((item) => (
+              <TreeViewNode key={ item.id } item={ item } />
+            )) }
+          </TreeViewNodes>
+        </TreeView>
+      </FormField>
+    );
+  }
+```
+
+ Screen readers will announce the tree with the label of the **FormField**, its helper text, and its error message once the field is invalid.
+
 ## Tree View
 
 # Tree View
@@ -22245,7 +22288,9 @@ _No specific property._
     ];
 
     return (
-      <TreeView items={ items }>
+      <TreeView
+        aria-label="Project files"
+        items={ items }>
         <TreeViewNodes>
           { items.map((item) => (
             <TreeViewNode key={ item.id } item={ item } />
@@ -22282,6 +22327,7 @@ _No specific property._
     ];
     return (
       <TreeView
+        aria-label="Project files"
         items={ items }
         multiple>
         <TreeViewNodes>
@@ -22320,6 +22366,7 @@ _No specific property._
     ];
     return (
       <TreeView
+        aria-label="Project files"
         disabled
         items={ items }>
         <TreeViewNodes>
@@ -22357,7 +22404,9 @@ _No specific property._
       { id: 'readme.md', name: 'README.md' },
     ];
     return (
-      <TreeView items={ items }>
+      <TreeView
+        aria-label="Project files"
+        items={ items }>
         <TreeViewNodes>
           { items.map((item) => (
             <TreeViewNode key={ item.id } item={ item }>
@@ -22401,6 +22450,7 @@ _No specific property._
     ];
     return (
       <TreeView
+        aria-label="Project files"
         defaultExpandedValue={["src", "components"]}
         items={ items }>
         <TreeViewNodes>
@@ -22441,6 +22491,7 @@ _No specific property._
     return (
       <>
         <TreeView
+          aria-label="Project files"
           items={ items }
           onValueChange={(d: TreeViewValueChangeDetail) => setSelectedId(d.value[0])}
           value={ selectedId ? [selectedId] : undefined }>
@@ -22484,6 +22535,7 @@ _No specific property._
     return (
       <>
         <TreeView
+          aria-label="Project files"
           items={ items }
           multiple
           onValueChange={(d: TreeViewValueChangeDetail) => setSelectedIds(Array.isArray(d.value) ? d.value : [d.value].filter(Boolean) as string[])}
@@ -22526,7 +22578,9 @@ _No specific property._
       { id: 'readme.md', name: 'README.md' },
     ];
     return (
-      <TreeView items={ items }>
+      <TreeView
+        aria-label="Project files"
+        items={ items }>
         <TreeViewNodes>
           { items.map((item) => (
             <TreeViewNode key={ item.id } item={ item } />
@@ -22644,6 +22698,7 @@ _No specific property._
           </Button>
         </div>
         <TreeView
+          aria-label="Project files"
           items={ items }
           multiple>
           <TreeViewNodes>

@@ -9,6 +9,7 @@ import * as ods from '../../src/components';
    it, and it reads as invalid when the FormField is. */
 
 const items = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }];
+const treeItems = [{ id: 'apple', name: 'Apple' }, { id: 'banana', name: 'Banana' }];
 
 const FIELDS: [string, ReactElement][] = [
   ['Checkbox', <ods.Checkbox key="field"><ods.CheckboxControl /><ods.CheckboxLabel>Checkbox</ods.CheckboxLabel></ods.Checkbox>],
@@ -26,6 +27,7 @@ const FIELDS: [string, ReactElement][] = [
   ['Textarea', <ods.Textarea key="field" />],
   ['Timepicker', <ods.Timepicker key="field"><ods.TimepickerControl /></ods.Timepicker>],
   ['Toggle', <ods.Toggle key="field"><ods.ToggleControl /></ods.Toggle>],
+  ['TreeView', <ods.TreeView items={ treeItems } key="field"><ods.TreeViewNodes>{ treeItems.map((item) => <ods.TreeViewNode item={ item } key={ item.id } />) }</ods.TreeViewNodes></ods.TreeView>],
 ];
 
 function ids(element: Element, attribute: string): string[] {
@@ -54,7 +56,7 @@ async function renderInFormField(field: ReactElement, invalid: boolean): Promise
 // The elements a field may name and describe: its input, or the widget standing for it. A native
 // select or input kept for the form only is hidden from assistive technologies.
 function controls(container: HTMLElement): Element[] {
-  return [...container.querySelectorAll('input:not([type="hidden"]), select, textarea, [role="combobox"], [role="radiogroup"], [role="slider"], [data-part="trigger"][data-scope="file-upload"]')]
+  return [...container.querySelectorAll('input:not([type="hidden"]), select, textarea, [role="combobox"], [role="radiogroup"], [role="slider"], [role="tree"], [data-part="trigger"][data-scope="file-upload"]')]
     .filter((element) => element.getAttribute('aria-hidden') !== 'true');
 }
 

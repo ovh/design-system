@@ -88,7 +88,9 @@ export const Default: Story = {
     ];
 
     return (
-      <TreeView items={ items }>
+      <TreeView
+        aria-label="Project files"
+        items={ items }>
         <TreeViewNodes>
           { items.map((item) => (
             <TreeViewNode key={ item.id } item={ item } />
@@ -124,7 +126,9 @@ export const Overview: Story = {
     ];
 
     return (
-      <TreeView items={ items }>
+      <TreeView
+        aria-label="Project files"
+        items={ items }>
         <TreeViewNodes>
           { items.map((item) => (
             <TreeViewNode key={ item.id } item={ item } />
@@ -168,6 +172,7 @@ export const Multiple: Story = {
     ];
     return (
       <TreeView
+        aria-label="Project files"
         items={ items }
         multiple>
         <TreeViewNodes>
@@ -213,6 +218,7 @@ export const Disabled: Story = {
     ];
     return (
       <TreeView
+        aria-label="Project files"
         disabled
         items={ items }>
         <TreeViewNodes>
@@ -257,7 +263,9 @@ export const CustomRender: Story = {
       { id: 'readme.md', name: 'README.md' },
     ];
     return (
-      <TreeView items={ items }>
+      <TreeView
+        aria-label="Project files"
+        items={ items }>
         <TreeViewNodes>
           { items.map((item) => (
             <TreeViewNode key={ item.id } item={ item }>
@@ -308,6 +316,7 @@ export const DefaultExpandedValue: Story = {
     ];
     return (
       <TreeView
+        aria-label="Project files"
         defaultExpandedValue={["src", "components"]}
         items={ items }>
         <TreeViewNodes>
@@ -356,6 +365,7 @@ import { useState } from 'react';`,
     return (
       <>
         <TreeView
+          aria-label="Project files"
           items={ items }
           onValueChange={(d: TreeViewValueChangeDetail) => setSelectedId(d.value[0])}
           value={ selectedId ? [selectedId] : undefined }>
@@ -407,6 +417,7 @@ import { useState } from 'react';`,
     return (
       <>
         <TreeView
+          aria-label="Project files"
           items={ items }
           multiple
           onValueChange={(d: TreeViewValueChangeDetail) => setSelectedIds(Array.isArray(d.value) ? d.value : [d.value].filter(Boolean) as string[])}
@@ -456,7 +467,9 @@ export const DisabledItems: Story = {
       { id: 'readme.md', name: 'README.md' },
     ];
     return (
-      <TreeView items={ items }>
+      <TreeView
+        aria-label="Project files"
+        items={ items }>
         <TreeViewNodes>
           { items.map((item) => (
             <TreeViewNode key={ item.id } item={ item } />
@@ -589,6 +602,7 @@ import { useRef, useState } from 'react';`,
           </Button>
         </div>
         <TreeView
+          aria-label="Project files"
           items={ items }
           multiple>
           <TreeViewNodes>

@@ -1,6 +1,7 @@
 import { TreeView as VendorTreeView } from '@ark-ui/react/tree-view';
 import classNames from 'classnames';
 import { type ComponentPropsWithRef, type FC, type JSX, forwardRef, useMemo } from 'react';
+import { useFormField, useFormFieldId } from '../../../../form-field/src';
 import { type TreeViewExpandedChangeDetail, type TreeViewItem, TreeViewProvider, type TreeViewRootProp } from '../../contexts/useTreeView';
 import { createCollectionFromItems, normalizeSelectedOnChange } from '../../controller/tree-view';
 import style from './treeView.module.scss';
@@ -8,6 +9,10 @@ import style from './treeView.module.scss';
 interface TreeViewProp extends Omit<ComponentPropsWithRef<'div'>, 'defaultCheckedValue' | 'defaultValue'>, TreeViewRootProp {}
 
 const TreeView: FC<TreeViewProp> = forwardRef(({
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   children,
   className,
   defaultExpandedValue,
@@ -21,7 +26,10 @@ const TreeView: FC<TreeViewProp> = forwardRef(({
   value,
   ...props
 }, ref): JSX.Element => {
+  const fieldContext = useFormField();
   const collection = useMemo(() => createCollectionFromItems(items), [items]);
+
+  useFormFieldId(null);
 
   const idToIndexPath = useMemo(() => {
     const map = new Map<string, number[]>();
@@ -90,7 +98,13 @@ const TreeView: FC<TreeViewProp> = forwardRef(({
             selectedValue: value,
           }) }
         { ...props }>
-        <VendorTreeView.Tree>
+        {/* The element with role="tree" carries the name, not the root: Ark otherwise names it "Tree View".
+            An empty aria-labelledby clears Ark's default, which points to a label we never render. */}
+        <VendorTreeView.Tree
+          aria-describedby={ ariaDescribedBy || fieldContext?.ariaDescribedBy || undefined }
+          aria-invalid={ ariaInvalid || fieldContext?.invalid || undefined }
+          aria-label={ ariaLabel }
+          aria-labelledby={ ariaLabelledBy || (ariaLabel ? '' : (fieldContext?.labelId ?? '')) }>
           { children }
         </VendorTreeView.Tree>
       </VendorTreeView.Root>

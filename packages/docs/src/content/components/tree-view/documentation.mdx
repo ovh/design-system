@@ -111,3 +111,12 @@ Typing an alphanumeric character (`A-Z`, `a-z`) changes focus to the next node s
 <Heading label="Accessibility" level={ 2 } />
 
 This component complies with the <ExternalLink href="https://www.w3.org/WAI/ARIA/apg/patterns/treeview/">Tree View WAI-ARIA design pattern</ExternalLink>
+
+<Heading label="Always provide an explicit label" level={ 3 } />
+
+Every **Tree View** must have a label that says what the tree holds, using **FormField**, `aria-labelledby` pointing to a visible heading, or `aria-label`.
+
+<Canvas story="InFormField" />
+
+<Icon name="circle-check"
+      style={{ color: 'var(--ods-semantic-color-content-success)' }} /> Screen readers will announce the tree with the label of the **FormField**, its helper text, and its error message once the field is invalid.

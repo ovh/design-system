@@ -4,7 +4,7 @@ slug: avatar
 category: component
 type: overview
 version: 20.0.0
-tokens: 183
+tokens: 189
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-avatar.txt
 ---
 
@@ -26,6 +26,7 @@ _**Avatar** is a visual representation of a user or entity, supporting multiple 
 - With Image
 - With Fallback
 - With Icon
+- Accessibility Role Img
 
 ## Documentation pages
 

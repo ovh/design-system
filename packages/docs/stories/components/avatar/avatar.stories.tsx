@@ -87,6 +87,19 @@ export const WithIcon: Story = {
   ),
 };
 
+export const AccessibilityRoleImg: Story = {
+  globals: {
+    imports: `import { Avatar } from '@ovhcloud/ods-react';`,
+  },
+  tags: ['!dev'],
+  render: ({}) => (
+    <Avatar
+      aria-label="Jane Doe"
+      role="img"
+      src="https://images.crunchbase.com/image/upload/c_pad,h_160,w_160,f_auto,b_white,q_auto:eco,dpr_1/fhi0pe8wd87fvujy9yk8" />
+  ),
+};
+
 export const ThemeGenerator: Story = {
   parameters: {
     layout: 'fullscreen',

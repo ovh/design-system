@@ -34,7 +34,9 @@ const Select: FC<SelectProp> = forwardRef(({
   const collection = useMemo(() => {
     const options = items.reduce((res, item) => {
       if (isGroup(item)) {
-        res = res.concat((item as SelectGroupItem).options);
+        const group = item as SelectGroupItem;
+        // The collection drives keyboard navigation and the hidden select; SelectGroup also disables the rendered item (aria-disabled, click).
+        res = res.concat(group.disabled ? group.options.map((option) => ({ ...option, disabled: true })) : group.options);
       } else {
         res.push(item as SelectOptionItem);
       }

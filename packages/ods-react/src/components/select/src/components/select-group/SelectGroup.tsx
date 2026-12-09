@@ -17,7 +17,7 @@ const SelectGroup: FC<SelectGroupProp> = ({
   item,
 }): JSX.Element => {
   return (
-    <Select.ItemGroup>
+    <Select.ItemGroup aria-disabled={ item.disabled || undefined }>
       <Select.ItemGroupLabel className={ classNames(
         style['select-group'],
         { [style[ 'select-group--disabled']]: item.disabled },
@@ -33,11 +33,12 @@ const SelectGroup: FC<SelectGroupProp> = ({
       </Select.ItemGroupLabel>
 
       {
+        // Zag reads the item state from props.item, not from the collection (see Select.tsx).
         item.options.map((option) => (
           <SelectOption
             className={ style['select-group__option'] }
             customOptionRenderer={ customOptionRenderer }
-            item={ option }
+            item={ item.disabled ? { ...option, disabled: true } : option }
             key={ option.value } />
         ))
       }

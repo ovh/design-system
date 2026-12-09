@@ -19158,7 +19158,7 @@ slug: select
 category: component
 type: examples
 version: 20.0.0
-tokens: 2582
+tokens: 2570
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-select--examples.txt
 ---
 
@@ -19340,9 +19340,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-select
         disabled: true,
         label: 'Asia',
         options: [
-          { label: 'China', value: 'cn', disabled: true },
-          { label: 'Japan', value: 'jp', disabled: true },
-          { label: 'Russia', value: 'ru', disabled: true },
+          { label: 'China', value: 'cn' },
+          { label: 'Japan', value: 'jp' },
+          { label: 'Russia', value: 'ru' },
         ]
       },
       {

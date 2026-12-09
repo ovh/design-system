@@ -6,7 +6,7 @@
   .select-option-indicator {
     @include checkbox.ods-checkbox();
 
-    &:checked {
+    &[data-state="checked"] {
       border-color: var(--ods-semantic-color-border-control-solid);
       background: var(--ods-semantic-color-surface-control-solid);
       color: var(--ods-semantic-color-content-on-control-solid);
@@ -18,7 +18,7 @@
       }
     }
 
-    &:disabled {
+    &[data-disabled] {
       @include state.ods-is-disabled();
     }
   }

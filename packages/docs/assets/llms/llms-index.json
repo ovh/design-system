@@ -80,7 +80,7 @@
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 2460,
+          "tokens": 2466,
           "url": "./react-components-badge--documentation.txt"
         },
         "technical-information": {
@@ -90,7 +90,7 @@
         },
         "examples": {
           "type": "examples",
-          "tokens": 891,
+          "tokens": 885,
           "url": "./react-components-badge--examples.txt"
         }
       }

@@ -4,7 +4,7 @@ slug: badge
 category: component
 type: examples
 version: 20.0.0
-tokens: 891
+tokens: 885
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-badge--examples.txt
 ---
 
@@ -90,13 +90,13 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-badge-
 <Tooltip>
   <TooltipTrigger asChild>
     <Badge
-      aria-labelledby="tooltip-a11y"
+      aria-label="Promotion"
       status={ BADGE_STATUS.promotion }>
       <Icon name={ ICON_NAME.tag } />
     </Badge>
   </TooltipTrigger>
 
-  <TooltipContent id="tooltip-a11y">
+  <TooltipContent>
     Promotion valid from November 22 to 26
   </TooltipContent>
 </Tooltip>

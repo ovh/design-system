@@ -86,7 +86,7 @@ describe('getComponentData', () => {
       (error) => {
         assert.match(error.message, /"missing-folder"/);
         assert.match(error.message, /"b"/);
-        assert.match(error.message, /no folder/);
+        assert.match(error.message, /no folder "css-modules\/variants\/b"/);
         return true;
       },
     );

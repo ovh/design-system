@@ -239,9 +239,9 @@ export const Disabled: Story = {
             disabled: true,
             label: 'Asia',
             options: [
-              { label: 'China', value: 'cn', disabled: true },
-              { label: 'Japan', value: 'jp', disabled: true },
-              { label: 'Russia', value: 'ru', disabled: true },
+              { label: 'China', value: 'cn' },
+              { label: 'Japan', value: 'jp' },
+              { label: 'Russia', value: 'ru' },
             ]
           },
           {

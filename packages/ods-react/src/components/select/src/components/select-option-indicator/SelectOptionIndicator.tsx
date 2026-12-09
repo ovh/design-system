@@ -10,15 +10,13 @@ const SelectOptionIndicator: FC<SelectOptionIndicatorProp> = ({
   disabled,
   ...props
 }): JSX.Element => {
+  // The props Zag gives the indicator (aria-hidden included) are dropped: only data-state is kept.
   return (
-    <input
-      checked={ props['data-state'] === 'checked' }
+    <span
+      aria-hidden="true"
       className={ style['select-option-indicator'] }
-      disabled={ disabled }
-      hidden={ false }
-      readOnly
-      tabIndex={ -1 }
-      type="checkbox" />
+      data-disabled={ disabled ? true : undefined }
+      data-state={ props['data-state'] } />
   );
 };
 

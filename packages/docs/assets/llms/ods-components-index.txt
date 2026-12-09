@@ -309,7 +309,7 @@
 - [Overview](./react-components-select.txt) (~532 tokens)
 - [Documentation](./react-components-select--documentation.txt) (~1211 tokens)
 - [Technical Information](./react-components-select--technical-information.txt) (~777 tokens)
-- [Examples](./react-components-select--examples.txt) (~2582 tokens)
+- [Examples](./react-components-select--examples.txt) (~2570 tokens)
 
 ## Skeleton
 

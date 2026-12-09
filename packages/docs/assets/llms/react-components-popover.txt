@@ -4,7 +4,7 @@ slug: popover
 category: component
 type: overview
 version: 20.0.0
-tokens: 365
+tokens: 373
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popover.txt
 ---
 
@@ -32,6 +32,7 @@ _**Popover** component is triggered by click and is used to provide additional i
 - Same Width
 - Grid
 - ZIndex
+- Accessibility Aria Labelled By
 - Accessibility With Menu
 
 ## Documentation pages

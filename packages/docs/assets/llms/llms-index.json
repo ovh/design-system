@@ -959,12 +959,12 @@
       "pages": {
         "overview": {
           "type": "overview",
-          "tokens": 365,
+          "tokens": 373,
           "url": "./react-components-popover.txt"
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 1476,
+          "tokens": 1666,
           "url": "./react-components-popover--documentation.txt"
         },
         "technical-information": {
@@ -974,7 +974,7 @@
         },
         "examples": {
           "type": "examples",
-          "tokens": 1289,
+          "tokens": 1559,
           "url": "./react-components-popover--examples.txt"
         }
       }

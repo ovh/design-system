@@ -14759,6 +14759,7 @@ _**Popover** component is triggered by click and is used to provide additional i
 - Same Width
 - Grid
 - ZIndex
+- Accessibility Aria Labelled By
 - Accessibility With Menu
 
 ## Documentation pages
@@ -14857,7 +14858,34 @@ Pressing `Tab` moves focus forward through the focusable elements inside the **P
 Pressing `Shift` + `Tab` moves focus backward within the **Popover**.
 
 ## Accessibility
-To ensure proper accessibility, **Popover** component must specify its content nature using appropriate ARIA attributes.
+To ensure proper accessibility, the **Popover** content must have a name, and the **Popover Trigger** must specify the nature of the content using appropriate ARIA attributes.
+
+### Always name the Popover content
+
+The **Popover Content** is a dialog: give it a name, with `aria-labelledby` pointing to its title, or with `aria-label` when it has none, as in the menu example below.
+
+```tsx
+<Popover>
+  <PopoverTrigger>
+    Shipping details
+  </PopoverTrigger>
+
+  <PopoverContent aria-labelledby="popover-shipping-title">
+    <Text
+      as="span"
+      id="popover-shipping-title"
+      preset={ TEXT_PRESET.heading6 }>
+      Shipping
+    </Text>
+
+    <Text preset={ TEXT_PRESET.paragraph }>
+      Free above 50 €, delivered in 2 to 3 working days.
+    </Text>
+  </PopoverContent>
+</Popover>
+```
+
+ Screen readers will announce the dialog by its name when the focus moves into it.
 
 ### Specify the Popover's content nature
 
@@ -15025,7 +15053,7 @@ This component extends all the native `<button>` attributes.
     Show popover
   </PopoverTrigger>
 
-  <PopoverContent>
+  <PopoverContent aria-label="Example popover">
     This is the popover content
   </PopoverContent>
 </Popover>
@@ -15041,7 +15069,7 @@ This component extends all the native `<button>` attributes.
     </Button>
   </PopoverTrigger>
 
-  <PopoverContent>
+  <PopoverContent aria-label="Example popover">
     This is the popover content
   </PopoverContent>
 </Popover>
@@ -15068,7 +15096,9 @@ This component extends all the native `<button>` attributes.
             <Icon aria-label="Settings" name={ ICON_NAME.cog } />
           </PopoverTrigger>
 
-          <PopoverContent withArrow>
+          <PopoverContent
+            aria-label="Example popover"
+            withArrow>
             This is the popover content
           </PopoverContent>
         </Popover>
@@ -15085,7 +15115,7 @@ This component extends all the native `<button>` attributes.
     Show popover that will take this width as reference
   </PopoverTrigger>
 
-  <PopoverContent>
+  <PopoverContent aria-label="Example popover">
     The popover content
   </PopoverContent>
 </Popover>
@@ -15099,7 +15129,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Top Left
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Top Left popover
     </PopoverContent>
   </Popover>
@@ -15108,7 +15140,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Top
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Top popover
     </PopoverContent>
   </Popover>
@@ -15117,7 +15151,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Top Right
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Top Right popover
     </PopoverContent>
   </Popover>
@@ -15126,7 +15162,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Middle Left
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Middle Left popover
     </PopoverContent>
   </Popover>
@@ -15137,7 +15175,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Middle Right
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Middle Right popover
     </PopoverContent>
   </Popover>
@@ -15146,7 +15186,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Bottom Left
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Bottom Left popover
     </PopoverContent>
   </Popover>
@@ -15155,7 +15197,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Bottom
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Bottom popover
     </PopoverContent>
   </Popover>
@@ -15164,7 +15208,9 @@ This component extends all the native `<button>` attributes.
     <PopoverTrigger>
       Bottom Right
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Bottom Right popover
     </PopoverContent>
   </Popover>
@@ -15182,7 +15228,9 @@ This component extends all the native `<button>` attributes.
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Back
     </PopoverContent>
   </Popover>
@@ -15192,7 +15240,9 @@ This component extends all the native `<button>` attributes.
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Front
     </PopoverContent>
   </Popover>
@@ -15209,7 +15259,9 @@ This component extends all the native `<button>` attributes.
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Front
     </PopoverContent>
   </Popover>
@@ -15221,11 +15273,36 @@ This component extends all the native `<button>` attributes.
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Back
     </PopoverContent>
   </Popover>
 </>
+```
+
+## Accessibility Aria Labelled By
+
+```tsx
+<Popover>
+  <PopoverTrigger>
+    Shipping details
+  </PopoverTrigger>
+
+  <PopoverContent aria-labelledby="popover-shipping-title">
+    <Text
+      as="span"
+      id="popover-shipping-title"
+      preset={ TEXT_PRESET.heading6 }>
+      Shipping
+    </Text>
+
+    <Text preset={ TEXT_PRESET.paragraph }>
+      Free above 50 €, delivered in 2 to 3 working days.
+    </Text>
+  </PopoverContent>
+</Popover>
 ```
 
 ## Accessibility With Menu

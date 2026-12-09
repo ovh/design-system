@@ -4,7 +4,7 @@ slug: popover
 category: component
 type: examples
 version: 20.0.0
-tokens: 1289
+tokens: 1559
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popover--examples.txt
 ---
 
@@ -18,7 +18,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     Show popover
   </PopoverTrigger>
 
-  <PopoverContent>
+  <PopoverContent aria-label="Example popover">
     This is the popover content
   </PopoverContent>
 </Popover>
@@ -34,7 +34,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     </Button>
   </PopoverTrigger>
 
-  <PopoverContent>
+  <PopoverContent aria-label="Example popover">
     This is the popover content
   </PopoverContent>
 </Popover>
@@ -61,7 +61,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
             <Icon aria-label="Settings" name={ ICON_NAME.cog } />
           </PopoverTrigger>
 
-          <PopoverContent withArrow>
+          <PopoverContent
+            aria-label="Example popover"
+            withArrow>
             This is the popover content
           </PopoverContent>
         </Popover>
@@ -78,7 +80,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     Show popover that will take this width as reference
   </PopoverTrigger>
 
-  <PopoverContent>
+  <PopoverContent aria-label="Example popover">
     The popover content
   </PopoverContent>
 </Popover>
@@ -92,7 +94,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Top Left
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Top Left popover
     </PopoverContent>
   </Popover>
@@ -101,7 +105,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Top
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Top popover
     </PopoverContent>
   </Popover>
@@ -110,7 +116,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Top Right
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Top Right popover
     </PopoverContent>
   </Popover>
@@ -119,7 +127,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Middle Left
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Middle Left popover
     </PopoverContent>
   </Popover>
@@ -130,7 +140,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Middle Right
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Middle Right popover
     </PopoverContent>
   </Popover>
@@ -139,7 +151,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Bottom Left
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Bottom Left popover
     </PopoverContent>
   </Popover>
@@ -148,7 +162,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Bottom
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Bottom popover
     </PopoverContent>
   </Popover>
@@ -157,7 +173,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
     <PopoverTrigger>
       Bottom Right
     </PopoverTrigger>
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Bottom Right popover
     </PopoverContent>
   </Popover>
@@ -175,7 +193,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Back
     </PopoverContent>
   </Popover>
@@ -185,7 +205,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Front
     </PopoverContent>
   </Popover>
@@ -202,7 +224,9 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Front
     </PopoverContent>
   </Popover>
@@ -214,11 +238,36 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popove
       <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
     </PopoverTrigger>
 
-    <PopoverContent withArrow>
+    <PopoverContent
+      aria-label="Example popover"
+      withArrow>
       Back
     </PopoverContent>
   </Popover>
 </>
+```
+
+## Accessibility Aria Labelled By
+
+```tsx
+<Popover>
+  <PopoverTrigger>
+    Shipping details
+  </PopoverTrigger>
+
+  <PopoverContent aria-labelledby="popover-shipping-title">
+    <Text
+      as="span"
+      id="popover-shipping-title"
+      preset={ TEXT_PRESET.heading6 }>
+      Shipping
+    </Text>
+
+    <Text preset={ TEXT_PRESET.paragraph }>
+      Free above 50 €, delivered in 2 to 3 working days.
+    </Text>
+  </PopoverContent>
+</Popover>
 ```
 
 ## Accessibility With Menu

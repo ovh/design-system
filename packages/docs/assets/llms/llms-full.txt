@@ -538,6 +538,7 @@ _**Avatar** is a visual representation of a user or entity, supporting multiple 
 - With Image
 - With Fallback
 - With Icon
+- Accessibility Role Img
 
 ## Documentation pages
 
@@ -609,7 +610,23 @@ The **Avatar** component is non-interactive and does not receive keyboard focus 
 
 When used inside interactive contexts (e.g. next to a user name link or inside a button), ensure the parent element provides the necessary accessible label.
 
-When the **Avatar** displays an image, the `alt` attribute is empty by default since the avatar is typically decorative. If the avatar conveys meaningful information, wrap it in an element with an appropriate `aria-label`.
+When the **Avatar** displays an image, the image always has an empty `alt`, since the avatar is typically decorative.
+
+Only name the **Avatar** when it stands alone. If the name is already displayed next to it, keep it decorative: naming it would make screen readers read the name twice.
+
+To name it, give the **Avatar** [role="img"](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/img_role) and an [aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label). This works the same with an image, the fallback icon or initials.
+ARIA does not allow `aria-label` on a plain `<div>`, so without the role most screen readers do not announce it.
+
+```tsx
+<Avatar
+  aria-label="Jane Doe"
+  role="img"
+  src="https://images.crunchbase.com/image/upload/c_pad,h_160,w_160,f_auto,b_white,q_auto:eco,dpr_1/fhi0pe8wd87fvujy9yk8" />
+```
+
+ Screen readers will announce the avatar as an image named by its label.
+
+Initials are read even when the **Avatar** is decorative (`JD` is read as "J D"). Next to a displayed name, hide them with `aria-hidden="true"`.
 
 ## Avatar
 
@@ -672,6 +689,15 @@ This component extends all the native `<div>` attributes.
 <Avatar>
   <Icon name={ ICON_NAME.sparkle } />
 </Avatar>
+```
+
+## Accessibility Role Img
+
+```tsx
+<Avatar
+  aria-label="Jane Doe"
+  role="img"
+  src="https://images.crunchbase.com/image/upload/c_pad,h_160,w_160,f_auto,b_white,q_auto:eco,dpr_1/fhi0pe8wd87fvujy9yk8" />
 ```
 
 ## Badge

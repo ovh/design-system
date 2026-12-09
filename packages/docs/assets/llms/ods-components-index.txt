@@ -12,10 +12,10 @@
 
 ## Avatar
 
-- [Overview](./react-components-avatar.txt) (~183 tokens)
-- [Documentation](./react-components-avatar--documentation.txt) (~745 tokens)
+- [Overview](./react-components-avatar.txt) (~189 tokens)
+- [Documentation](./react-components-avatar--documentation.txt) (~970 tokens)
 - [Technical Information](./react-components-avatar--technical-information.txt) (~178 tokens)
-- [Examples](./react-components-avatar--examples.txt) (~111 tokens)
+- [Examples](./react-components-avatar--examples.txt) (~163 tokens)
 
 ## Badge
 

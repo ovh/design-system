@@ -4,7 +4,7 @@ slug: data-table
 category: component
 type: technical-information
 version: 20.0.0
-tokens: 625
+tokens: 664
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-data-table--technical-information.txt
 ---
 
@@ -54,4 +54,7 @@ _No specific property._
 
 ### DATA_TABLE_I18N
 
+- `selectAllRows` = `dataTable.selection.selectAllRows`
+- `selectionColumn` = `dataTable.selection.column`
+- `selectRow` = `dataTable.selection.selectRow`
 - `sortableColumn` = `dataTable.column.sortable`

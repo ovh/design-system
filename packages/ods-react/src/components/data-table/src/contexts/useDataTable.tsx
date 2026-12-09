@@ -5,6 +5,7 @@ import { type Locale } from '../../../../utils/locales';
 import { DataTableCellCheckbox } from '../components/data-table-cell-checkbox/DataTableCellCheckbox';
 import { DataTableCellRadio } from '../components/data-table-cell-radio/DataTableCellRadio';
 import { DataTableHeaderCellCheckbox } from '../components/data-table-header-cell-checkbox/DataTableHeaderCellCheckbox';
+import { DataTableHeaderCellRadio } from '../components/data-table-header-cell-radio/DataTableHeaderCellRadio';
 import { type DATA_TABLE_I18N } from '../constants/data-table-i18n';
 
 type OnChangeFn<T> = (updaterOrValue: T | ((old: T) => T)) => void;
@@ -193,9 +194,9 @@ function DataTableProvider<T>({
       return [
         {
           cell: enableMultiRowSelection ? DataTableCellCheckbox : DataTableCellRadio,
+          header: enableMultiRowSelection ? DataTableHeaderCellCheckbox : DataTableHeaderCellRadio,
           id: selectColumnId,
           size: 30,
-          ...(enableMultiRowSelection ? { header: DataTableHeaderCellCheckbox } : {}),
         },
         ...columns,
       ];

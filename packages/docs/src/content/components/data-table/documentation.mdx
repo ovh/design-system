@@ -328,3 +328,10 @@ The description follows the `locale` prop. To reword it, use the `i18n` prop:
 
 <Icon name="circle-check"
       style={{ color: 'var(--ods-semantic-color-content-success)' }} /> Screen readers will announce the header button with its description, and the sort direction of the sorted column.
+
+<Heading label="Row selection" level={ 3 } />
+
+When row selection is enabled, each row checkbox or radio is named "Select row" by default, and the header checkbox "Select all rows".
+With single selection, the header of the selection column is named "Selection".
+
+These names follow the `locale` prop and can be reworded with the `i18n` prop, using `DATA_TABLE_I18N.selectRow`, `DATA_TABLE_I18N.selectAllRows` and `DATA_TABLE_I18N.selectionColumn`.

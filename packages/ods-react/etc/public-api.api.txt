@@ -1438,6 +1438,14 @@ declare const DataTableHeaderCellCheckbox: {
 };
 export { DataTableHeaderCellCheckbox, type DataTableHeaderCellCheckboxProp, };
 
+// ==================== components/data-table/src/components/data-table-header-cell-radio/DataTableHeaderCellRadio.d.ts ====================
+import { JSX } from 'react';
+declare const DataTableHeaderCellRadio: {
+    (): JSX.Element;
+    displayName: string;
+};
+export { DataTableHeaderCellRadio, };
+
 // ==================== components/data-table/src/components/data-table-header-cell/DataTableHeaderCell.d.ts ====================
 import { Header } from '@tanstack/react-table';
 import { ComponentPropsWithRef, JSX } from 'react';
@@ -1486,9 +1494,42 @@ export { DataTable, type DataTableProp, };
 
 // ==================== components/data-table/src/constants/data-table-i18n.d.ts ====================
 declare enum DATA_TABLE_I18N {
+    selectAllRows = "dataTable.selection.selectAllRows",
+    selectRow = "dataTable.selection.selectRow",
+    selectionColumn = "dataTable.selection.column",
     sortableColumn = "dataTable.column.sortable"
 }
 declare const TRANSLATION: {
+    "dataTable.selection.selectAllRows": {
+        de: string;
+        en: string;
+        es: string;
+        fr: string;
+        it: string;
+        nl: string;
+        pl: string;
+        pt: string;
+    };
+    "dataTable.selection.selectRow": {
+        de: string;
+        en: string;
+        es: string;
+        fr: string;
+        it: string;
+        nl: string;
+        pl: string;
+        pt: string;
+    };
+    "dataTable.selection.column": {
+        de: string;
+        en: string;
+        es: string;
+        fr: string;
+        it: string;
+        nl: string;
+        pl: string;
+        pt: string;
+    };
     "dataTable.column.sortable": {
         de: string;
         en: string;

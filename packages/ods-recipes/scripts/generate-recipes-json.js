@@ -221,8 +221,9 @@ async function main() {
 }
 
 // Only generate when run as a script, so that the tests can import the functions.
-// The real path of both, as Node resolves the symlinks of the module URL but not of argv.
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// The real path of both, as Node resolves the symlinks of the module URL but not of argv. A runner may
+// pass an argv[1] that is not a file: importing the module must not fail then.
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main();
 }
 

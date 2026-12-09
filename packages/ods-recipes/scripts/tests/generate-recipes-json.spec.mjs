@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { getComponentData } from '../generate-recipes-json.js';
@@ -146,5 +147,14 @@ describe('getComponentData', () => {
       getComponentData(fixture('plain'), metadata('plain', undefined, { a: {} })),
       /"plain".*"a"/,
     );
+  });
+});
+
+describe('the script guard', () => {
+  it('lets the module be imported when argv[1] is not a file', () => {
+    const script = fileURLToPath(new URL('../generate-recipes-json.js', import.meta.url));
+    const output = execFileSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(script)}); console.log('imported');`, '/no/such/runner.js'], { encoding: 'utf8' });
+
+    assert.equal(output.trim(), 'imported');
   });
 });

@@ -4,6 +4,7 @@ import { BUTTON_EMPHASIS, BUTTON_STATUS, Button } from '../../../../ods-react/sr
 import { Divider } from '../../../../ods-react/src/components/divider/src';
 import { ICON_NAME, Icon } from '../../../../ods-react/src/components/icon/src';
 import { POPOVER_POSITION, Popover, type PopoverProp, PopoverContent, PopoverTrigger } from '../../../../ods-react/src/components/popover/src';
+import { TEXT_PRESET, Text } from '../../../../ods-react/src/components/text/src';
 import { excludeFromDemoControls } from '../../support/controls';
 import { staticSourceRenderConfig } from '../../support/source';
 
@@ -51,7 +52,7 @@ export const Default: Story = {
         Show popover
       </PopoverTrigger>
 
-      <PopoverContent>
+      <PopoverContent aria-label="Example popover">
         This is the popover content
       </PopoverContent>
     </Popover>
@@ -71,7 +72,7 @@ export const CustomTrigger: Story = {
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent>
+      <PopoverContent aria-label="Example popover">
         This is the popover content
       </PopoverContent>
     </Popover>
@@ -108,7 +109,9 @@ import { useState } from 'react';`,
             <Icon aria-label="Settings" name={ ICON_NAME.cog } />
           </PopoverTrigger>
 
-          <PopoverContent withArrow>
+          <PopoverContent
+            aria-label="Example popover"
+            withArrow>
             This is the popover content
           </PopoverContent>
         </Popover>
@@ -128,7 +131,7 @@ export const SameWidth: Story = {
         Show popover that will take this width as reference
       </PopoverTrigger>
 
-      <PopoverContent>
+      <PopoverContent aria-label="Example popover">
         The popover content
       </PopoverContent>
     </Popover>
@@ -148,7 +151,7 @@ export const Overview: Story = {
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent>
+      <PopoverContent aria-label="Example popover">
         This is the popover content
       </PopoverContent>
     </Popover>
@@ -177,7 +180,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Top Left
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Top Left popover
         </PopoverContent>
       </Popover>
@@ -186,7 +191,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Top
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Top popover
         </PopoverContent>
       </Popover>
@@ -195,7 +202,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Top Right
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Top Right popover
         </PopoverContent>
       </Popover>
@@ -204,7 +213,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Middle Left
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Middle Left popover
         </PopoverContent>
       </Popover>
@@ -215,7 +226,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Middle Right
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Middle Right popover
         </PopoverContent>
       </Popover>
@@ -224,7 +237,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Bottom Left
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Bottom Left popover
         </PopoverContent>
       </Popover>
@@ -233,7 +248,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Bottom
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Bottom popover
         </PopoverContent>
       </Popover>
@@ -242,7 +259,9 @@ export const Grid: StoryObj = {
         <PopoverTrigger>
           Bottom Right
         </PopoverTrigger>
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Bottom Right popover
         </PopoverContent>
       </Popover>
@@ -264,7 +283,9 @@ export const ZIndex: Story = {
           <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
         </PopoverTrigger>
 
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Back
         </PopoverContent>
       </Popover>
@@ -274,7 +295,9 @@ export const ZIndex: Story = {
           <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
         </PopoverTrigger>
 
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Front
         </PopoverContent>
       </Popover>
@@ -291,7 +314,9 @@ export const ZIndex: Story = {
           <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
         </PopoverTrigger>
 
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Front
         </PopoverContent>
       </Popover>
@@ -303,7 +328,9 @@ export const ZIndex: Story = {
           <Icon aria-label="More information" name={ ICON_NAME.circleInfo } style={{ fontSize: '24px' }} />
         </PopoverTrigger>
 
-        <PopoverContent withArrow>
+        <PopoverContent
+          aria-label="Example popover"
+          withArrow>
           Back
         </PopoverContent>
       </Popover>
@@ -332,6 +359,33 @@ export const ThemeGenerator: Story = {
         <PopoverContent createPortal={ false } withArrow>This is the popover content</PopoverContent>
       </Popover>
     </div>
+  ),
+};
+
+export const AccessibilityAriaLabelledBy: Story = {
+  globals: {
+    imports: `import { TEXT_PRESET, Popover, PopoverContent, PopoverTrigger, Text } from '@ovhcloud/ods-react';`,
+  },
+  tags: ['!dev'],
+  render: ({}) => (
+    <Popover>
+      <PopoverTrigger>
+        Shipping details
+      </PopoverTrigger>
+
+      <PopoverContent aria-labelledby="popover-shipping-title">
+        <Text
+          as="span"
+          id="popover-shipping-title"
+          preset={ TEXT_PRESET.heading6 }>
+          Shipping
+        </Text>
+
+        <Text preset={ TEXT_PRESET.paragraph }>
+          Free above 50 €, delivered in 2 to 3 working days.
+        </Text>
+      </PopoverContent>
+    </Popover>
   ),
 };
 

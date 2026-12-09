@@ -4,7 +4,7 @@ slug: popover
 category: component
 type: documentation
 version: 20.0.0
-tokens: 1476
+tokens: 1666
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popover--documentation.txt
 ---
 
@@ -96,7 +96,34 @@ Pressing `Tab` moves focus forward through the focusable elements inside the **P
 Pressing `Shift` + `Tab` moves focus backward within the **Popover**.
 
 ## Accessibility
-To ensure proper accessibility, **Popover** component must specify its content nature using appropriate ARIA attributes.
+To ensure proper accessibility, the **Popover** content must have a name, and the **Popover Trigger** must specify the nature of the content using appropriate ARIA attributes.
+
+### Always name the Popover content
+
+The **Popover Content** is a dialog: give it a name, with `aria-labelledby` pointing to its title, or with `aria-label` when it has none, as in the menu example below.
+
+```tsx
+<Popover>
+  <PopoverTrigger>
+    Shipping details
+  </PopoverTrigger>
+
+  <PopoverContent aria-labelledby="popover-shipping-title">
+    <Text
+      as="span"
+      id="popover-shipping-title"
+      preset={ TEXT_PRESET.heading6 }>
+      Shipping
+    </Text>
+
+    <Text preset={ TEXT_PRESET.paragraph }>
+      Free above 50 €, delivered in 2 to 3 working days.
+    </Text>
+  </PopoverContent>
+</Popover>
+```
+
+ Screen readers will announce the dialog by its name when the focus moves into it.
 
 ### Specify the Popover's content nature
 

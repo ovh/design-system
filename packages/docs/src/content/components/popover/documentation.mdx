@@ -87,7 +87,16 @@ Pressing <Kbd>Tab</Kbd> moves focus forward through the focusable elements insid
 Pressing <Kbd>Shift</Kbd> + <Kbd>Tab</Kbd> moves focus backward within the **Popover**.
 
 <Heading label="Accessibility" level={ 2 } />
-To ensure proper accessibility, **Popover** component must specify its content nature using appropriate ARIA attributes.
+To ensure proper accessibility, the **Popover** content must have a name, and the **Popover Trigger** must specify the nature of the content using appropriate ARIA attributes.
+
+<Heading label="Always name the Popover content" level={ 3 } />
+
+The **Popover Content** is a dialog: give it a name, with `aria-labelledby` pointing to its title, or with `aria-label` when it has none, as in the menu example below.
+
+<Canvas story="AccessibilityAriaLabelledBy" />
+
+<Icon name="circle-check"
+      style={{ color: 'var(--ods-semantic-color-content-success)' }} /> Screen readers will announce the dialog by its name when the focus moves into it.
 
 <Heading label="Specify the Popover's content nature" level={ 3 } />
 

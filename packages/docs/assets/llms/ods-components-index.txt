@@ -111,7 +111,7 @@
 ## Divider
 
 - [Overview](./react-components-divider.txt) (~179 tokens)
-- [Documentation](./react-components-divider--documentation.txt) (~720 tokens)
+- [Documentation](./react-components-divider--documentation.txt) (~765 tokens)
 - [Technical Information](./react-components-divider--technical-information.txt) (~171 tokens)
 - [Examples](./react-components-divider--examples.txt) (~230 tokens)
 

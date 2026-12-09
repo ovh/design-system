@@ -7416,7 +7416,7 @@ slug: divider
 category: component
 type: documentation
 version: 20.0.0
-tokens: 720
+tokens: 765
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-divider--documentation.txt
 ---
 
@@ -7488,11 +7488,15 @@ The **Divider** uses the theme split color. If you need another color, for examp
 
 ## Navigation
 
-The **Divider** component is purely visual and does not receive keyboard focus. It serves as a separator between content sections and does not impact keyboard navigation.
+The **Divider** does not receive keyboard focus. It serves as a separator between content sections and does not impact keyboard navigation.
 
 ## Accessibility
 
 The **Divider** provides a clear visual separation between content sections which can help users with visual impairments to better understand the layout and structure of the page.
+
+Screen readers announce the **Divider** as a separator, and a vertical **Divider** with its orientation.
+
+When the **Divider** is only decorative, hide it from assistive technologies with `aria-hidden="true"`.
 
 ---
 title: "Divider"

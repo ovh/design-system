@@ -26,8 +26,12 @@ const Divider: FC<DividerProp> = forwardRef(({
   spacing = DIVIDER_SPACING._2,
   ...props
 }, ref): JSX.Element => {
+  // aria-orientation is not allowed once the separator role is removed.
+  const isPresentational = props.role === 'none' || props.role === 'presentation';
+
   return (
     <hr
+      aria-orientation={ orientation === DIVIDER_ORIENTATION.vertical && !isPresentational ? 'vertical' : undefined }
       className={ classNames(
         style['divider'],
         style[`divider--${orientation}`],

@@ -5740,7 +5740,7 @@ slug: ovhcloud-design-system-upgrade-migration-19-x-to-20-x
 category: generic
 type: overview
 version: 20.0.0
-tokens: 21384
+tokens: 21429
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-upgrade-migration-19-x-to-20-x.txt
 ---
 
@@ -6913,13 +6913,16 @@ import { MODAL_COLOR, Modal, ModalBody, ModalContent } from '@ovhcloud/ods-react
 </Modal>
 ```
 
-**after**
+**after**, where the dialog also gets the name and description an `alertdialog` needs:
 ```tsx
 import { Modal, ModalBody, ModalContent } from '@ovhcloud/ods-react';
 
 <Modal>
-  <ModalContent role="alertdialog">
-    <ModalBody>Are you sure you want to delete this item?</ModalBody>
+  <ModalContent
+    aria-describedby="delete-item-message"
+    aria-label="Delete item"
+    role="alertdialog">
+    <ModalBody id="delete-item-message">Are you sure you want to delete this item?</ModalBody>
   </ModalContent>
 </Modal>
 ```

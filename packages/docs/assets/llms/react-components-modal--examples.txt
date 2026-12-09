@@ -4,7 +4,7 @@ slug: modal
 category: component
 type: examples
 version: 20.0.0
-tokens: 1230
+tokens: 1249
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-modal--examples.txt
 ---
 
@@ -153,7 +153,10 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-modal-
     </Button>
   </ModalTrigger>
 
-  <ModalContent role="alertdialog">
+  <ModalContent
+    aria-describedby="modal-content"
+    aria-labelledby="modal-title"
+    role="alertdialog">
     <ModalHeader><span id="modal-title">Delete item</span></ModalHeader>
     <ModalBody>
       <p id="modal-content">

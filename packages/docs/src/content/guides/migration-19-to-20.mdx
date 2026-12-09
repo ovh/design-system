@@ -1167,13 +1167,16 @@ import { MODAL_COLOR, Modal, ModalBody, ModalContent } from '@ovhcloud/ods-react
 </Modal>
 ```
 
-**after**
+**after**, where the dialog also gets the name and description an `alertdialog` needs:
 ```tsx
 import { Modal, ModalBody, ModalContent } from '@ovhcloud/ods-react';
 
 <Modal>
-  <ModalContent role="alertdialog">
-    <ModalBody>Are you sure you want to delete this item?</ModalBody>
+  <ModalContent
+    aria-describedby="delete-item-message"
+    aria-label="Delete item"
+    role="alertdialog">
+    <ModalBody id="delete-item-message">Are you sure you want to delete this item?</ModalBody>
   </ModalContent>
 </Modal>
 ```

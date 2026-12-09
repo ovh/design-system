@@ -261,7 +261,10 @@ export const AccessibilityActions: Story = {
         </Button>
       </ModalTrigger>
 
-      <ModalContent role="alertdialog">
+      <ModalContent
+        aria-describedby="modal-content"
+        aria-labelledby="modal-title"
+        role="alertdialog">
         <ModalHeader><span id="modal-title">Delete item</span></ModalHeader>
         <ModalBody>
           <p id="modal-content">

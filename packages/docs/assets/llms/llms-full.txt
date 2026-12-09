@@ -12704,7 +12704,10 @@ For **Modals** that require user decisions (e.g., confirmation dialogs), place t
     </Button>
   </ModalTrigger>
 
-  <ModalContent role="alertdialog">
+  <ModalContent
+    aria-describedby="modal-content"
+    aria-labelledby="modal-title"
+    role="alertdialog">
     <ModalHeader><span id="modal-title">Delete item</span></ModalHeader>
     <ModalBody>
       <p id="modal-content">
@@ -12945,7 +12948,10 @@ This component extends all the native `<button>` attributes.
     </Button>
   </ModalTrigger>
 
-  <ModalContent role="alertdialog">
+  <ModalContent
+    aria-describedby="modal-content"
+    aria-labelledby="modal-title"
+    role="alertdialog">
     <ModalHeader><span id="modal-title">Delete item</span></ModalHeader>
     <ModalBody>
       <p id="modal-content">
@@ -29595,13 +29601,16 @@ import { MODAL_COLOR, Modal, ModalBody, ModalContent } from '@ovhcloud/ods-react
 </Modal>
 ```
 
-**after**
+**after**, where the dialog also gets the name and description an `alertdialog` needs:
 ```tsx
 import { Modal, ModalBody, ModalContent } from '@ovhcloud/ods-react';
 
 <Modal>
-  <ModalContent role="alertdialog">
-    <ModalBody>Are you sure you want to delete this item?</ModalBody>
+  <ModalContent
+    aria-describedby="delete-item-message"
+    aria-label="Delete item"
+    role="alertdialog">
+    <ModalBody id="delete-item-message">Are you sure you want to delete this item?</ModalBody>
   </ModalContent>
 </Modal>
 ```

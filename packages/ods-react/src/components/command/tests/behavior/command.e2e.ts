@@ -46,6 +46,17 @@ async function nextFrame(page: Page): Promise<void> {
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
 }
 
+// Waits until the highlight is on the option at this index: each key press or hover is handled
+// asynchronously, so a press sent before the previous one is applied would start from a stale option.
+async function waitForHighlightedIndex(page: Page, index: number): Promise<void> {
+  await page.waitForFunction(
+    (idx) => Array.from(document.querySelectorAll('[data-ods="command-option"]'))
+      .findIndex((el) => el.getAttribute('aria-selected') === 'true') === idx,
+    {},
+    index,
+  );
+}
+
 async function getSelectedValue(page: Page): Promise<string> {
   return page.$eval('[data-testid="selected-value"]', (el) => el.textContent || '');
 }
@@ -397,8 +408,11 @@ describe('Command behaviour', () => {
 
       // The pointer stays still on the partly visible option from here on.
       await page.mouse.move(x, y);
+      await waitForHighlightedIndex(page, index);
       await page.keyboard.press('ArrowUp');
+      await waitForHighlightedIndex(page, index - 1);
       await page.keyboard.press('ArrowDown');
+      await waitForHighlightedIndex(page, index);
       await nextFrame(page);
 
       expect(await getHighlightedIndex(page)).toBe(index);

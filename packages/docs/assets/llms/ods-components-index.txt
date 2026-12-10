@@ -41,7 +41,7 @@
 ## Button Group
 
 - [Overview](./react-components-button-group.txt) (~276 tokens)
-- [Documentation](./react-components-button-group--documentation.txt) (~745 tokens)
+- [Documentation](./react-components-button-group--documentation.txt) (~1041 tokens)
 - [Technical Information](./react-components-button-group--technical-information.txt) (~327 tokens)
 - [Examples](./react-components-button-group--examples.txt) (~735 tokens)
 

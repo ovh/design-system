@@ -23,6 +23,8 @@ const ButtonGroup: FC<ButtonGroupProp> = forwardRef(({
         className={ classNames(style['button-group'], className) }
         data-ods="button-group"
         defaultValue={ defaultValue }
+        // Without multiple, the items are radios, and a radio cannot be unchecked (multiple ignores it).
+        deselectable={ false }
         disabled={ disabled }
         multiple={ multiple }
         onValueChange={ onValueChange }

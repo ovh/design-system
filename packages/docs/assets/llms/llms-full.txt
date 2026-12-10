@@ -2252,6 +2252,8 @@ Only one button in the group can be selected at a time.
 
 Selecting a new button automatically deselects the previously selected one.
 
+The selected button cannot be deselected: pressing it again keeps it selected.
+
 ### Multiple Selection
 
 Several buttons can be selected simultaneously.
@@ -2260,7 +2262,9 @@ Each button toggles independently between selected and unselected states.
 
 ### Unselected State
 
-It may be allowed that no button is selected at all, when the user can clear all selections (e.g., "No filter applied").
+No button is selected until the user picks one, unless a default value is set.
+
+Only a multiple selection lets the user go back to no button selected at all (e.g., "No filter applied").
 
 ## Navigation
 
@@ -2286,13 +2290,41 @@ Pressing `Home` (or `fn` + `Arrow Left`) moves focus to the first button.
 
 Pressing `End` (or `fn` + `Arrow Right`) moves focus to the last button.
 
-Pressing `Space` or `Enter` activates or deactivates the focused button, updating the selection immediately.
+The arrow keys only move the focus: they do not change the selection.
+
+Pressing `Space` or `Enter` selects the focused button, or toggles it with a multiple selection, updating the selection immediately.
 
 ## Accessibility
 
-The **Button Group** component handles by itself the accessibility requirements regarding the control grouping.
+### Roles
 
-Though you need to ensure that each of your items follows the
+The roles depend on the `multiple` prop:
+
+- With a single selection, the group is a `radiogroup` and each button a `radio`, whose state is given by `aria-checked`.
+- With a multiple selection, the group is a `group` and each button a toggle button, whose state is given by `aria-pressed`.
+
+```tsx
+<ButtonGroup> --> role='radiogroup'
+  <ButtonGroupItem /> --> role='radio' aria-checked
+</ButtonGroup>
+
+<ButtonGroup multiple> --> role='group'
+  <ButtonGroupItem /> --> aria-pressed
+</ButtonGroup>
+```
+
+### Keyboard with a single selection
+
+Screen readers announce a single selection **Button Group** as a radio group, though it does not move like one.
+In a native radio group, `Tab` lands on the checked radio and the arrow keys check the radio they move to.
+In a **Button Group**, `Tab` lands on the first button and the arrow keys only move the focus:
+`Space` or `Enter` selects the focused button.
+
+### Labelling
+
+Give the group an accessible name with `aria-label` or `aria-labelledby`, so that screen readers announce what the choice is about.
+
+You also need to ensure that each of your items follows the
 [Button Accessibility Best Practices](https://ovh.github.io/design-system/v20.0.0/components/button).
 
 ## Button Group

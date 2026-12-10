@@ -1,4 +1,4 @@
-import { MESSAGE_EMPHASES, MESSAGE_STATUS, MESSAGE_STATUSES, Message, MessageBody, MessageIcon, type MessageEmphasis, type MessageStatus } from '../../src';
+import { MESSAGE_EMPHASES, MESSAGE_STATUSES, Message, MessageBody, type MessageEmphasis, MessageIcon, type MessageStatus } from '../../src';
 
 export default {
   component: Message,
@@ -27,7 +27,7 @@ export const statuses = () => (
 );
 
 export const emphases = () => (
-  <div style={{ display: 'flex', flexFlow: 'column', gap: '8px', alignItems: 'flex-start' }}>
+  <div style={{ alignItems: 'flex-start', display: 'flex', flexFlow: 'column', gap: '8px' }}>
     {
       MESSAGE_STATUSES.map((status) => (
         <div

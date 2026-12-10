@@ -32,8 +32,15 @@ describe('Tooltip accessibility', () => {
     it.each([
       'description',
       'description-with-content-id',
-    ])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+    ])('should have no violation on the %s story', async(story) => {
       await openByKeyboard(story);
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+
+    it('should have no violation on the icon-trigger story', async() => {
+      await gotoStory(page, 'accessibility/icon-trigger');
+      await page.waitForSelector('[data-ods="tooltip-content"]', { visible: true });
 
       expect(await getA11yViolations(page)).toEqual([]);
     });

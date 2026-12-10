@@ -89,6 +89,9 @@ src/
   controller/ (if needed)
     <...>.tsx
 tests/
+  accessibility/
+    <component-name>.e2e.ts
+    <component>.stories.tsx
   behavior/ (if needed)
     <component-name>.e2e.ts
     <component>.stories.tsx
@@ -136,6 +139,12 @@ pnpm test:spec
 ### E2e tests
 
 Ensure all rendering/behaviour changes added to the component are covered by e2e tests.
+
+The `accessibility` stories render the component the way its documentation recommends, labels included,
+and the `accessibility` e2e suite runs [axe](https://github.com/dequelabs/axe-core) on each of them with `getA11yViolations`,
+so that a new violation fails the CI. Add a story there when a change brings a new role, state or overlay,
+and assert in the same suite what axe cannot check (keyboard, focus, `aria-*` values).
+Until it is fixed, a known defect goes in the `knownIssues` option, for the one rule it breaks, with a comment.
 
 When you're done, ensure that your tests still pass by running:
 ```shell

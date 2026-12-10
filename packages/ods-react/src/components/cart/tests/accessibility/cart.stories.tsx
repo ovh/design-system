@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Cart, CartProductGroup, CartProductGroupItem, CartTotal } from '../../src';
+import { ICON_NAME, Icon } from '../../../icon/src';
+import { VisuallyHidden } from '../../../visually-hidden/src';
+import { Cart, CartAction, CartEmpty, CartExtraContent, CartProductGroup, CartProductGroupItem, CartTotal } from '../../src';
 
 export default {
   component: Cart,
@@ -31,6 +33,74 @@ export const AnnouncedTotal = () => {
     </Cart>
   );
 };
+
+export const Empty = () => (
+  <Cart>
+    <CartEmpty>
+      Your cart is empty
+    </CartEmpty>
+
+    <CartAction>
+      Continue my order <Icon name={ ICON_NAME.arrowRight } />
+    </CartAction>
+  </Cart>
+);
+
+export const Full = () => (
+  <>
+    <Cart>
+      <CartProductGroup
+        details="Domain"
+        label="ods.fr"
+        onRemove={ () => {} }
+        open
+        price="32.38 €">
+        <CartProductGroupItem
+          details="Duration"
+          label="2 years"
+          onRemove={ () => {} }
+          price="32.38 €" />
+
+        <CartProductGroupItem
+          details="DNSSEC"
+          label="Secure DNS"
+          onRemove={ () => {} }
+          price="Included"
+          quantity={ 1 } />
+      </CartProductGroup>
+
+      <CartProductGroup
+        details="Domain"
+        label="ods-doc.fr"
+        onRemove={ () => {} }
+        price="12.70 €">
+        <CartProductGroupItem
+          details="Duration"
+          label="2 years"
+          onRemove={ () => {} }
+          price="12.70 €" />
+      </CartProductGroup>
+
+      <CartExtraContent>
+        23% VAT / 2 years: 10.36 €
+      </CartExtraContent>
+
+      <CartTotal
+        label="Total"
+        price="45.08 €"
+        priceDetails="ex. VAT / year"
+        totalDetails="2 products" />
+
+      <CartAction>
+        Continue my order <Icon name={ ICON_NAME.arrowRight } />
+      </CartAction>
+    </Cart>
+
+    <VisuallyHidden role="status">
+      Secure DNS added to your cart.
+    </VisuallyHidden>
+  </>
+);
 
 export const RemoveButtons = () => (
   <Cart locale="fr">

@@ -1,3 +1,4 @@
+import { ICON_NAME, Icon } from '../../../icon/src';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../src';
 
 export default {
@@ -57,4 +58,22 @@ export const Names = () => (
       </BreadcrumbItem>
     </Breadcrumb>
   </>
+);
+
+export const WithIconLink = () => (
+  <Breadcrumb aria-label="Breadcrumb">
+    <BreadcrumbItem>
+      <BreadcrumbLink aria-label="Home" href="#">
+        <Icon name={ ICON_NAME.home } />
+      </BreadcrumbLink>
+    </BreadcrumbItem>
+
+    <BreadcrumbItem>
+      <BreadcrumbLink href="#">Category</BreadcrumbLink>
+    </BreadcrumbItem>
+
+    <BreadcrumbItem>
+      <BreadcrumbLink href="#">Current page</BreadcrumbLink>
+    </BreadcrumbItem>
+  </Breadcrumb>
 );

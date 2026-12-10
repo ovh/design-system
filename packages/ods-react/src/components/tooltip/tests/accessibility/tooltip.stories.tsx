@@ -1,3 +1,4 @@
+import { ICON_NAME, Icon } from '../../../icon/src';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../src';
 
 export default {
@@ -5,7 +6,7 @@ export default {
   title: 'Tests accessibility',
 };
 
-export const description = () => (
+export const Description = () => (
   <Tooltip>
     <TooltipTrigger>
       Shipping
@@ -17,7 +18,7 @@ export const description = () => (
   </Tooltip>
 );
 
-export const descriptionWithContentId = () => (
+export const DescriptionWithContentId = () => (
   <Tooltip>
     <TooltipTrigger>
       Shipping
@@ -29,4 +30,22 @@ export const descriptionWithContentId = () => (
       Free above 50 €
     </TooltipContent>
   </Tooltip>
+);
+
+export const IconTrigger = () => (
+  <div style={{ paddingTop: '100px' }}>
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Icon
+          aria-label="Shipping"
+          name={ ICON_NAME.circleInfo }
+          role="img"
+          style={{ fontSize: '24px' }} />
+      </TooltipTrigger>
+
+      <TooltipContent>
+        Free above 50 €
+      </TooltipContent>
+    </Tooltip>
+  </div>
 );

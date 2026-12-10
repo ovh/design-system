@@ -35,8 +35,16 @@ describe('TreeView accessibility', () => {
   });
 
   describe('axe', () => {
-    it.each(['aria-invalid', 'aria-label', 'in-form-field'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+    it.each([
+      'aria-invalid',
+      'aria-label',
+      'disabled',
+      'disabled-items',
+      'in-form-field',
+      'multiple',
+    ])('should have no violation on the %s story', async(story) => {
       await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="tree-view"]');
 
       expect(await getA11yViolations(page)).toEqual([]);
     });

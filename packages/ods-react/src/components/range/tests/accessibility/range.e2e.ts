@@ -15,7 +15,14 @@ describe('Range accessibility', () => {
   });
 
   describe('axe', () => {
-    it.each(['disabled', 'disabled-with-ticks', 'enabled'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+    it.each([
+      'disabled',
+      'disabled-with-ticks',
+      'dual-with-sub-label',
+      'enabled',
+      'invalid',
+      'ticks-labels',
+    ])('should have no violation on the %s story', async(story) => {
       await gotoStory(page, `accessibility/${story}`);
       await page.waitForSelector('[data-ods="range"]');
 

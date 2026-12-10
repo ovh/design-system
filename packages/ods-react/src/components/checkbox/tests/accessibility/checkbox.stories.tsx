@@ -6,6 +6,13 @@ export default {
   title: 'Tests accessibility',
 };
 
+export const Disabled = () => (
+  <Checkbox disabled>
+    <CheckboxControl />
+    <CheckboxLabel>I agree</CheckboxLabel>
+  </Checkbox>
+);
+
 export const GroupInFormField = () => (
   <FormField data-testid="form-field">
     <FormFieldLabel>Notifications</FormFieldLabel>
@@ -42,6 +49,13 @@ export const FormFieldsInGroup = () => (
   </CheckboxGroup>
 );
 
+export const Invalid = () => (
+  <Checkbox invalid>
+    <CheckboxControl />
+    <CheckboxLabel>I agree</CheckboxLabel>
+  </Checkbox>
+);
+
 export const SingleInFormField = () => (
   <FormField>
     <FormFieldLabel>Terms</FormFieldLabel>
@@ -51,4 +65,23 @@ export const SingleInFormField = () => (
       <CheckboxLabel>I agree</CheckboxLabel>
     </Checkbox>
   </FormField>
+);
+
+export const States = () => (
+  <>
+    <Checkbox checked={ false }>
+      <CheckboxControl />
+      <CheckboxLabel>Unchecked</CheckboxLabel>
+    </Checkbox>
+
+    <Checkbox checked={ true }>
+      <CheckboxControl />
+      <CheckboxLabel>Checked</CheckboxLabel>
+    </Checkbox>
+
+    <Checkbox checked="indeterminate">
+      <CheckboxControl />
+      <CheckboxLabel>Indeterminate</CheckboxLabel>
+    </Checkbox>
+  </>
 );

@@ -1,4 +1,5 @@
-import { DATA_TABLE_I18N, DataTable, DataTableBody, type DataTableColumnDef, DataTableHead } from '../../src';
+import { useState } from 'react';
+import { DATA_TABLE_I18N, DataTable, DataTableBody, type DataTableColumnDef, DataTableEmpty, DataTableHead, type DataTableSortingState } from '../../src';
 
 export default {
   component: DataTable,
@@ -22,7 +23,49 @@ const columns: DataTableColumnDef<Person>[] = [
   { accessorKey: 'role', header: 'Role', id: 'role' },
 ];
 
-export const multipleSelection = () => (
+export const Default = () => (
+  <DataTable
+    columns={ columns }
+    data={ data }
+    locale="en">
+    <caption>Team members</caption>
+
+    <DataTableHead />
+
+    <DataTableBody />
+  </DataTable>
+);
+
+export const Empty = () => (
+  <DataTable
+    columns={ columns }
+    data={ [] }
+    locale="en">
+    <caption>Team members</caption>
+
+    <DataTableHead />
+
+    <DataTableBody />
+
+    <DataTableEmpty>No member yet</DataTableEmpty>
+  </DataTable>
+);
+
+export const Loading = () => (
+  <DataTable
+    columns={ columns }
+    data={ data }
+    loading
+    locale="en">
+    <caption>Team members</caption>
+
+    <DataTableHead />
+
+    <DataTableBody />
+  </DataTable>
+);
+
+export const MultipleSelection = () => (
   <DataTable
     columns={ columns }
     data={ data }
@@ -37,14 +80,14 @@ export const multipleSelection = () => (
   </DataTable>
 );
 
-export const multipleSelectionFrench = () => (
+export const MultipleSelectionFrench = () => (
   <DataTable
     columns={ columns }
     data={ data }
     enableRowSelection
     enableSorting={ false }
     locale="fr">
-    <caption>Membres de l'équipe</caption>
+    <caption>Membres de l’équipe</caption>
 
     <DataTableHead />
 
@@ -52,7 +95,7 @@ export const multipleSelectionFrench = () => (
   </DataTable>
 );
 
-export const singleSelection = () => (
+export const SingleSelection = () => (
   <DataTable
     columns={ columns }
     data={ data }
@@ -68,7 +111,7 @@ export const singleSelection = () => (
   </DataTable>
 );
 
-export const multipleSelectionCustomLabels = () => (
+export const MultipleSelectionCustomLabels = () => (
   <DataTable
     columns={ columns }
     data={ data }
@@ -86,7 +129,7 @@ export const multipleSelectionCustomLabels = () => (
   </DataTable>
 );
 
-export const singleSelectionCustomLabels = () => (
+export const SingleSelectionCustomLabels = () => (
   <DataTable
     columns={ columns }
     data={ data }
@@ -104,3 +147,22 @@ export const singleSelectionCustomLabels = () => (
     <DataTableBody />
   </DataTable>
 );
+
+export const Sorting = () => {
+  const [sorting, setSorting] = useState<DataTableSortingState>([{ desc: true, id: 'firstName' }]);
+
+  return (
+    <DataTable
+      columns={ columns.map((column) => column.id === 'role' ? { ...column, enableSorting: false } : column) }
+      data={ data }
+      locale="en"
+      onSortingChange={ setSorting }
+      state={{ sorting }}>
+      <caption>Team members</caption>
+
+      <DataTableHead />
+
+      <DataTableBody />
+    </DataTable>
+  );
+};

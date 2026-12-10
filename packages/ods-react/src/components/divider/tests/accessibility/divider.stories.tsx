@@ -5,11 +5,11 @@ export default {
   title: 'Tests accessibility',
 };
 
-export const horizontal = () => (
+export const Horizontal = () => (
   <Divider data-testid="horizontal" />
 );
 
-export const presentational = () => (
+export const Presentational = () => (
   <div style={{ display: 'flex', height: '40px' }}>
     <span>Before</span>
 
@@ -22,7 +22,7 @@ export const presentational = () => (
   </div>
 );
 
-export const vertical = () => (
+export const Vertical = () => (
   <div style={{ display: 'flex', height: '40px' }}>
     <span>Before</span>
 

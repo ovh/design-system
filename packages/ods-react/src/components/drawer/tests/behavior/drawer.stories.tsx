@@ -1,9 +1,9 @@
 import { EnvironmentProvider } from '@ark-ui/react/environment';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Modal, ModalBody, ModalContent } from '../../../modal/src';
 import { Select, SelectContent, SelectControl } from '../../../select/src';
-import { DRAWER_POSITION, Drawer, type DrawerProp, DrawerBody, DrawerContent, DrawerTrigger } from '../../src';
+import { DRAWER_POSITION, Drawer, DrawerBody, DrawerContent, type DrawerProp, DrawerTrigger } from '../../src';
 
 export default {
   component: Drawer,
@@ -45,6 +45,11 @@ const BackgroundButton = () => {
   );
 };
 
+// Neither Tab nor a click focuses it: pressing it leaves the focus where it was.
+const UnfocusableButton = (props: ComponentPropsWithoutRef<'button'>) => (
+  <button onMouseDown={ (event) => event.preventDefault() } tabIndex={ -1 } type="button" { ...props } />
+);
+
 const PageText = () => (
   <p data-testid="page-text">
     Some page text
@@ -62,21 +67,21 @@ const SelfRemovingButton = () => {
   ) : null;
 };
 
-export const backdrop = () => (
+export const Backdrop = () => (
   <TallPage>
     <BackgroundButton />
     <DrawerWithFocusables backdrop />
   </TallPage>
 );
 
-export const backdropNoInteractOutside = () => (
+export const BackdropNoInteractOutside = () => (
   <TallPage>
     <BackgroundButton />
     <DrawerWithFocusables backdrop closeOnInteractOutside={ false } />
   </TallPage>
 );
 
-export const backdropWithSelect = () => (
+export const BackdropWithSelect = () => (
   <TallPage>
     <DrawerWithFocusables backdrop>
       { /* Portaled on purpose, unlike the documented `createPortal={ false }` (see the docs
@@ -96,14 +101,14 @@ export const backdropWithSelect = () => (
   </TallPage>
 );
 
-export const noBackdrop = () => (
+export const NoBackdrop = () => (
   <TallPage>
     <BackgroundButton />
     <DrawerWithFocusables />
   </TallPage>
 );
 
-export const noBackdropCustomContentId = () => (
+export const NoBackdropCustomContentId = () => (
   <TallPage>
     <BackgroundButton />
     <DrawerWithFocusables contentId="custom-content-id" />
@@ -111,14 +116,14 @@ export const noBackdropCustomContentId = () => (
 );
 
 // Open by default: the opener is body, so the trigger must be found by its owner, whatever its id.
-export const noBackdropCustomTriggerId = () => (
+export const NoBackdropCustomTriggerId = () => (
   <TallPage>
     <DrawerWithFocusables defaultOpen triggerId="custom-trigger-id" />
   </TallPage>
 );
 
 // Open on mount: zag's machine has started before DrawerContent can give it its id.
-export const noBackdropOpenCustomContentId = () => (
+export const NoBackdropOpenCustomContentId = () => (
   <TallPage>
     <BackgroundButton />
     <DrawerWithFocusables contentId="custom-content-id" defaultOpen />
@@ -126,7 +131,7 @@ export const noBackdropOpenCustomContentId = () => (
 );
 
 // The content id changes while the drawer is open, e.g. derived from the item a details drawer shows.
-export const noBackdropChangingContentId = () => {
+export const NoBackdropChangingContentId = () => {
   const [item, setItem] = useState(1);
 
   return (
@@ -142,7 +147,7 @@ export const noBackdropChangingContentId = () => {
 };
 
 // A trigger without value next to valued ones, as a header button above one trigger per row.
-export const noBackdropValuedTriggers = () => (
+export const NoBackdropValuedTriggers = () => (
   <TallPage>
     <Drawer>
       <DrawerTrigger data-testid="trigger">
@@ -165,7 +170,7 @@ export const noBackdropValuedTriggers = () => (
 );
 
 // A form drawer whose Close button asks for a confirmation in a Modal: Discard closes both.
-export const noBackdropNestedModal = () => {
+export const NoBackdropNestedModal = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -220,9 +225,9 @@ const ShadowRootDrawer = ({ mode }: { mode: ShadowRootMode }) => {
       {
         shadowRoot && createPortal(
           <EnvironmentProvider value={ () => shadowRoot }>
-            <div data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
+            <UnfocusableButton data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
               Close by code
-            </div>
+            </UnfocusableButton>
 
             <DrawerWithFocusables onOpenChange={ ({ open }) => setIsOpen(open) } open={ isOpen }>
               <SelfRemovingButton />
@@ -235,25 +240,25 @@ const ShadowRootDrawer = ({ mode }: { mode: ShadowRootMode }) => {
   );
 };
 
-export const noBackdropInShadowRoot = () => (
+export const NoBackdropInShadowRoot = () => (
   <ShadowRootDrawer mode="open" />
 );
 
-export const noBackdropInClosedShadowRoot = () => (
+export const NoBackdropInClosedShadowRoot = () => (
   <ShadowRootDrawer mode="closed" />
 );
 
 // An iframe of the page, outside the drawer: a focus inside it fires no event in the page.
-export const noBackdropOutsideIframe = () => {
+export const NoBackdropOutsideIframe = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <TallPage>
       <iframe data-testid="outside-frame" srcDoc="<input data-testid='frame-input' />" title="Outside frame" />
 
-      <div data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
+      <UnfocusableButton data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
         Close by code
-      </div>
+      </UnfocusableButton>
 
       <DrawerWithFocusables onOpenChange={ ({ open }) => setIsOpen(open) } open={ isOpen } />
     </TallPage>
@@ -262,15 +267,15 @@ export const noBackdropOutsideIframe = () => {
 
 // A drawer without trigger, opened without moving the focus (the opener is body), whose Close
 // button asks for a confirmation in a Modal: Discard closes both, and nothing can take the focus.
-export const noBackdropNestedModalWithoutTrigger = () => {
+export const NoBackdropNestedModalWithoutTrigger = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <TallPage>
-      <div data-testid="external-no-focus" onClick={ () => setIsDrawerOpen(true) }>
+      <UnfocusableButton data-testid="external-no-focus" onClick={ () => setIsDrawerOpen(true) }>
         Open without focus
-      </div>
+      </UnfocusableButton>
 
       <Drawer onOpenChange={ ({ open }) => setIsDrawerOpen(open) } open={ isDrawerOpen }>
         <DrawerContent position={ DRAWER_POSITION.right }>
@@ -303,7 +308,7 @@ export const noBackdropNestedModalWithoutTrigger = () => {
 
 // A drawer opened from a trigger inside another drawer. A button of the inner drawer closes the
 // outer one only, then Escape closes the inner one.
-export const noBackdropNestedDrawers = () => {
+export const NoBackdropNestedDrawers = () => {
   const [isOuterOpen, setIsOuterOpen] = useState(false);
 
   return (
@@ -335,7 +340,7 @@ export const noBackdropNestedDrawers = () => {
   );
 };
 
-export const noBackdropInteractOutside = () => (
+export const NoBackdropInteractOutside = () => (
   <TallPage>
     <BackgroundButton />
     <PageText />
@@ -343,7 +348,7 @@ export const noBackdropInteractOutside = () => (
   </TallPage>
 );
 
-export const noBackdropRemovedFocus = () => {
+export const NoBackdropRemovedFocus = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -352,9 +357,9 @@ export const noBackdropRemovedFocus = () => {
       <PageText />
 
       { /* Clicked by script in the tests, to close the drawer by code without moving the focus. */ }
-      <div data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
+      <UnfocusableButton data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
         Close by code
-      </div>
+      </UnfocusableButton>
 
       <DrawerWithFocusables onOpenChange={ ({ open }) => setIsOpen(open) } open={ isOpen }>
         <SelfRemovingButton />
@@ -363,7 +368,7 @@ export const noBackdropRemovedFocus = () => {
   );
 };
 
-export const noBackdropControlled = () => {
+export const NoBackdropControlled = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -373,9 +378,9 @@ export const noBackdropControlled = () => {
       </button>
 
       { /* Opens without moving the focus (as WebKit does when clicking a button): the opener is body. */ }
-      <div data-testid="external-no-focus" onClick={ () => setIsOpen(true) }>
+      <UnfocusableButton data-testid="external-no-focus" onClick={ () => setIsOpen(true) }>
         Open without focus
-      </div>
+      </UnfocusableButton>
 
       <Drawer onOpenChange={ ({ open }) => setIsOpen(open) } open={ isOpen }>
         <DrawerContent position={ DRAWER_POSITION.right }>
@@ -391,7 +396,7 @@ export const noBackdropControlled = () => {
   );
 };
 
-export const noBackdropClosedByCode = () => {
+export const NoBackdropClosedByCode = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -399,9 +404,9 @@ export const noBackdropClosedByCode = () => {
       <PageText />
 
       { /* Not focusable: closes the drawer by code without moving the focus anywhere but body. */ }
-      <div data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
+      <UnfocusableButton data-testid="close-by-code" onClick={ () => setIsOpen(false) }>
         Close by code
-      </div>
+      </UnfocusableButton>
 
       <DrawerWithFocusables onOpenChange={ ({ open }) => setIsOpen(open) } open={ isOpen } />
     </TallPage>
@@ -409,7 +414,7 @@ export const noBackdropClosedByCode = () => {
 };
 
 // Loads the closed-by-code story in a same-origin iframe, next to an input of the parent page.
-export const noBackdropInIframe = () => (
+export const NoBackdropInIframe = () => (
   <>
     <input data-testid="parent-input" />
     <iframe
@@ -421,7 +426,7 @@ export const noBackdropInIframe = () => (
 );
 
 // Loads the iframe story in an iframe: the drawer is two frames below the page.
-export const noBackdropInNestedIframe = () => (
+export const NoBackdropInNestedIframe = () => (
   <>
     <input data-testid="top-input" />
     <iframe
@@ -446,13 +451,13 @@ const NamedDrawer = ({ name }: { name: string }) => (
   </Drawer>
 );
 
-export const twoDrawers = () => (
+export const TwoDrawers = () => (
   <TallPage>
     <NamedDrawer name="a" />
     <NamedDrawer name="b" />
   </TallPage>
 );
 
-export const noEscape = () => (
+export const NoEscape = () => (
   <DrawerWithFocusables closeOnEscape={ false } />
 );

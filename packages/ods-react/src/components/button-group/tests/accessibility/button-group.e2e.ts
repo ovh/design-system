@@ -21,6 +21,7 @@ describe('ButtonGroup accessibility', () => {
       'single',
     ])('should have no violation on the %s story', async(story) => {
       await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="button-group"]');
 
       expect(await getA11yViolations(page)).toEqual([]);
     });

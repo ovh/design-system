@@ -55,9 +55,16 @@ describe('DataTable accessibility', () => {
   });
 
   describe('axe', () => {
-    it.each(['multiple-selection', 'single-selection'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+    it.each([
+      'default',
+      'empty',
+      'loading',
+      'multiple-selection',
+      'single-selection',
+      'sorting',
+    ])('should have no violation on the %s story', async(story) => {
       await gotoStory(page, `accessibility/${story}`);
-      await page.waitForSelector('table');
+      await page.waitForSelector('[data-ods="data-table"]');
 
       expect(await getA11yViolations(page)).toEqual([]);
     });

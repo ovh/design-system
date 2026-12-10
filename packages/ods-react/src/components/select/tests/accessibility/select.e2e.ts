@@ -62,9 +62,23 @@ describe('Select accessibility', () => {
   });
 
   describe('axe', () => {
-    it.each(['disabled-group', 'multiple'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+    it.each([
+      'default',
+      'disabled',
+      'invalid',
+    ])('should have no violation on the %s story', async(story) => {
       await gotoStory(page, `accessibility/${story}`);
-      await page.waitForSelector('[role="option"]', { visible: true });
+      await page.waitForSelector('[data-ods="select"]');
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+
+    it.each([
+      'disabled-group',
+      'multiple',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="select-content"]', { visible: true });
 
       expect(await getA11yViolations(page)).toEqual([]);
     });

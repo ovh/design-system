@@ -1,4 +1,4 @@
-import { CARD_STATUS, CARD_STATUSES, Card, type CardStatus } from '../../src';
+import { CARD_STATUSES, Card, type CardStatus } from '../../src';
 
 export default {
   component: Card,

@@ -1,5 +1,5 @@
 import { Suspense, startTransition, use, useState } from 'react';
-import { Tabs, TabList, Tab, TabContent, type TabsMountStrategy } from '../../src';
+import { Tab, TabContent, TabList, Tabs, type TabsMountStrategy } from '../../src';
 
 export default {
   component: Tabs,

@@ -1,5 +1,5 @@
 import { type CSSProperties } from 'react';
-import { ACCORDION_EMPHASES, Accordion, AccordionContent, AccordionItem, AccordionTrigger, type AccordionEmphasis, EXPAND_ICON_POSITION } from '../../src';
+import { ACCORDION_EMPHASES, Accordion, AccordionContent, type AccordionEmphasis, AccordionItem, AccordionTrigger, EXPAND_ICON_POSITION } from '../../src';
 
 export default {
   component: Accordion,

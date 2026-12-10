@@ -1,4 +1,4 @@
-import { BUTTON_EMPHASES, BUTTON_EMPHASIS, BUTTON_SIZE, BUTTON_STATUS, BUTTON_STATUSES, Button, type ButtonEmphasis, type ButtonStatus } from '../../src';
+import { BUTTON_EMPHASES, BUTTON_EMPHASIS, BUTTON_SIZE, BUTTON_STATUSES, Button, type ButtonEmphasis, type ButtonStatus } from '../../src';
 
 export default {
   component: Button,

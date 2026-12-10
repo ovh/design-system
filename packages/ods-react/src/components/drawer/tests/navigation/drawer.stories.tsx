@@ -1,4 +1,4 @@
-import { DRAWER_POSITION, Drawer, type DrawerProp, DrawerBody, DrawerContent, DrawerTrigger } from '../../src';
+import { DRAWER_POSITION, Drawer, DrawerBody, DrawerContent, type DrawerProp, DrawerTrigger } from '../../src';
 
 export default {
   component: Drawer,

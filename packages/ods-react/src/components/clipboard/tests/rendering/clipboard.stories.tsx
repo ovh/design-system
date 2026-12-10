@@ -1,4 +1,4 @@
-import { ClipboardControl, ClipboardTrigger, Clipboard } from '../../src';
+import { Clipboard, ClipboardControl, ClipboardTrigger } from '../../src';
 
 export default {
   component: Clipboard,

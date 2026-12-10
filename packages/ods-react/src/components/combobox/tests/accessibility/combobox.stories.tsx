@@ -1,4 +1,5 @@
-import { FormField, FormFieldLabel } from '../../../form-field/src';
+import { FormField, FormFieldError, FormFieldLabel } from '../../../form-field/src';
+import { INPUT_I18N } from '../../../input/src';
 import { Combobox, ComboboxContent, ComboboxControl } from '../../src';
 
 export default {
@@ -28,9 +29,37 @@ const groupedItems = [
   },
 ];
 
+export const Clearable = () => (
+  <FormField>
+    <FormFieldLabel>Favorite fruit</FormFieldLabel>
+
+    <Combobox
+      defaultValue={ ['banana'] }
+      i18n={{ [INPUT_I18N.clearButton]: 'Clear favorite fruit selection' }}
+      items={ items }>
+      <ComboboxControl clearable />
+      <ComboboxContent />
+    </Combobox>
+  </FormField>
+);
+
+export const Disabled = () => (
+  <FormField>
+    <FormFieldLabel>Favorite fruit</FormFieldLabel>
+
+    <Combobox
+      disabled
+      items={ items }>
+      <ComboboxControl />
+      <ComboboxContent />
+    </Combobox>
+  </FormField>
+);
+
 export const Group = () => (
   <FormField>
-    <FormFieldLabel>Fruit</FormFieldLabel>
+    <FormFieldLabel>Favorite food</FormFieldLabel>
+
     <Combobox items={ groupedItems }>
       <ComboboxControl />
       <ComboboxContent createPortal={ false } />
@@ -38,9 +67,23 @@ export const Group = () => (
   </FormField>
 );
 
+export const Invalid = () => (
+  <FormField invalid>
+    <FormFieldLabel>Favorite fruit</FormFieldLabel>
+
+    <Combobox items={ items }>
+      <ComboboxControl />
+      <ComboboxContent />
+    </Combobox>
+
+    <FormFieldError>Select a fruit.</FormFieldError>
+  </FormField>
+);
+
 export const Multiple = () => (
   <FormField>
-    <FormFieldLabel>Fruit</FormFieldLabel>
+    <FormFieldLabel>Favorite fruits</FormFieldLabel>
+
     <Combobox
       items={ items }
       multiple>
@@ -50,9 +93,38 @@ export const Multiple = () => (
   </FormField>
 );
 
+export const OpenGroup = () => (
+  <FormField>
+    <FormFieldLabel>Favorite food</FormFieldLabel>
+
+    <Combobox
+      defaultOpen
+      items={ groupedItems }>
+      <ComboboxControl />
+      <ComboboxContent />
+    </Combobox>
+  </FormField>
+);
+
+export const OpenMultiple = () => (
+  <FormField>
+    <FormFieldLabel>Favorite fruits</FormFieldLabel>
+
+    <Combobox
+      defaultOpen
+      defaultValue={ ['apple'] }
+      items={ items }
+      multiple>
+      <ComboboxControl />
+      <ComboboxContent />
+    </Combobox>
+  </FormField>
+);
+
 export const Single = () => (
   <FormField>
-    <FormFieldLabel>Fruit</FormFieldLabel>
+    <FormFieldLabel>Favorite fruit</FormFieldLabel>
+
     <Combobox items={ items }>
       <ComboboxControl />
       <ComboboxContent createPortal={ false } />

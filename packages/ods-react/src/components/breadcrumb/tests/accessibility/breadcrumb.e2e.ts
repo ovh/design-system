@@ -2,6 +2,19 @@ import 'jest-puppeteer';
 import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 describe('Breadcrumb accessibility', () => {
+  describe('axe', () => {
+    it.each([
+      'collapsed',
+      'names',
+      'with-icon-link',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="breadcrumb"]');
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+  });
+
   describe('collapsed', () => {
     beforeEach(async() => {
       await gotoStory(page, 'accessibility/collapsed');
@@ -50,14 +63,6 @@ describe('Breadcrumb accessibility', () => {
         label: el.getAttribute('aria-label'),
         labelledBy: el.getAttribute('aria-labelledby'),
       }))).toEqual({ label: null, labelledBy: 'breadcrumb-title' });
-    });
-  });
-
-  describe('axe', () => {
-    it.each(['collapsed', 'names'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
-      await gotoStory(page, `accessibility/${story}`);
-
-      expect(await getA11yViolations(page)).toEqual([]);
     });
   });
 });

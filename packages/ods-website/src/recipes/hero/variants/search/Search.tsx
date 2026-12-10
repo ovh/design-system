@@ -1,4 +1,4 @@
-import { Button, FormField, FormFieldLabel, Input, VisuallyHidden } from '@ovhcloud/ods-react';
+import { Button, FormField, FormFieldLabel, Input } from '@ovhcloud/ods-react';
 import classNames from 'classnames';
 import { type FormEvent, type ReactElement } from 'react';
 import { MediaImage } from '../../../../shared';
@@ -58,13 +58,11 @@ const Search = ({
           onSubmit={handleSubmit}
         >
           <FormField className={styles['hero-search__field']}>
-            <VisuallyHidden>
-              <FormFieldLabel>{searchLabel}</FormFieldLabel>
-            </VisuallyHidden>
+            <FormFieldLabel>{searchLabel}</FormFieldLabel>
             <Input
               className={styles['hero-search__input']}
               name={inputName}
-              placeholder={searchPlaceholder ?? searchLabel}
+              placeholder={searchPlaceholder}
             />
           </FormField>
           <Button className={styles['hero-search__submit']} type="submit">

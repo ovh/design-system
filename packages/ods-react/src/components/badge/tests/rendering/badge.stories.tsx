@@ -1,4 +1,4 @@
-import { BADGE_EMPHASES, BADGE_SIZE, BADGE_STATUS, BADGE_STATUSES, Badge, type BadgeStatus } from '../../src';
+import { BADGE_EMPHASES, BADGE_SIZE, BADGE_STATUSES, Badge, type BadgeStatus } from '../../src';
 
 export default {
   component: Badge,

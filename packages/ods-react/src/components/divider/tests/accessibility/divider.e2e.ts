@@ -20,8 +20,13 @@ describe('Divider accessibility', () => {
   });
 
   describe('axe', () => {
-    it.each(['horizontal', 'presentational', 'vertical'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
+    it.each([
+      'horizontal',
+      'presentational',
+      'vertical',
+    ])('should have no violation on the %s story', async(story) => {
       await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="divider"]');
 
       expect(await getA11yViolations(page)).toEqual([]);
     });

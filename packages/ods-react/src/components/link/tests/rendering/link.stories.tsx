@@ -1,5 +1,5 @@
 import { type CSSProperties } from 'react';
-import { Icon, ICON_NAME } from '../../../icon/src';
+import { ICON_NAME, Icon } from '../../../icon/src';
 import { Link } from '../../src';
 
 export default {

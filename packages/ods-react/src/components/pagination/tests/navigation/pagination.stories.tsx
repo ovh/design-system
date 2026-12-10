@@ -1,5 +1,5 @@
 import { type ComponentPropsWithRef, type JSX, forwardRef, useEffect, useState } from 'react';
-import { Pagination, PaginationPageSelector, PaginationPageSizeSelector, PaginationPages, type PaginationPageUrlDetail } from '../../src';
+import { Pagination, PaginationPageSelector, PaginationPageSizeSelector, type PaginationPageUrlDetail, PaginationPages } from '../../src';
 
 export default {
   component: Pagination,
@@ -62,8 +62,8 @@ export const link = () => (
 
 // Stands for the link component of a routing library, and tags what it renders so that a test can
 // tell which controls were handed to it.
-const RouterLink = forwardRef<HTMLAnchorElement, ComponentPropsWithRef<'a'>>(function RouterLink(props, ref) {
-  return <a data-router-link="" ref={ ref } { ...props } />;
+const RouterLink = forwardRef<HTMLAnchorElement, ComponentPropsWithRef<'a'>>(function RouterLink({ children, ...props }, ref) {
+  return <a data-router-link="" ref={ ref } { ...props }>{ children }</a>;
 });
 
 export const linkAs = () => (

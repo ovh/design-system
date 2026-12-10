@@ -7,6 +7,19 @@ async function getFilterAttr(page: Page, attr: string): Promise<string | null> {
 }
 
 describe('Command accessibility', () => {
+  describe('axe', () => {
+    it.each([
+      'default',
+      'with-group',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      // The root renders no ODS element: wait for the content.
+      await page.waitForSelector('[data-ods="command-content"]');
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+  });
+
   describe('filter input', () => {
     beforeEach(async() => {
       await gotoStory(page, 'accessibility/default');
@@ -169,14 +182,6 @@ describe('Command accessibility', () => {
 
       expect(hidden).toContain('File');
       expect(hidden).toContain('Edit');
-    });
-  });
-
-  describe('axe', () => {
-    it.each(['default', 'with-group'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
-      await gotoStory(page, `accessibility/${story}`);
-
-      expect(await getA11yViolations(page)).toEqual([]);
     });
   });
 });

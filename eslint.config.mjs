@@ -11,7 +11,6 @@ export default [
   {
     ignores: [
       'packages/storybook/**',
-      '**/tests/**/*.stories.tsx',
       '**/dist/**',
       '**/node_modules/**',
     ],
@@ -220,6 +219,20 @@ export default [
       }],
       'react/no-unescaped-entities': 'off',
       'sort-keys': 'off',
+    },
+  },
+
+  // Test stories: the tsconfigs leave them out, and their stories skip return types like the dev stories
+  {
+    files: ['**/tests/**/*.stories.tsx'],
+    languageOptions: {
+      parserOptions: {
+        project: false,
+      },
+    },
+    rules: {
+      '@typescript-eslint/consistent-type-exports': 'off',
+      '@typescript-eslint/explicit-function-return-type': 'off',
     },
   },
 

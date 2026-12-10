@@ -7,9 +7,9 @@ export default {
 
 export const Default = () => (
   <Command open>
-    <Command.Content createPortal={ false }>
-      <Command.Filter placeholder="Search..." />
-      <Command.List>
+    <Command.Content aria-label="Command palette" createPortal={ false }>
+      <Command.Filter aria-label="Search command palette" placeholder="Search..." />
+      <Command.List aria-label="Command palette">
         <Command.Option id="opt-new-file">New file</Command.Option>
         <Command.Option id="opt-open-file">Open file</Command.Option>
         <Command.Option id="opt-save-file">Save file</Command.Option>
@@ -20,9 +20,9 @@ export const Default = () => (
 
 export const WithGroup = () => (
   <Command open>
-    <Command.Content createPortal={ false }>
-      <Command.Filter placeholder="Search..." />
-      <Command.List>
+    <Command.Content aria-label="Command palette" createPortal={ false }>
+      <Command.Filter aria-label="Search command palette" placeholder="Search..." />
+      <Command.List aria-label="Command palette">
         <Command.Group heading="File">
           <Command.Option id="opt-new-file">New file</Command.Option>
           <Command.Option id="opt-open-file">Open file</Command.Option>

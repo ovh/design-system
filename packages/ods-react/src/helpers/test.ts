@@ -1,5 +1,11 @@
-import { readFileSync } from 'fs';
+import axe from 'axe-core';
 import { type Page } from 'puppeteer';
+
+declare global {
+  interface Window {
+    axe: typeof axe,
+  }
+}
 
 async function gotoStory(page: Page, story: string): Promise<void> {
   const uriPart = story.replace('/', '--');
@@ -44,25 +50,43 @@ async function getTokenColor(page: Page, token: string): Promise<string> {
   }, token);
 }
 
-const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+/* Listed by tag: axe disables target-size by default, the wcag22aa tag runs it. */
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
-/* The WCAG 2.2 AA violations axe finds in an element of the story, as "rule: target" lines, empty
-   when there is none. axe checks names, roles, ARIA and contrast, not the keyboard and focus
-   behavior, which keep their own tests. `exclude` leaves out the elements a known issue, tracked
-   elsewhere, would report. */
-async function getA11yViolations(page: Page, { exclude = [], selector = '#storybook-root' }: { exclude?: string[], selector?: string } = {}): Promise<string[]> {
-  if (!await page.evaluate(() => 'axe' in window)) {
-    await page.evaluate(AXE_SOURCE);
+/* A story is not a page: no main landmark, no h1, content outside landmarks. */
+const AXE_PAGE_RULES = ['landmark-one-main', 'page-has-heading-one', 'region'];
+
+/* The violations axe finds in the story, portals included, as "rule: target" lines, empty when
+   there is none: the WCAG 2.2 A and AA rules and the best practices, minus the page rules.
+   axe checks names, roles, ARIA and contrast, not the keyboard and focus behavior, which keep
+   their own tests. `knownIssues` maps a rule to the elements an open issue makes it report:
+   that rule skips them and their content, the other rules still check them. */
+async function getA11yViolations(page: Page, { knownIssues = {} }: { knownIssues?: Record<string, string> } = {}): Promise<string[]> {
+  // An empty page has no violation: a story that failed to render would pass.
+  if (!await page.$('[data-ods]')) {
+    throw new Error('No ODS component on the page: the story did not render.');
   }
 
-  return page.evaluate(async(include: string, excluded: string[]) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- axe is injected at runtime
-    const { violations } = await (window as any).axe.run({ exclude: excluded, include }, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+  // A fading element has a lower contrast than its settled state.
+  await page.waitForFunction(() => document.getAnimations().every((animation) => (
+    animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity
+  )));
+
+  if (!await page.evaluate(() => 'axe' in window)) {
+    await page.evaluate(axe.source);
+  }
+
+  return page.evaluate(async(known: Record<string, string>, tags: string[], pageRules: string[]) => {
+    const { violations } = await window.axe.run(document, {
+      elementRef: true,
+      rules: Object.fromEntries(pageRules.map((rule) => [rule, { enabled: false }])),
+      runOnly: { type: 'tag', values: tags },
     });
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- axe results are untyped here
-    return violations.flatMap((violation: any) => violation.nodes.map((node: any) => `${violation.id}: ${node.target.join(' ')}`));
-  }, selector, exclude);
+
+    return violations.flatMap(({ id, nodes }) => nodes
+      .filter(({ element }) => !(known[id] && element?.closest(known[id])))
+      .map(({ target }) => `${id}: ${target.join(' ')}`));
+  }, knownIssues, AXE_TAGS, AXE_PAGE_RULES);
 }
 
 export {

@@ -20,6 +20,32 @@ async function openContent(page: Page): Promise<void> {
 }
 
 describe('Combobox accessibility', () => {
+  describe('axe', () => {
+    it.each([
+      'clearable',
+      'disabled',
+      'group',
+      'invalid',
+      'multiple',
+      'single',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="combobox"]');
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+
+    it.each([
+      'open-group',
+      'open-multiple',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="combobox-content"]', { visible: true });
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+  });
+
   describe('single', () => {
     beforeEach(async() => {
       await gotoStory(page, 'accessibility/single');
@@ -74,13 +100,5 @@ describe('Combobox accessibility', () => {
     await page.waitForFunction(() => document.querySelectorAll('[role="option"]')[1]?.hasAttribute('data-highlighted'));
 
     expect(await getActiveDescendantLabel(page)).toBe('Banana');
-  });
-
-  describe('axe', () => {
-    it.each(['group', 'multiple', 'single'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
-      await gotoStory(page, `accessibility/${story}`);
-
-      expect(await getA11yViolations(page)).toEqual([]);
-    });
   });
 });

@@ -17,40 +17,40 @@ type Person = {
 
 const sampleData: Person[] = [
   {
-    id: '1',
-    firstName: 'John',
-    lastName: 'Doe',
     age: 30,
     email: 'john.doe@example.com',
+    firstName: 'John',
+    id: '1',
+    lastName: 'Doe',
     role: 'Admin',
     uuid: '5ae49b94-9ceb-4612-a087-4079a812bb0b',
   },
   {
-    id: '2',
-    firstName: 'Jane',
-    lastName: 'Smith',
     age: 25,
     email: 'jane.smith@example.com',
+    firstName: 'Jane',
+    id: '2',
+    lastName: 'Smith',
     role: 'User',
     uuid: 'fb1c391c-bd88-4b96-ba39-8ab2a95d50bd',
   },
   {
-    id: '3',
-    firstName: 'Bob',
-    lastName: 'Johnson',
     age: 35,
     email: 'bob.johnson@example.com',
+    firstName: 'Bob',
+    id: '3',
+    lastName: 'Johnson',
     role: 'Manager',
     uuid: 'a83a58a6-a007-47f0-b04b-83989e502171',
   },
 ];
 
 const sampleColumns: DataTableColumnDef<Person>[] = [
-  { id: 'firstName', header: 'First Name', accessorKey: 'firstName' },
-  { id: 'lastName', header: 'Last Name', accessorKey: 'lastName' },
-  { id: 'age', header: 'Age', accessorKey: 'age' },
-  { id: 'email', header: 'Email', accessorKey: 'email' },
-  { id: 'role', header: 'Role', accessorKey: 'role' },
+  { accessorKey: 'firstName', header: 'First Name', id: 'firstName' },
+  { accessorKey: 'lastName', header: 'Last Name', id: 'lastName' },
+  { accessorKey: 'age', header: 'Age', id: 'age' },
+  { accessorKey: 'email', header: 'Email', id: 'email' },
+  { accessorKey: 'role', header: 'Role', id: 'role' },
 ];
 
 export const notSortable = () => (

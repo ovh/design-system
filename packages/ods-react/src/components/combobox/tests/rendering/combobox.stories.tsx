@@ -19,16 +19,16 @@ const groupedItems = [
       { label: 'Apple', value: 'apple' },
       { label: 'Banana', value: 'banana' },
       { label: 'Cherry', value: 'cherry' },
-    ]
+    ],
   },
   {
     label: 'Vegetables',
     options: [
       { label: 'Carrot', value: 'carrot' },
       { label: 'Broccoli', value: 'broccoli' },
-      { label: 'Spinach', value: 'spinach' }
-    ]
-  }
+      { label: 'Spinach', value: 'spinach' },
+    ],
+  },
 ];
 
 export const Controlled = () => {
@@ -51,12 +51,12 @@ export const CustomOptionRenderer = () => {
   }
 
   const items = [
-    { label: 'Dog', value: 'dog', customRendererData: { description: 'My dog is stupid' }},
-    { label: 'Cat', value: 'cat', customRendererData: { description: 'All cats are awesome' }},
-    { label: 'Hamster', value: 'hamster', customRendererData: { description: 'Where is my hamster?' }},
-    { label: 'Parrot', value: 'parrot', customRendererData: { description: 'Repeat repeat repeat' }},
-    { label: 'Spider', value: 'spider', customRendererData: { description: 'Spider? Where?' }},
-    { label: 'Goldfish', value: 'goldfish', customRendererData: { description: 'Cool a new aquarium' }},
+    { customRendererData: { description: 'My dog is stupid' }, label: 'Dog', value: 'dog' },
+    { customRendererData: { description: 'All cats are awesome' }, label: 'Cat', value: 'cat' },
+    { customRendererData: { description: 'Where is my hamster?' }, label: 'Hamster', value: 'hamster' },
+    { customRendererData: { description: 'Repeat repeat repeat' }, label: 'Parrot', value: 'parrot' },
+    { customRendererData: { description: 'Spider? Where?' }, label: 'Spider', value: 'spider' },
+    { customRendererData: { description: 'Cool a new aquarium' }, label: 'Goldfish', value: 'goldfish' },
   ];
 
   return (

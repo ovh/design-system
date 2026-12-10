@@ -1,4 +1,4 @@
-import { TAG_SIZE, TAG_STATUS, TAG_STATUSES, Tag, type TagStatus } from '../../src';
+import { TAG_SIZE, TAG_STATUSES, Tag, type TagStatus } from '../../src';
 
 export default {
   component: Tag,

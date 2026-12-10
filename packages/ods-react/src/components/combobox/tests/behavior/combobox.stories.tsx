@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Combobox, ComboboxControl, ComboboxContent } from '../../src';
+import { Combobox, ComboboxContent, ComboboxControl } from '../../src';
 
 export default {
   component: Combobox,
@@ -23,7 +23,7 @@ const groupedItems = [
       { label: 'Banana', value: 'the-banana' },
       { label: 'Cherry', value: 'the-cherry' },
       { label: 'Date', value: 'the-date' },
-    ]
+    ],
   },
   {
     label: 'Vegetables',
@@ -31,8 +31,8 @@ const groupedItems = [
       { label: 'Carrot', value: 'the-carrot' },
       { label: 'Broccoli', value: 'the-broccoli' },
       { label: 'Spinach', value: 'the-spinach' },
-    ]
-  }
+    ],
+  },
 ];
 
 export const Clearable = () => (
@@ -64,7 +64,7 @@ export const ControlledValue = () => {
       <button
         id="force-value"
         onClick={ () => setValues(['the-banana']) }>
-        Force value "Banana"
+        Force value &quot;Banana&quot;
       </button>
 
       <button

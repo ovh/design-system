@@ -2,6 +2,18 @@ import 'jest-puppeteer';
 import { getA11yViolations, gotoStory } from '../../../../helpers/test';
 
 describe('Spinner accessibility', () => {
+  describe('axe', () => {
+    it.each([
+      'aria-hidden',
+      'role',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="spinner"]');
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+  });
+
   it('should render with the right role', async() => {
     await gotoStory(page, 'accessibility/role');
 
@@ -17,13 +29,5 @@ describe('Spinner accessibility', () => {
     const ariaHidden = await odsSpinner?.evaluate((el: Element) => el.getAttribute('aria-hidden'));
 
     expect(ariaHidden).toBe('true');
-  });
-
-  describe('axe', () => {
-    it.each(['role', 'aria-hidden'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
-      await gotoStory(page, `accessibility/${story}`);
-
-      expect(await getA11yViolations(page)).toEqual([]);
-    });
   });
 });

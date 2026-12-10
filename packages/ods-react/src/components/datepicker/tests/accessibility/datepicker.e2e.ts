@@ -17,6 +17,33 @@ async function getVisibleGrid(page: Page): Promise<{ name: string | null | undef
 }
 
 describe('Datepicker accessibility', () => {
+  describe('axe', () => {
+    it.each([
+      'clearable',
+      'date-format',
+      'disabled',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="datepicker"]');
+
+      expect(await getA11yViolations(page)).toEqual([]);
+    });
+
+    // The days of the next and previous months stay selectable but are drawn at the disabled
+    // opacity, under the contrast a text needs: a design decision, left out until it is made.
+    it.each([
+      'browser-language',
+      'french',
+      'overridden-label',
+      'regional-locale',
+    ])('should have no violation on the %s story', async(story) => {
+      await gotoStory(page, `accessibility/${story}`);
+      await page.waitForSelector('[data-ods="datepicker-content"]', { visible: true });
+
+      expect(await getA11yViolations(page, { knownIssues: { 'color-contrast': '[data-part="table-cell-trigger"][data-outside-range]' } })).toEqual([]);
+    });
+  });
+
   describe('locale', () => {
     beforeEach(async() => {
       await gotoStory(page, 'accessibility/french');
@@ -96,15 +123,5 @@ describe('Datepicker accessibility', () => {
 
     expect(await getVisibleLabel(page, 'next-trigger')).toBe('Go to next month');
     expect(await getVisibleLabel(page, 'prev-trigger')).toBe('Mois précédent');
-  });
-
-  describe('axe', () => {
-    // The days of the next and previous months stay selectable but are drawn at the disabled
-    // opacity, under the contrast a text needs: a design decision, left out until it is made.
-    it.each(['browser-language', 'french', 'regional-locale', 'overridden-label'])('should have no WCAG 2.2 AA violation in the %s story', async(story) => {
-      await gotoStory(page, `accessibility/${story}`);
-
-      expect(await getA11yViolations(page, { exclude: ['[data-part="table-cell-trigger"][data-outside-range]'] })).toEqual([]);
-    });
   });
 });

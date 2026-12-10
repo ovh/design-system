@@ -1,4 +1,4 @@
-import { Pagination, PaginationPages, type PaginationPageUrlDetail } from '../../src';
+import { Pagination, type PaginationPageUrlDetail, PaginationPages } from '../../src';
 
 export default {
   component: Pagination,

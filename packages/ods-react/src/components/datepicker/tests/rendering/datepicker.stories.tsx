@@ -42,3 +42,14 @@ export const DefaultWidth = () => (
     <div data-testid="full" style={ { width: '600px' } }><Datepicker className="probe-full"><DatepickerControl className="probe probe-full" /><DatepickerContent /></Datepicker></div>
   </>
 );
+
+export const OutsideDays = () => (
+  <Datepicker
+    defaultOpen
+    defaultValue={ new Date(2026, 8, 15) }
+    locale="en">
+    <DatepickerControl />
+
+    <DatepickerContent createPortal={ false } />
+  </Datepicker>
+);

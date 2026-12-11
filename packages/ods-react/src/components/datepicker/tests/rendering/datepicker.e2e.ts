@@ -55,4 +55,20 @@ describe('Datepicker rendering', () => {
       expect(await widthOf('full')).toBe(600);
     });
   });
+
+  describe('days outside the month', () => {
+    async function fontWeightOf(selector: string): Promise<string> {
+      return page.$eval(selector, (el) => getComputedStyle(el).fontWeight);
+    }
+
+    it('should render them in the regular weight, unlike the days of the month', async() => {
+      await gotoStory(page, 'rendering/outside-days');
+      await page.waitForSelector('[data-ods="datepicker-content"]', { visible: true });
+
+      const regular = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ods-semantic-font-weight-regular').trim());
+
+      expect(await fontWeightOf('[data-part="table-cell-trigger"][data-outside-range]')).toBe(regular);
+      expect(await fontWeightOf('[data-part="table-cell-trigger"]:not([data-outside-range])')).not.toBe(regular);
+    });
+  });
 });

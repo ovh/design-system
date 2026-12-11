@@ -18262,6 +18262,225 @@ _No specific property._
 </div>
 ```
 
+## Skip Link
+
+# Skip Link
+
+_**Skip Link** lets keyboard and screen reader users jump over the blocks repeated on every page, straight to a region of the page._
+
+## Props
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `i18n` | `Partial<Record>` | No | undefined | Internal translations override. |
+| `locale` | `'de' | 'en' | 'es' | 'fr' | 'it' | 'nl' | 'pl' | 'pt'` | No | undefined | The locale used for the translation of the internal elements. |
+
+## Examples
+
+- Default
+- Regions
+
+## Documentation pages
+
+- [Documentation](./react-components-skip-link--documentation.txt)
+- [Technical Information](./react-components-skip-link--technical-information.txt)
+- [Examples](./react-components-skip-link--examples.txt)
+
+## Skip Link
+
+# Skip Link
+
+_**Skip Link** lets keyboard and screen reader users jump over the blocks repeated on every page, straight to a region of the page._
+
+## Overview
+
+**Skip Link** renders a list of links to the regions of the page. It stays out of the screen until one of its links receives the focus, then shows all of them over the top of the page.
+
+| | |
+|---|---|
+| Name | Skip Link |
+| Also known as | Skip Navigation, Bypass Block, Quick Access |
+| Source | https://github.com/ovh/design-system/tree/master/packages/ods-react/src/components/skip-link |
+
+## Usage
+
+**Skip Link** is used on every page whose content comes after blocks repeated from page to page, like a header and a main menu. Without it, a keyboard user goes through all of them on each page before reaching the content.
+
+### Dos & Don'ts
+
+**Do**
+
+- Link the main content first: in most cases, this one link is enough
+- Add only a few other links, to the regions users need often, like the main menu or the search
+- Name each link after its destination, like "Skip to content" or "Skip to search"
+- Keep the same links, in the same order, on every page
+
+**Don't**
+
+- Don't link to a region that is not on the page: the link would lead nowhere
+- Don't link to every region of the page, or to the ones users rarely need, like the footer: each link is one more stop before the content
+- Don't place it after the header: it would no longer let users skip it
+
+## Placement
+
+**Skip Link** is the first element of the page, before the header, so that it is the first element the `Tab` key reaches. The one exception is a cookie banner: it comes first, and **Skip Link** right after it.
+
+**Skip Link** shows over the top start corner of the page, above every layer of the application, a sticky header included, and does not move the content when it appears.
+
+## Behavior
+
+**Skip Link** takes no room in the layout while none of its links has the focus. When one of them receives it, the whole list shows, so that users see every destination while they move between them.
+
+Following a link moves the focus to its target:
+
+- A region out of the `Tab` sequence, like a `main`, a `section` or a heading, receives the focus for this visit only, without a focus ring around the whole region. The next `Tab` goes to the first focusable element inside it. A focus style of the application outside any `@layer`, like a global `:focus-visible` outline, wins over the ODS styles and still draws that ring.
+- A focusable target, like a search input, receives the focus as usual.
+
+The start of the target is then scrolled to the top of the page, as a regular link does. Under a sticky header, give the page a `scroll-padding-top` of the height of the header, so that the target does not end up under it.
+
+The URL does not change, which keeps **Skip Link** working in an application that routes with the URL hash. A link whose target is not on the page navigates like a regular link, a click with a modifier key keeps its usual behavior, like opening a new tab, and an `onClick` that calls `preventDefault` cancels the focus move.
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#default-content">Skip to content</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    Header <Button>Header button</Button>
+  </header>
+
+  <div id="default-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```
+
+## Variation
+
+### Several regions
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#regions-content">Skip to content</SkipLinkItem>
+    <SkipLinkItem href="#regions-search">Skip to search</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    <input
+      aria-label="Search"
+      id="regions-search"
+      type="search" />
+  </header>
+
+  <div id="regions-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```
+
+## Navigation
+
+### Focus Management
+
+The links of **Skip Link** are the first focusable elements of the page, in the order of the list. Once a link is followed, the focus moves to its target, and navigation goes on from there.
+
+### General Keyboard Shortcuts
+
+* Pressing `Tab` from the top of the page focuses the first link and shows the **Skip Link**
+* Pressing `Tab` or `Shift` + `Tab` moves the focus between the links
+* Pressing `Enter` on a link moves the focus to its target and hides the **Skip Link**
+
+## Accessibility
+
+**Skip Link** helps a page meet the [WCAG Bypass Blocks success criterion (2.4.1)](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html), which asks for a way to skip the blocks repeated on several pages.
+
+### Identifying the Skip Link with aria-label
+
+**Skip Link** renders a navigation landmark. To tell it apart from the other navigation landmarks, it is named "Quick access" by default, in the language of its `locale`. Without a `locale`, the name follows the browser language, not the language of the page: set `locale` to the language of the page, so that screen readers announce the landmark in it. An [aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or an `aria-labelledby` replaces that name.
+
+**Skip Link** links follow the same accessibility guidelines as a standard [Link](https://ovh.github.io/design-system/v20.0.0/components/link).
+
+## Skip Link
+
+# Skip Link
+
+## SkipLink
+
+This component extends all the native `<nav>` attributes.
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `i18n` | `Partial<Record>` | No | undefined | Internal translations override. |
+| `locale` | `'de' | 'en' | 'es' | 'fr' | 'it' | 'nl' | 'pl' | 'pt'` | No | undefined | The locale used for the translation of the internal elements. |
+
+## SkipLinkItem
+
+This component extends all the native `<a>` attributes.
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `href` | `string` | Yes | undefined | The anchor of the page region to reach, like '#main'. |
+
+## Enums
+
+### SKIP_LINK_I18N
+
+- `navigation` = `skip-link.navigation`
+
+## CSS Variables
+
+| Variable | Default value |
+|---|---|
+| `--ods-skip-link-gap` | `var(--ods-semantic-size-space-gap-inline)` |
+| `--ods-skip-link-offset-block` | `var(--ods-semantic-size-space-inset-block)` |
+| `--ods-skip-link-offset-inline` | `var(--ods-semantic-size-space-inset-inline)` |
+
+## Skip Link
+
+# Skip Link
+
+## Default
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#default-content">Skip to content</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    Header <Button>Header button</Button>
+  </header>
+
+  <div id="default-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```
+
+## Regions
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#regions-content">Skip to content</SkipLinkItem>
+    <SkipLinkItem href="#regions-search">Skip to search</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    <input
+      aria-label="Search"
+      id="regions-search"
+      type="search" />
+  </header>
+
+  <div id="regions-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```
+
 ## Spinner
 
 # Spinner
@@ -23033,7 +23252,7 @@ OVHcloud Design System provides React components, design tokens, helpers and usa
 
 - Online documentation: https://ovh.github.io/design-system/v20.0.0/
 
-- Components documented in this set: Accordion, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Cart, Checkbox, Clipboard, Code, Combobox, Command, Data Table, Datepicker, Divider, Drawer, Editable, File Thumbnail, File Upload, Form Field, Icon, Input, Kbd, Link, Logo, Markdown, Medium, Menu, Message, Message Bubble, Meter, Modal, Pagination, Password, Phone Number, Popover, Progress Bar, Prompt Input, Quantity, Query Filter, Radio Group, Range, Select, Skeleton, Spinner, Table, Tabs, Tag, Text, Textarea, Tile, Timepicker, Toaster, Toggle, Tooltip, Tree View, Visually Hidden
+- Components documented in this set: Accordion, Avatar, Badge, Breadcrumb, Button, Button Group, Card, Cart, Checkbox, Clipboard, Code, Combobox, Command, Data Table, Datepicker, Divider, Drawer, Editable, File Thumbnail, File Upload, Form Field, Icon, Input, Kbd, Link, Logo, Markdown, Medium, Menu, Message, Message Bubble, Meter, Modal, Pagination, Password, Phone Number, Popover, Progress Bar, Prompt Input, Quantity, Query Filter, Radio Group, Range, Select, Skeleton, Skip Link, Spinner, Table, Tabs, Tag, Text, Textarea, Tile, Timepicker, Toaster, Toggle, Tooltip, Tree View, Visually Hidden
 
 - Get started: https://ovh.github.io/design-system/v20.0.0/guides/get-started
 
@@ -29074,7 +29293,7 @@ These changes need no code change: the new rendering is intended. To keep the v1
 - **Tabs**: the selected tab fills with `--ods-semantic-color-surface-selected`, where v19 left it transparent, and the selected segment of a switch gets an outline. Keep v19: `[data-ods="tab"] { --ods-semantic-color-surface-selected: transparent; --ods-tab-border-color-selected-switch: transparent; }`. Hovering a switch segment now paints `--ods-tab-background-color-hover`, the same token as the hover of the default tabs, so no rule removes it without changing those too.
 - **Combobox**: the tags of a multiple Combobox are `accent`, where v19 rendered the default `information` Tag, and the focused tag reads the accent hover tokens of the Tag. An override of the information Tag tokens no longer reaches these tags: override `--ods-tag-*-accent*` instead.
 - **Query Filter**: the tags are `accent`, where v19 rendered the default `information` Tag. An override of the information Tag tokens no longer reaches them: override `--ods-tag-*-accent*` instead.
-- **Link**: the hover color is the rest color, `--ods-semantic-color-content-brand`, where v19 darkened it. The colors are read from `--ods-link-text-color`, `--ods-link-text-color-hover` and `--ods-link-text-color-visited`, also declared by the `ods-link()` mixin. Keep the v19 hover: `:where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="breadcrumb"] li > button) { --ods-link-text-color-hover: var(--ods-semantic-color-interaction-brand-hover); }` (the last selector is the `Breadcrumb` ellipsis, which has no `data-ods`). An element styled with `ods-link()` declares the property itself: set it in the same rule, after the `@include`. The link is also underlined at rest: see **Link underline** below.
+- **Link**: the hover color is the rest color, `--ods-semantic-color-content-brand`, where v19 darkened it. The colors are read from `--ods-link-text-color`, `--ods-link-text-color-hover` and `--ods-link-text-color-visited`, also declared by the `ods-link()` mixin. Keep the v19 hover: `:where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"], [data-ods="breadcrumb"] li > button) { --ods-link-text-color-hover: var(--ods-semantic-color-interaction-brand-hover); }` (the last selector is the `Breadcrumb` ellipsis, which has no `data-ods`). An element styled with `ods-link()` declares the property itself: set it in the same rule, after the `@include`. The link is also underlined at rest: see **Link underline** below.
 - **Modal**: the content draws `--ods-semantic-shadow-overlay`, as the Drawer and the other overlays, where v19 drew no shadow. In the dark themes, this shadow is what sets the modal off its backdrop. Keep v19: `[data-ods="modal-content"] { box-shadow: none; }`.
 - **Motion**: the Toggle thumb goes from `0.4s ease` to 300ms `ease-in-out`, its checked background and border from `0.2s ease` to 200ms `ease-in-out`, the Radio dot from 120ms to 150ms, and the TreeView and TabList transitions from `ease` to `ease-in-out`. When the user asks for reduced motion, the default theme also brings `--ods-semantic-motion-duration-fast`, `-medium` and `-slow` down to `0.01s`. Keep the full durations: `@media (prefers-reduced-motion: reduce) { :root { --ods-semantic-motion-duration-fast: 150ms; --ods-semantic-motion-duration-medium: 200ms; --ods-semantic-motion-duration-slow: 300ms; } }`, loaded after the theme.
 - **Disabled components**: dimmed with an opacity, where v19 repainted them grey. Keep v19: style `:disabled` or `[data-disabled]` yourself.
@@ -29123,7 +29342,7 @@ rg -U -l '<(MenuItem|PopoverContent)\b[^<]*>[\s\S]{0,400}?<(Ods)?Link\b' -g '*.t
 grep -rnE -A8 'ods-link\(\)|data-ods=.(breadcrumb-)?link' src/ | grep -E '::after|scaleX|height'
 ```
 
-Closest to v19 for every link, without the sweep: `:root { --ods-link-underline-thickness: 0; --ods-link-underline-thickness-hover: 1px; }`. With the v19 sweep on `Link` and the `Breadcrumb` links too:
+Closest to v19 for every link, without the sweep: `:root { --ods-link-underline-thickness: 0; --ods-link-underline-thickness-hover: 1px; }`. With the v19 sweep on `Link`, the `Breadcrumb` links and the `Skip Link` links too:
 
 ```css
 :root {
@@ -29131,22 +29350,22 @@ Closest to v19 for every link, without the sweep: `:root { --ods-link-underline-
   --ods-link-underline-thickness-hover: 1px;
 }
 
-:where([data-ods="link"], [data-ods="breadcrumb-link"]) {
+:where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"]) {
   --ods-link-underline-thickness: 1px;
 }
 
-:where([data-ods="link"], [data-ods="breadcrumb-link"])::after {
+:where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"])::after {
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--ods-semantic-motion-duration-medium) var(--ods-semantic-motion-easing-enter);
 }
 
-:where([data-ods="link"], [data-ods="breadcrumb-link"]):is(:hover, :focus-visible):not([aria-disabled="true"])::after {
+:where([data-ods="link"], [data-ods="breadcrumb-link"], [data-ods="skip-link-item"]):is(:hover, :focus-visible):not([aria-disabled="true"])::after {
   transform: scaleX(1);
 }
 ```
 
-The sweep only reaches `Link` and the `Breadcrumb` links: the ellipsis and the elements styled with `ods-link()` have no `data-ods`, and keep the thicknesses with no sweep.
+The sweep only reaches `Link`, the `Breadcrumb` links and the `Skip Link` links: the ellipsis and the elements styled with `ods-link()` have no `data-ods`, and keep the thicknesses with no sweep.
 
 ## Typography
 

@@ -1,0 +1,51 @@
+---
+title: "Skip Link"
+slug: skip-link
+category: component
+type: examples
+version: 20.0.0
+tokens: 174
+source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-skip-link--examples.txt
+---
+
+# Skip Link
+
+## Default
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#default-content">Skip to content</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    Header <Button>Header button</Button>
+  </header>
+
+  <div id="default-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```
+
+## Regions
+
+```tsx
+<>
+  <SkipLink>
+    <SkipLinkItem href="#regions-content">Skip to content</SkipLinkItem>
+    <SkipLinkItem href="#regions-search">Skip to search</SkipLinkItem>
+  </SkipLink>
+
+  <header>
+    <input
+      aria-label="Search"
+      id="regions-search"
+      type="search" />
+  </header>
+
+  <div id="regions-content">
+    Main content <Button>Content button</Button>
+  </div>
+</>
+```

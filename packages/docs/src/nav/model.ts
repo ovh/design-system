@@ -210,6 +210,7 @@ const COMPONENT_PAGES: [key: string, title: string, badge?: Badge][] = [
   ['range', 'Range'],
   ['select', 'Select'],
   ['skeleton', 'Skeleton'],
+  ['skip-link', 'Skip Link', 'new'],
   ['spinner', 'Spinner'],
   ['table', 'Table'],
   ['tabs', 'Tabs'],

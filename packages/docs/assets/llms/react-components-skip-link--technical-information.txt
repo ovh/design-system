@@ -1,0 +1,42 @@
+---
+title: "Skip Link"
+slug: skip-link
+category: component
+type: technical-information
+version: 20.0.0
+tokens: 253
+source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-skip-link--technical-information.txt
+---
+
+# Skip Link
+
+## SkipLink
+
+This component extends all the native `<nav>` attributes.
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `i18n` | `Partial<Record>` | No | undefined | Internal translations override. |
+| `locale` | `'de' | 'en' | 'es' | 'fr' | 'it' | 'nl' | 'pl' | 'pt'` | No | undefined | The locale used for the translation of the internal elements. |
+
+## SkipLinkItem
+
+This component extends all the native `<a>` attributes.
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `href` | `string` | Yes | undefined | The anchor of the page region to reach, like '#main'. |
+
+## Enums
+
+### SKIP_LINK_I18N
+
+- `navigation` = `skip-link.navigation`
+
+## CSS Variables
+
+| Variable | Default value |
+|---|---|
+| `--ods-skip-link-gap` | `var(--ods-semantic-size-space-gap-inline)` |
+| `--ods-skip-link-offset-block` | `var(--ods-semantic-size-space-inset-block)` |
+| `--ods-skip-link-offset-inline` | `var(--ods-semantic-size-space-inset-inline)` |

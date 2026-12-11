@@ -133,7 +133,7 @@
 
 - [Overview](./react-components-file-thumbnail.txt) (~299 tokens)
 - [Documentation](./react-components-file-thumbnail--documentation.txt) (~778 tokens)
-- [Technical Information](./react-components-file-thumbnail--technical-information.txt) (~365 tokens)
+- [Technical Information](./react-components-file-thumbnail--technical-information.txt) (~345 tokens)
 - [Examples](./react-components-file-thumbnail--examples.txt) (~255 tokens)
 
 ## File Upload

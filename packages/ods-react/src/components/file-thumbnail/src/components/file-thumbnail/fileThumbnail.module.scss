@@ -1,5 +1,4 @@
 @use '../../../../../style/font';
-@use '../../../../../style/state';
 
 @layer ods-molecules {
   .file-thumbnail {
@@ -14,8 +13,10 @@
     border-radius: var(--ods-semantic-size-radius-container);
     padding: var(--ods-semantic-size-space-inset-block) var(--ods-semantic-size-space-inset-inline);
 
-    &--disabled {
-      @include state.ods-is-disabled();
+    // A disabled thumbnail is read-only: the remove button dims itself, the file details stay readable.
+    &--disabled &__icon,
+    &--disabled &__file__name {
+      color: var(--ods-semantic-color-content-placeholder);
     }
 
     &--error {

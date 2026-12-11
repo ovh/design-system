@@ -65,7 +65,7 @@
         }
 
         &[data-outside-range] {
-          opacity: var(--ods-semantic-opacity-disabled);
+          color: var(--ods-semantic-color-content-placeholder);
         }
       }
 

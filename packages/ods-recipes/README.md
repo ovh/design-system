@@ -94,6 +94,54 @@ you'll have to define the right `SEARCH_TAG` tags for the recipe (you can leave 
 In case, you think a tag is missing for your use case, feel free to add it to the enum list in `ods-recipes/src/constants/search-tag.ts`
 (if you have any doubt about how relevant the tag may be, feel free to contact us).
 
+The tags are what the Recipe Gallery filters on. Use the ones that describe what the recipe is for:
+
+| Tag | Use it for |
+| --- | --- |
+| `ai` | Conversation with an assistant, generated content. |
+| `cart` | Ordering: cart, checkout, order actions. |
+| `dialog` | Recipes that open in a modal or a drawer. |
+| `form` | Fields and groups of fields the user fills in. |
+| `interactive` | Recipes whose content changes when the user acts on them. |
+| `media` | Recipes built around an image or a video. |
+| `presentation` | Read-only display of content. |
+| `product` | Presentation of an offer: card, tile, list of features. |
+| `status` | Feedback on a state or on the result of an action. |
+| `website` | Sections of a public website page. |
+
+##### Variants
+
+A recipe can offer several looks for the same content. Declare them in the metadata, the first one being the default:
+
+```ts
+metadata: {
+  name: 'My Recipe',
+  reactTag: 'MyRecipe',
+  tags: [SEARCH_TAG.presentation],
+  variants: [
+    { description: 'Content above the media.', name: 'stacked' },
+    { description: 'Content beside the media.', name: 'split' },
+  ],
+},
+```
+
+Put the files of each variant in `src/css-modules/variants/<name>/`, and keep what the variants share directly in `src/css-modules/`.
+Each declared variant needs its folder, and each folder needs to be declared: the build fails otherwise. A variant name
+can only be declared once, and the variants are CSS Modules only: a `src/tailwind/variants/` folder fails the build.
+
+##### Examples
+
+A recipe that needs props to render declares the props to use in `examples`, beside `CssModule` and `Tailwind`:
+one entry per variant name, or a single `default` entry when the recipe has no variant. Any other key fails the build.
+The documentation does not render the examples yet.
+
+```ts
+examples: {
+  split: { title: 'A title', variant: 'split' },
+  stacked: { title: 'A title', variant: 'stacked' },
+},
+```
+
 ## Validation workflow
 
 When all implementations for your recipe are done, please run locally the linter commands and fix any possible errors.

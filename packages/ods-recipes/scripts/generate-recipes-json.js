@@ -1,8 +1,9 @@
 #! /usr/bin/env node
 
 import fs from 'fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import path from 'path';
+import { fileURLToPath } from 'node:url';
 
 const README_FILE = 'README.md';
 const SOURCE = Object.freeze({
@@ -10,6 +11,8 @@ const SOURCE = Object.freeze({
   tailwind: 'tailwind',
 });
 const SOURCES = Object.freeze(Object.values(SOURCE));
+const VARIANTS_DIRECTORY = 'variants';
+const DEFAULT_EXAMPLE = 'default';
 
 async function getComponentData(src, module) {
   const data = {
@@ -33,7 +36,66 @@ async function getComponentData(src, module) {
 
   data.source[README_FILE] = await getComponentReadMe(path.resolve(src));
 
+  const variantDirectories = await getVariantDirectories(src, module.metadata);
+  checkExamples(module);
+
+  if (variantDirectories.length) {
+    data.variantSource = {};
+
+    for (const variant of variantDirectories) {
+      data.variantSource[variant.name] = await getComponentSources(variant.path);
+      data.odsComponents = [...new Set(data.odsComponents.concat(await getImportedOdsComponents(variant.path)))];
+    }
+  }
+
   return Promise.resolve(data);
+}
+
+// A variant is declared in the metadata and implemented in "css-modules/variants/<name>".
+// Both have to match, a difference is an error rather than a variant silently left out.
+async function getVariantDirectories(src, metadata) {
+  const variantsPath = path.resolve(src, SOURCE.cssModules, VARIANTS_DIRECTORY);
+  const declared = (metadata.variants ?? []).map((variant) => variant.name);
+  const duplicates = [...new Set(declared.filter((name, idx) => declared.indexOf(name) !== idx))];
+
+  if (duplicates.length) {
+    throw new Error(`Recipe "${metadata.name}" declares the variant ${duplicates.map((name) => `"${name}"`).join(', ')} more than once.`);
+  }
+
+  if (existsSync(path.resolve(src, SOURCE.tailwind, VARIANTS_DIRECTORY))) {
+    throw new Error(`Recipe "${metadata.name}" has a folder "${SOURCE.tailwind}/${VARIANTS_DIRECTORY}": variants are CSS Modules only, put them in "${SOURCE.cssModules}/${VARIANTS_DIRECTORY}/<name>".`);
+  }
+
+  const found = existsSync(variantsPath)
+    ? (await fs.readdir(variantsPath, { withFileTypes: true }))
+      .filter((dirent) => dirent.isDirectory())
+      .map((dirent) => dirent.name)
+    : [];
+
+  const missing = declared.filter((name) => found.indexOf(name) < 0);
+  const extra = found.filter((name) => declared.indexOf(name) < 0);
+
+  if (missing.length) {
+    throw new Error(`Recipe "${metadata.name}" declares the variant ${missing.map((name) => `"${name}"`).join(', ')} but has no folder ${missing.map((name) => `"${SOURCE.cssModules}/${VARIANTS_DIRECTORY}/${name}"`).join(', ')}.`);
+  }
+
+  if (extra.length) {
+    throw new Error(`Recipe "${metadata.name}" has a variant folder ${extra.map((name) => `"${name}"`).join(', ')} that is not declared in the "variants" of its metadata.`);
+  }
+
+  return declared.map((name) => ({ name, path: path.resolve(variantsPath, name) }));
+}
+
+// Each example renders a declared variant, or the recipe itself under "default".
+function checkExamples(module) {
+  // One entry per variant, or a single default one for a recipe without variants.
+  const variants = (module.metadata.variants ?? []).map((variant) => variant.name);
+  const allowed = variants.length ? variants : [DEFAULT_EXAMPLE];
+  const unknown = Object.keys(module.examples ?? {}).filter((key) => allowed.indexOf(key) < 0);
+
+  if (unknown.length) {
+    throw new Error(`Recipe "${module.metadata.name}" has the examples ${unknown.map((key) => `"${key}"`).join(', ')}, which are neither a declared variant nor "${DEFAULT_EXAMPLE}" for a recipe without variants.`);
+  }
 }
 
 async function getComponentReadMe(src) {
@@ -70,13 +132,11 @@ async function getImportedOdsComponents(src) {
   for (const file of files) {
     const fileContent = await fs.readFile(path.resolve(file.parentPath, file.name), 'utf8');
 
-    const odsImportMatches = fileContent
-      .split(/\r?\n/)
-      .reduce((oneliner, line) => oneliner += line, '')
-      .match(/import\s+\{(.*)}\s+from\s+'@ovhcloud\/ods-react'/)
+    // A file may import from ODS in several statements, each on one or several lines.
+    const oneliner = fileContent.split(/\r?\n/).join(' ');
 
-    if (odsImportMatches?.length > 1) {
-      odsImports = odsImports.concat(odsImportMatches[1].split(',').map((s) => s.trim()));
+    for (const match of oneliner.matchAll(/import\s+\{([^}]*)}\s+from\s+'@ovhcloud\/ods-react'/g)) {
+      odsImports = odsImports.concat(match[1].split(',').map((s) => s.trim()).filter(Boolean));
     }
   }
 
@@ -101,7 +161,7 @@ async function writeOutput(content, outputFile) {
   }
 }
 
-(async function main() {
+async function main() {
   try {
     await fs.access(path.resolve(process.cwd(), 'dist'));
   } catch(error) {
@@ -160,4 +220,13 @@ async function writeOutput(content, outputFile) {
     console.error(error);
     process.exitCode = 1;
   }
-})();
+}
+
+// Only generate when run as a script, so that the tests can import the functions.
+// The real path of both, as Node resolves the symlinks of the module URL but not of argv. A runner may
+// pass an argv[1] that is not a file: importing the module must not fail then.
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
+
+export { getComponentData };

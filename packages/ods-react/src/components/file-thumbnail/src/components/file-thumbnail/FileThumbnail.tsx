@@ -105,7 +105,6 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
         <Text
           as="span"
           className={ style['file-thumbnail__file__name'] }
-          disabled={ disabled }
           preset={ TEXT_PRESET.small }
           title={ file.name }>
           { file.name }
@@ -127,7 +126,6 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
             </div>
             : <Text
               className={ style['file-thumbnail__file__size'] }
-              disabled={ disabled }
               preset={ TEXT_PRESET.caption }>
               { formatBytes(file.size, locale) }
             </Text>)

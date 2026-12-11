@@ -12249,7 +12249,7 @@ This component extends all the native `<div>` attributes.
 | `--ods-message-bubble-human-background-color` | `var(--ods-semantic-color-surface-muted)` |
 | `--ods-message-bubble-ai-background-color` | `var(--ods-semantic-color-surface-information-subtle)` |
 | `--ods-message-bubble-error-background-color` | `var(--ods-semantic-color-surface-critical-subtle)` |
-| `--ods-message-bubble-error-text-color` | `var(--ods-semantic-color-content-critical)` |
+| `--ods-message-bubble-error-text-color` | `var(--ods-semantic-color-content-on-critical)` |
 
 ## Message Bubble
 

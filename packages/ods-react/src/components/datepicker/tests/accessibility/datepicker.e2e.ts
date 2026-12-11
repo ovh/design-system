@@ -29,8 +29,6 @@ describe('Datepicker accessibility', () => {
       expect(await getA11yViolations(page)).toEqual([]);
     });
 
-    // The days of the next and previous months stay selectable but are drawn at the disabled
-    // opacity, under the contrast a text needs: a design decision, left out until it is made.
     it.each([
       'browser-language',
       'french',
@@ -40,7 +38,7 @@ describe('Datepicker accessibility', () => {
       await gotoStory(page, `accessibility/${story}`);
       await page.waitForSelector('[data-ods="datepicker-content"]', { visible: true });
 
-      expect(await getA11yViolations(page, { knownIssues: { 'color-contrast': '[data-part="table-cell-trigger"][data-outside-range]' } })).toEqual([]);
+      expect(await getA11yViolations(page)).toEqual([]);
     });
   });
 

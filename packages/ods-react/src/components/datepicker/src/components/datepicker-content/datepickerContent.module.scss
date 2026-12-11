@@ -64,8 +64,11 @@
           }
         }
 
+        // The days of the other months stay selectable: a muted ink, not the disabled opacity, which falls under 4.5:1.
+        // The regular weight sets them apart from the days of the month by more than their colour.
         &[data-outside-range] {
-          opacity: var(--ods-semantic-opacity-disabled);
+          color: var(--ods-semantic-color-content-placeholder);
+          font-weight: var(--ods-semantic-font-weight-regular);
         }
       }
 

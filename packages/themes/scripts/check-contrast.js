@@ -44,6 +44,8 @@ const CONTRAST_PAIRS = [
   { fg: 'content-text', bg: 'surface-raised', min: 4.5 },
   { fg: 'content-heading', bg: 'surface-page', min: 4.5 },
   { fg: 'content-placeholder', bg: 'surface-control', min: 4.5 },
+  // The days of the other months in the Datepicker calendar.
+  { fg: 'content-placeholder', bg: 'surface-overlay', min: 4.5 },
   { fg: 'content-brand', bg: 'surface-raised', min: 4.5 },
   { fg: 'interaction-brand-visited', bg: 'surface-page', min: 4.5 },
   { fg: 'content-on-brand-solid', bg: 'surface-brand', min: 4.5 },

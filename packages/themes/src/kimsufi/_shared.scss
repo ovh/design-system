@@ -1,0 +1,21 @@
+// Kimsufi's palette and the tokens it keeps in both modes: the brand ramp and the heading font.
+@use './palette';
+
+:root {
+  /* Palette - brand */
+  --ods-palette-brand-50: var(--ods-palette-kimsufi-blue-50);
+  --ods-palette-brand-100: var(--ods-palette-kimsufi-blue-100);
+  --ods-palette-brand-200: var(--ods-palette-kimsufi-blue-200);
+  --ods-palette-brand-300: var(--ods-palette-kimsufi-blue-300);
+  --ods-palette-brand-400: var(--ods-palette-kimsufi-blue-400);
+  --ods-palette-brand-500: var(--ods-palette-kimsufi-blue-500);
+  --ods-palette-brand-600: var(--ods-palette-kimsufi-blue-600);
+  --ods-palette-brand-700: var(--ods-palette-kimsufi-blue-700);
+  --ods-palette-brand-800: var(--ods-palette-kimsufi-blue-800);
+  --ods-palette-brand-900: var(--ods-palette-kimsufi-blue-900);
+
+  /* Font */
+  // The theme names Recursive without shipping it: the page loads the font, and the headings fall
+  // back to Source Sans 3 without it.
+  --ods-semantic-font-family-heading: 'Recursive', 'Source Sans 3', 'Trebuchet MS', arial, 'Segoe UI', sans-serif;
+}

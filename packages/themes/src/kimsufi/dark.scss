@@ -1,0 +1,33 @@
+// The kimsufi dark mode: the white label dark mode, then what Kimsufi changes.
+@use '../white-label/dark';
+@use './shared';
+
+/* The Kimsufi website has no dark mode: this one is derived. Surfaces, text and structure are the white
+   label's slate. The brand keeps its blue as a solid, as in Blue Jeans dark: the 500 fill under a white
+   ink, darkening to 600 on hover. The brand inks on a dark surface are the white label's brand-300, which
+   Kimsufi's ramp sets to its 300: 400 gives 3.38:1 on the muted, header and selected surfaces, 300 gives 5.14:1. */
+:root {
+  /* Surfaces - statuses */
+  --ods-semantic-color-surface-brand: var(--ods-palette-brand-500);
+
+  /* Surfaces - decorative: the dark mode extends the white label dark, not the light mode, so it sets the lime too */
+  --ods-semantic-color-surface-decorative-promotion: var(--ods-palette-kimsufi-lime);
+
+  /* Content - inks on a solid surface */
+  --ods-semantic-color-content-on-brand-solid: var(--ods-palette-white);
+
+  /* Borders - statuses */
+  --ods-semantic-color-border-brand: var(--ods-palette-brand-500);
+
+  /* Interaction - on a tinted / transparent surface: the ghost and outline Buttons take the brand-800 of
+     Aluminium and Blue Jeans dark, which carries white ink (16.25:1). It is 1.15:1 on the page. */
+  --ods-semantic-color-interaction-brand-subtle-hover: var(--ods-palette-brand-800);
+  --ods-semantic-color-interaction-brand-subtle-active: var(--ods-palette-brand-800);
+
+  /* Interaction - on a solid surface */
+  --ods-semantic-color-interaction-brand-hover: var(--ods-palette-brand-600);
+  --ods-semantic-color-interaction-brand-active: var(--ods-palette-brand-600);
+
+  /* Focus */
+  --ods-semantic-color-focus: var(--ods-palette-brand-300);
+}

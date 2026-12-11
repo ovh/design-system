@@ -168,6 +168,9 @@ importers:
       '@mdx-js/rollup':
         specifier: 3.1.1
         version: 3.1.1(rollup@4.62.2)
+      '@ovhcloud/ods-website':
+        specifier: workspace:*
+        version: link:../ods-website
       '@types/prop-types':
         specifier: 15.7.15
         version: 15.7.15
@@ -1070,6 +1073,73 @@ importers:
       '@ovhcloud/ods-react':
         specifier: workspace:*
         version: link:../../../../ods-react
+
+  packages/ods-website:
+    dependencies:
+      '@ovhcloud/ods-react':
+        specifier: workspace:*
+        version: link:../ods-react
+      '@ovhcloud/ods-themes':
+        specifier: workspace:*
+        version: link:../themes
+      classnames:
+        specifier: 2.5.1
+        version: 2.5.1
+    devDependencies:
+      '@testing-library/dom':
+        specifier: 10.4.1
+        version: 10.4.1
+      '@testing-library/jest-dom':
+        specifier: 6.9.1
+        version: 6.9.1
+      '@testing-library/react':
+        specifier: 16.3.2
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@types/react':
+        specifier: 19.2.18
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: 19.2.5
+        version: 19.2.5(@types/react@19.2.18)
+      '@vitejs/plugin-react':
+        specifier: 5.2.0
+        version: 5.2.0(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))
+      glob:
+        specifier: 14.0.6
+        version: 14.0.6
+      jsdom:
+        specifier: 29.1.1
+        version: 29.1.1
+      postcss:
+        specifier: 8.5.26
+        version: 8.5.26
+      postcss-scss:
+        specifier: 4.0.9
+        version: 4.0.9(postcss@8.5.26)
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+      sass:
+        specifier: 1.101.0
+        version: 1.101.0
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vite:
+        specifier: 6.4.5
+        version: 6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
+      vite-plugin-dts:
+        specifier: 5.0.3
+        version: 5.0.3(esbuild@0.25.12)(rolldown@1.2.19)(rollup@4.62.2)(typescript@6.0.3)(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))(webpack@5.108.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.26))
+      vite-plugin-lib-inject-css:
+        specifier: 2.2.2
+        version: 2.2.2(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))
+      vitest:
+        specifier: 4.1.12
+        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.13.2)(@vitest/ui@4.1.12)(jsdom@29.1.1)(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/tailwind:
     devDependencies:
@@ -17426,6 +17496,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@vitejs/plugin-react@5.2.0(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))':
+    dependencies:
+      '@babel/core': 7.29.7
+      '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@7.29.7)
+      '@babel/plugin-transform-react-jsx-source': 7.29.7(@babel/core@7.29.7)
+      '@rolldown/pluginutils': 1.0.0-rc.3
+      '@types/babel__core': 7.20.5
+      react-refresh: 0.18.0
+      vite: 6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - supports-color
+
   '@vitejs/plugin-react@5.2.0(vite@8.2.4(@types/node@24.13.2)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.103.1)(terser@5.48.0)(yaml@2.9.0))':
     dependencies:
       '@babel/core': 7.29.7
@@ -17456,6 +17538,14 @@ snapshots:
       '@vitest/utils': 4.1.12
       chai: 6.2.2
       tinyrainbow: 3.1.0
+
+  '@vitest/mocker@4.1.12(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))':
+    dependencies:
+      '@vitest/spy': 4.1.12
+      estree-walker: 3.0.3
+      magic-string: 0.30.21
+    optionalDependencies:
+      vite: 6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
 
   '@vitest/mocker@4.1.12(vite@8.1.6(@types/node@24.13.2)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.103.1)(terser@5.48.0)(yaml@2.9.0))':
     dependencies:
@@ -25729,6 +25819,26 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  unplugin-dts@1.0.3(esbuild@0.25.12)(rolldown@1.2.19)(rollup@4.62.2)(typescript@6.0.3)(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))(webpack@5.108.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.26)):
+    dependencies:
+      '@rollup/pluginutils': 5.4.0(rollup@4.62.2)
+      '@volar/typescript': 2.4.28
+      compare-versions: 6.1.1
+      debug: 4.4.3
+      kolorist: 1.8.0
+      local-pkg: 1.2.1
+      magic-string: 0.30.21
+      typescript: 6.0.3
+      unplugin: 2.3.11
+    optionalDependencies:
+      esbuild: 0.25.12
+      rolldown: 1.2.19
+      rollup: 4.62.2
+      vite: 6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
+      webpack: 5.108.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.26)
+    transitivePeerDependencies:
+      - supports-color
+
   unplugin-dts@1.0.3(esbuild@0.25.12)(rolldown@1.2.19)(rollup@4.62.2)(typescript@6.0.3)(vite@8.2.4(@types/node@24.13.2)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.103.1)(terser@5.48.0)(yaml@2.9.0))(webpack@5.108.2(esbuild@0.25.12)(postcss@8.5.33)):
     dependencies:
       '@rollup/pluginutils': 5.4.0(rollup@4.62.2)
@@ -25868,6 +25978,21 @@ snapshots:
       - typescript
       - webpack
 
+  vite-plugin-dts@5.0.3(esbuild@0.25.12)(rolldown@1.2.19)(rollup@4.62.2)(typescript@6.0.3)(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))(webpack@5.108.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.26)):
+    dependencies:
+      unplugin-dts: 1.0.3(esbuild@0.25.12)(rolldown@1.2.19)(rollup@4.62.2)(typescript@6.0.3)(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))(webpack@5.108.2(esbuild@0.25.12)(lightningcss@1.33.0)(postcss@8.5.26))
+    optionalDependencies:
+      rollup: 4.62.2
+      vite: 6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - '@vue/language-core'
+      - esbuild
+      - rolldown
+      - supports-color
+      - typescript
+      - webpack
+
   vite-plugin-dts@5.0.3(esbuild@0.25.12)(rolldown@1.2.19)(rollup@4.62.2)(typescript@6.0.3)(vite@8.2.4(@types/node@24.13.2)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.103.1)(terser@5.48.0)(yaml@2.9.0))(webpack@5.108.2(esbuild@0.25.12)(postcss@8.5.33)):
     dependencies:
       unplugin-dts: 1.0.3(esbuild@0.25.12)(rolldown@1.2.19)(rollup@4.62.2)(typescript@6.0.3)(vite@8.2.4(@types/node@24.13.2)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.103.1)(terser@5.48.0)(yaml@2.9.0))(webpack@5.108.2(esbuild@0.25.12)(postcss@8.5.33))
@@ -25890,6 +26015,13 @@ snapshots:
       picocolors: 1.1.1
       vite: 6.4.5(@types/node@24.13.2)(jiti@1.21.7)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
 
+  vite-plugin-lib-inject-css@2.2.2(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)):
+    dependencies:
+      '@ast-grep/napi': 0.36.3
+      magic-string: 0.30.21
+      picocolors: 1.1.1
+      vite: 6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
+
   vite-plugin-lib-inject-css@2.2.2(vite@8.2.4(@types/node@24.13.2)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.103.1)(terser@5.48.0)(yaml@2.9.0)):
     dependencies:
       '@ast-grep/napi': 0.36.3
@@ -25909,6 +26041,23 @@ snapshots:
       '@types/node': 24.13.2
       fsevents: 2.3.3
       jiti: 1.21.7
+      lightningcss: 1.33.0
+      sass: 1.101.0
+      terser: 5.48.0
+      yaml: 2.9.0
+
+  vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0):
+    dependencies:
+      esbuild: 0.25.12
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
+      postcss: 8.5.26
+      rollup: 4.62.2
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 24.13.2
+      fsevents: 2.3.3
+      jiti: 2.7.0
       lightningcss: 1.33.0
       sass: 1.101.0
       terser: 5.48.0
@@ -25945,6 +26094,36 @@ snapshots:
       sass: 1.103.1
       terser: 5.48.0
       yaml: 2.9.0
+
+  vitest@4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.13.2)(@vitest/ui@4.1.12)(jsdom@29.1.1)(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)):
+    dependencies:
+      '@vitest/expect': 4.1.12
+      '@vitest/mocker': 4.1.12(vite@6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))
+      '@vitest/pretty-format': 4.1.12
+      '@vitest/runner': 4.1.12
+      '@vitest/snapshot': 4.1.12
+      '@vitest/spy': 4.1.12
+      '@vitest/utils': 4.1.12
+      es-module-lexer: 2.1.0
+      expect-type: 1.4.0
+      magic-string: 0.30.21
+      obug: 2.1.3
+      pathe: 2.0.3
+      picomatch: 4.0.7
+      std-env: 4.1.0
+      tinybench: 2.9.0
+      tinyexec: 1.2.4
+      tinyglobby: 0.2.17
+      tinyrainbow: 3.1.0
+      vite: 6.4.5(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0)
+      why-is-node-running: 2.3.0
+    optionalDependencies:
+      '@opentelemetry/api': 1.9.1
+      '@types/node': 24.13.2
+      '@vitest/ui': 4.1.12(vitest@4.1.12)
+      jsdom: 29.1.1
+    transitivePeerDependencies:
+      - msw
 
   vitest@4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.13.2)(@vitest/ui@4.1.12)(jsdom@29.1.1)(vite@8.1.6(@types/node@24.13.2)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.103.1)(terser@5.48.0)(yaml@2.9.0)):
     dependencies:

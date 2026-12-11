@@ -1,0 +1,47 @@
+@use '../../styles/link' as link;
+
+// The text of a text and media section, shared by every variant: title, badges, description and actions.
+.text-media-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-group);
+  align-items: flex-start;
+  min-width: 0;
+  // A long URL or domain in the title, the badges or the description wraps inside the column.
+  overflow-wrap: anywhere;
+}
+
+.text-media-body__title {
+  text-wrap: balance;
+}
+
+.text-media-body__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ods-semantic-size-space-gap-inline);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.text-media-body__description {
+  color: var(--ods-semantic-color-content-text);
+
+  p + p {
+    margin-block-start: var(--ods-semantic-size-space-gap-block);
+  }
+
+  strong {
+    font-weight: var(--ods-semantic-font-weight-bold);
+  }
+
+  a {
+    @include link.inline-link;
+  }
+}
+
+.text-media-body__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ods-semantic-size-space-gap-inline);
+}

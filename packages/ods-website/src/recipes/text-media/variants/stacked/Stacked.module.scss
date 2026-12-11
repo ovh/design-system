@@ -1,0 +1,31 @@
+@use '../../../../styles/layout' as layout;
+
+// The text block, then the full-width rounded media, with the media on top when mediaPosition is top.
+.text-media-stacked {
+  @include layout.full-width-container;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-section);
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+
+  &--ratio-16-9 .text-media-stacked__media img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+.text-media-stacked__text {
+  max-width: layout.$website-text-max-width;
+}
+
+.text-media-stacked__media {
+  width: 100%;
+
+  img {
+    display: block;
+    border-radius: var(--ods-semantic-size-radius-container);
+    width: 100%;
+    height: auto;
+  }
+}

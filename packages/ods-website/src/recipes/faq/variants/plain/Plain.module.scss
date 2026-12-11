@@ -1,0 +1,21 @@
+@use '../../../../styles/layout' as layout;
+
+.plain {
+  @include layout.container;
+
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.plain__title {
+  margin-block-end: var(--ods-semantic-size-space-gap-section);
+}
+
+.plain__title--center {
+  text-align: center;
+}
+
+.plain__title--start {
+  text-align: start;
+}

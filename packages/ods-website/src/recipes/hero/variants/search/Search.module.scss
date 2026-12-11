@@ -1,0 +1,78 @@
+@use '../../../../styles/layout' as layout;
+
+// The card sits inside the website container, with the vertical rhythm of a section.
+.hero-search {
+  @include layout.container;
+
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+}
+
+// The solid brand surface. Its bottom edge is the search form, so the card keeps no bottom padding.
+.hero-search__card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ods-semantic-size-radius-container);
+  background-color: var(--ods-semantic-color-surface-brand);
+  overflow: hidden;
+  color: var(--ods-semantic-color-content-on-brand-solid);
+}
+
+// The title and the description beside the media, from the tablet breakpoint.
+.hero-search__body {
+  @include layout.from-tablet {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  @include layout.until-tablet {
+    flex-direction: column;
+  }
+
+  display: flex;
+  gap: var(--ods-semantic-size-space-gap-section);
+  padding: var(--ods-semantic-size-space-gap-group);
+}
+
+.hero-search__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-group);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero-search__visual {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// The search bar across the bottom edge of the card, on the raised surface so that the field and its button read.
+.hero-search__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ods-semantic-size-space-gap-inline);
+  align-items: center;
+  background-color: var(--ods-semantic-color-surface-raised);
+  padding: var(--ods-semantic-size-space-gap-group);
+}
+
+.hero-search__field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hero-search__input {
+  width: 100%;
+}
+
+.hero-search__submit {
+  flex-shrink: 0;
+}

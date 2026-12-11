@@ -34,6 +34,7 @@
   "devDependencies": {
     "@mdx-js/mdx": "3.1.1",
     "@mdx-js/rollup": "3.1.1",
+    "@ovhcloud/ods-website": "workspace:*",
     "@types/prop-types": "15.7.15",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",

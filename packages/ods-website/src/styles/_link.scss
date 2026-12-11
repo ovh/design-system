@@ -1,0 +1,23 @@
+@use '@ovhcloud/ods-react/style' as ods;
+
+// The link of running text, shared by the rich text and the text media body. The ODS link flows inside a sentence,
+// where its absolutely positioned underline has no width and draws nothing once the link wraps. The underline is the
+// text decoration of each line instead, and it thickens on hover and focus as the ODS line does. The thicknesses are
+// the ODS custom properties, so that an override of the link reaches these links too.
+@mixin inline-link {
+  @include ods.ods-link;
+
+  display: inline;
+  width: auto;
+  text-decoration: underline;
+  text-decoration-thickness: var(--ods-link-underline-thickness, var(--ods-semantic-border-thickness));
+
+  &::after {
+    content: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-thickness: var(--ods-link-underline-thickness-hover, calc(var(--ods-semantic-border-thickness) * 2));
+  }
+}

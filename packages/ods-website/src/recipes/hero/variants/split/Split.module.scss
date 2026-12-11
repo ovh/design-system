@@ -1,0 +1,51 @@
+@use '../../../../styles/layout' as layout;
+
+// The brand band: the text and the media side by side from the tablet breakpoint, the media first on mobile.
+.hero {
+  @include layout.full-width-container;
+
+  @include layout.from-tablet {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  @include layout.until-tablet {
+    flex-direction: column;
+  }
+
+  display: flex;
+  gap: var(--ods-semantic-size-space-gap-section);
+  // The brand surface and its declared on-brand content colour, the same pair as the card and search variants.
+  background-color: var(--ods-semantic-color-surface-brand);
+  padding-block: calc(var(--ods-semantic-size-space-gap-section) * 2);
+  color: var(--ods-semantic-color-content-on-brand-solid);
+}
+
+.hero__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--ods-semantic-size-space-gap-group);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero__media {
+  @include layout.from-tablet {
+    order: 0;
+  }
+
+  @include layout.until-tablet {
+    order: -1;
+  }
+
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

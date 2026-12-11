@@ -1,0 +1,50 @@
+---
+title: "Website Recipes"
+slug: website-recipes
+category: generic
+type: overview
+version: 20.0.0
+tokens: 592
+source: https://ovh.github.io/design-system/v20.0.0/llms/website-recipes.txt
+---
+
+# Website Recipes
+
+Website components and recipes: the blocks of an OVHcloud website, built from ODS components. Each entry ships copyable source code in the online documentation: https://ovh.github.io/design-system/v20.0.0/website/recipes
+
+## Faq
+
+A list of questions, each opening its answer, under an optional title. Use it to answer the questions a visitor asks most often, in one of two layouts: `plain`, the title and a full-width list, or `framed`, the list in a raised column with an optional aside beside it.
+
+Tags: content
+
+Variants:
+- plain: Title and a full-width list of questions, with no frame. The title is centred, or left-aligned with align="start".
+- framed: Raised, bordered column holding the questions, with an optional aside beside it on desktop and below it on mobile.
+
+ODS components used: Icon, Text
+
+## Hero
+
+The opening section of a page: a title with its supporting text, and a visual, in one of three layouts: `split`, a brand band with the text beside the media, `card`, a solid rounded card with a badge and the media, or `search`, a solid rounded card with a search form across its bottom edge. Use it once per page, at the top, to say what the page is about and to lead to the main action.
+
+Tags: header
+
+Variants:
+- split: A brand band with the text on one side and the media on the other, the media first on mobile. An optional breadcrumb, eyebrow, feature checklist and up to two calls to action.
+- card: A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description beside the media.
+- search: A solid rounded card with a title, a description and the media, and a search form across its bottom edge that submits to a URL.
+
+ODS components used: Icon, Text, Badge, Button, FormField, FormFieldLabel, Input
+
+## Text Media
+
+A section with a title, a text and an image, in one of two layouts: `split`, the text and the media side by side, or `stacked`, the text above a full-width media. Use it to present a feature, a benefit or a case study next to a visual.
+
+Tags: content, media
+
+Variants:
+- split: Text and media side by side, half each, stacked on mobile. Badges and up to two calls to action; mediaPosition flips the sides.
+- stacked: A text block, then full-width rounded media. mediaPosition puts the media on top; mediaRatio can crop it to 16:9.
+
+ODS components used: Badge, Text

@@ -101,6 +101,17 @@ function readJson(path: string): unknown | null {
   return existsSync(abs) ? JSON.parse(readFileSync(abs, 'utf8')) : null;
 }
 
+/* A workspace package whose build is missing contributes nothing to the llms files, and nothing says so: warn once. */
+const warnedBuilds = new Set<string>();
+function readBuild<T>(path: string, pkg: string): T | null {
+  const json = readJson(path) as T | null;
+  if (json === null && !warnedBuilds.has(path)) {
+    warnedBuilds.add(path);
+    console.warn(`llms: ${path} is missing, so the ${pkg} entries are left out of the llms files (run pnpm --filter ${pkg} run build:prod)`);
+  }
+  return json;
+}
+
 /* ------------------------------------------------------------------ *
  * Build-time invariants over the component inventory. Two silent-drift
  * traps become hard build failures here:
@@ -572,7 +583,7 @@ interface RecipeData {
 }
 
 function readRecipes(): Record<string, RecipeData> | null {
-  return (readJson('../ods-recipes/dist/ods-recipes.json') as { component?: Record<string, RecipeData> } | null)?.component ?? null;
+  return readBuild<{ component?: Record<string, RecipeData> }>('../ods-recipes/dist/ods-recipes.json', '@ovhcloud/ods-recipes')?.component ?? null;
 }
 
 /* Types and constants (BUTTON_SIZE, type Foo) are not components. */
@@ -595,6 +606,55 @@ function recipesDoc(): Doc | null {
     filename: 'recipes-components.txt',
     slug: 'recipes-components',
     title: 'Components',
+    type: 'overview',
+  });
+}
+
+interface WebsiteVariant {
+  description?: string;
+  name: string;
+}
+
+interface WebsiteData {
+  name: string;
+  odsComponents: string[];
+  readme: string;
+  tags: string[];
+  variants?: WebsiteVariant[];
+}
+
+interface WebsiteJson {
+  component?: Record<string, WebsiteData>;
+  recipe?: Record<string, WebsiteData>;
+}
+
+function readWebsite(): WebsiteJson | null {
+  return readBuild<WebsiteJson>('../ods-website/dist/ods-website.json', '@ovhcloud/ods-website');
+}
+
+// The first paragraph of the README after its title, on one line.
+const readmeSummary = (readme: string): string => readme.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).find((paragraph) => paragraph && !paragraph.startsWith('#'))?.replace(/\s*\n\s*/g, ' ') ?? '';
+
+function websiteDoc(kind: 'component' | 'recipe'): Doc | null {
+  const entries = readWebsite()?.[kind];
+  if (!entries) {
+    return null;
+  }
+  const plural = kind === 'component' ? 'components' : 'recipes';
+  const sections = Object.values(entries).map((entry) => [
+    `## ${entry.name}`,
+    readmeSummary(entry.readme),
+    entry.tags?.length ? `Tags: ${entry.tags.join(', ')}` : '',
+    entry.variants?.length ? ['Variants:', ...entry.variants.map((variant) => `- ${variant.name}: ${variant.description ?? ''}`)].join('\n') : '',
+    entry.odsComponents?.length ? `ODS components used: ${componentNames(entry.odsComponents).join(', ')}` : '',
+  ].filter(Boolean).join('\n\n'));
+  const title = kind === 'component' ? 'Website Components' : 'Website Recipes';
+  return makeDoc({
+    body: `# ${title}\n\nWebsite components and recipes: the blocks of an OVHcloud website, built from ODS components. Each entry ships copyable source code in the online documentation: ${BASE_URL}/website/${plural}\n\n${sections.join('\n\n')}`,
+    category: 'generic',
+    filename: `website-${plural}.txt`,
+    slug: `website-${plural}`,
+    title,
     type: 'overview',
   });
 }
@@ -705,8 +765,11 @@ function generate(outDir: string, withRootSummary = true): number {
     ...HELPERS.flatMap(helperDocs),
     ...(recipesDoc() ? [recipesDoc() as Doc] : []),
   ];
+  // The website documents are written and served (the "Markdown" link of its pages) but left out of
+  // llms-index.json: packages/mcp copies that index, with its entries, into its published bundle.
+  const websiteFiles = [websiteDoc('component'), websiteDoc('recipe')].filter((doc): doc is Doc => doc !== null);
 
-  for (const doc of [...componentFiles, ...genericFiles]) {
+  for (const doc of [...componentFiles, ...genericFiles, ...websiteFiles]) {
     writeFileSync(resolve(outDir, doc.filename), render(doc), 'utf8');
   }
 
@@ -731,7 +794,7 @@ function generate(outDir: string, withRootSummary = true): number {
     '',
     'This document contains the complete OVHcloud Design System documentation including all components, styling, theming, guides, and tools.',
     '',
-    [...componentFiles, ...genericFiles].map((doc) => `## ${doc.title}\n\n${doc.body}`).join('\n\n'),
+    [...componentFiles, ...genericFiles, ...websiteFiles].map((doc) => `## ${doc.title}\n\n${doc.body}`).join('\n\n'),
     '',
   ].join('\n');
 
@@ -765,7 +828,7 @@ function generate(outDir: string, withRootSummary = true): number {
     writeFileSync(resolve(outDir, '..', 'llms.txt'), summary(), 'utf8');
   }
 
-  return componentFiles.length + genericFiles.length + 7;
+  return componentFiles.length + genericFiles.length + websiteFiles.length + 7;
 }
 
 /* ------------------------------------------------------------------ *
@@ -874,6 +937,16 @@ function buildSearchIndex(): SearchEntry[] {
     const text = searchText([readme, (recipe.tags ?? []).join(' '), componentNames(recipe.odsComponents ?? []).join(' ')].join('\n\n'));
     if (text.length > 0) {
       entries.push({ b: text, r: `/recipes/${key}`, s: 'Recipe', t: recipe.name });
+    }
+  }
+  // One entry per website page: its README (without fences and the TODO placeholder), tags and variant descriptions.
+  for (const [group, label, kind] of [['components', 'Website component', 'component'], ['recipes', 'Website recipe', 'recipe']] as const) {
+    for (const [key, entry] of Object.entries(readWebsite()?.[kind] ?? {})) {
+      const readme = String(entry.readme ?? '').replace(/```[\s\S]*?```/g, ' ').replace(/\bTODO\b/g, ' ');
+      const text = searchText([readme, (entry.tags ?? []).join(' '), (entry.variants ?? []).map((variant) => variant.description ?? '').join(' ')].join('\n\n'));
+      if (text.length > 0) {
+        entries.push({ b: text, r: `/website/${group}/${key}`, s: label, t: entry.name });
+      }
     }
   }
   return entries;

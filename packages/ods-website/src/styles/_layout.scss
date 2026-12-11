@@ -1,0 +1,114 @@
+@use '@ovhcloud/ods-react/style' as ods;
+
+// Shared layout of the website components and recipes. Recipes read these values and mixins
+// through `@use '…/styles/layout' as layout;` and never write a media query or a raw size.
+
+// Source container: it steps with the breakpoints, 720px from the tablet breakpoint, 960px from
+// the desktop one, 1280px from the large screen one, and 1320px (the largest step) from the
+// widescreen one. $website-content-max-width is that largest step. The 760px text column is the
+// source's measure for running text.
+$website-container-max-width-tablet: 720px;
+$website-container-max-width-desktop: 960px;
+$website-container-max-width-large-screen: 1280px;
+$website-content-max-width: 1320px;
+$website-text-max-width: 760px;
+
+// Aside column beside the main content of a framed FAQ, from the desktop breakpoint (400px in the source).
+$website-aside-width: ods.px-to-rem(400px);
+
+// Source hero title: 54px, with the line height of the source titles.
+$website-display-font-size: ods.px-to-rem(54px);
+$website-display-line-height: 1.15;
+
+/// Content from the tablet breakpoint up.
+@mixin from-tablet {
+  @media (min-width: ods.$ods-breakpoint-tablet) {
+    @content;
+  }
+}
+
+/// Content from the desktop breakpoint up.
+@mixin from-desktop {
+  @media (min-width: ods.$ods-breakpoint-desktop) {
+    @content;
+  }
+}
+
+/// Content below the desktop breakpoint.
+@mixin until-desktop {
+  @media not all and (min-width: ods.$ods-breakpoint-desktop) {
+    @content;
+  }
+}
+
+/// Content from the large screen breakpoint up.
+@mixin from-large-screen {
+  @media (min-width: ods.$ods-breakpoint-large-screen) {
+    @content;
+  }
+}
+
+/// Content from the widescreen breakpoint up.
+@mixin from-widescreen {
+  @media (min-width: ods.$ods-breakpoint-widescreen) {
+    @content;
+  }
+}
+
+/// Content below the tablet breakpoint. Written as a negated range so that no arithmetic
+/// (and no raw number) is needed in the query.
+@mixin until-tablet {
+  @media not all and (min-width: ods.$ods-breakpoint-tablet) {
+    @content;
+  }
+}
+
+/// Full-width box whose content is centred in the website container. The box keeps its own background
+/// across the page, and its inline padding steps with the breakpoints, like the max-width of the container.
+@mixin full-width-container {
+  @include until-tablet {
+    padding-inline: var(--ods-semantic-size-space-gap-group);
+  }
+
+  @include from-tablet {
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-container-max-width-tablet) / 2));
+  }
+
+  @include from-desktop {
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-container-max-width-desktop) / 2));
+  }
+
+  @include from-large-screen {
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-container-max-width-large-screen) / 2));
+  }
+
+  @include from-widescreen {
+    padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-content-max-width) / 2));
+  }
+
+  width: 100%;
+}
+
+/// Centred content box of the website, stepping its max-width with the breakpoints, with the
+/// inline padding of the design system.
+@mixin container {
+  @include from-tablet {
+    max-width: $website-container-max-width-tablet;
+  }
+
+  @include from-desktop {
+    max-width: $website-container-max-width-desktop;
+  }
+
+  @include from-large-screen {
+    max-width: $website-container-max-width-large-screen;
+  }
+
+  @include from-widescreen {
+    max-width: $website-content-max-width;
+  }
+
+  margin-inline: auto;
+  padding-inline: var(--ods-semantic-size-space-gap-group);
+  width: 100%;
+}

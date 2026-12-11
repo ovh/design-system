@@ -1,0 +1,81 @@
+@use '@ovhcloud/ods-react/style' as ods;
+@use '../../styles/link' as link;
+
+.rich-text {
+  // A long URL or domain wraps inside its column instead of widening the page.
+  overflow-wrap: anywhere;
+  color: var(--ods-semantic-color-content-text);
+
+  p {
+    @include ods.ods-text-paragraph;
+  }
+
+  p + p,
+  p + ul,
+  p + ol,
+  ul + p,
+  ol + p {
+    margin-block-start: var(--ods-semantic-size-space-gap-block);
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding-inline-start: calc(var(--ods-semantic-size-space-inset-inline) * 2);
+  }
+
+  ul + ul,
+  ol + ol,
+  ul + ol,
+  ol + ul {
+    margin-block-start: var(--ods-semantic-size-space-gap-block);
+  }
+
+  li {
+    @include ods.ods-text-paragraph;
+  }
+
+  li + li {
+    margin-block-start: var(--ods-semantic-size-space-gap-inline);
+  }
+
+  h2 {
+    @include ods.ods-text-heading-2;
+  }
+
+  h3 {
+    @include ods.ods-text-heading-3;
+  }
+
+  h4 {
+    @include ods.ods-text-heading-4;
+  }
+
+  strong {
+    font-weight: var(--ods-semantic-font-weight-bold);
+  }
+
+  a {
+    @include link.inline-link;
+  }
+
+  table {
+    margin-block-start: var(--ods-semantic-size-space-gap-block);
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    @include ods.ods-text-paragraph;
+
+    border-block-end: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-neutral-subtle);
+    padding: var(--ods-semantic-size-space-inset-block-compact) var(--ods-semantic-size-space-inset-inline);
+    vertical-align: top;
+    text-align: start;
+  }
+
+  th {
+    font-weight: var(--ods-semantic-font-weight-bold);
+  }
+}

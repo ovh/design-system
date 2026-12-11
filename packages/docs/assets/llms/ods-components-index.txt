@@ -217,7 +217,7 @@
 
 - [Overview](./react-components-message-bubble.txt) (~181 tokens)
 - [Documentation](./react-components-message-bubble--documentation.txt) (~532 tokens)
-- [Technical Information](./react-components-message-bubble--technical-information.txt) (~336 tokens)
+- [Technical Information](./react-components-message-bubble--technical-information.txt) (~337 tokens)
 - [Examples](./react-components-message-bubble--examples.txt) (~125 tokens)
 
 ## Meter

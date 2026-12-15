@@ -7189,6 +7189,11 @@ import { default as axe } from 'axe-core';
 import { Page } from 'puppeteer';
 declare global {
     interface Window {
+        __STORYBOOK_PREVIEW__?: {
+            currentRender?: {
+                phase?: string;
+            };
+        };
         axe: typeof axe;
     }
 }

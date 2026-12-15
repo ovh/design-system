@@ -3,17 +3,37 @@ import { type Page } from 'puppeteer';
 
 declare global {
   interface Window {
+    __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } },
     axe: typeof axe,
   }
+}
+
+async function waitForAnimations(page: Page): Promise<void> {
+  await page.waitForFunction(() => document.getAnimations().every((animation) => (
+    animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity
+  )));
 }
 
 async function gotoStory(page: Page, story: string): Promise<void> {
   const uriPart = story.replace('/', '--');
 
-  // waitForNavigation after goto is a race: it waits for a navigation that may already
-  // have happened, hanging 30s on slow machines. networkidle0 gives the same settling
-  // deterministically.
-  await page.goto(`http://localhost:3000/iframe.html?args=&id=tests-${uriPart}&viewMode=story`, { waitUntil: ['load', 'networkidle0'] });
+  await page.goto(`http://localhost:3000/iframe.html?args=&id=tests-${uriPart}&viewMode=story`);
+
+  // networkidle0 also works but costs about a second per story. The sb-show-main body class is no
+  // signal: Storybook adds it before React mounts the story, which lags on a cold Vite server.
+  await page.waitForFunction(() => document.body.classList.contains('sb-show-errordisplay')
+    || ['completed', 'afterEach', 'finished'].includes(window.__STORYBOOK_PREVIEW__?.currentRender?.phase ?? ''));
+
+  if (await page.$('body.sb-show-errordisplay')) {
+    throw new Error(`The story ${story} did not render: ${await page.$eval('#error-message', (el) => el.textContent)}`);
+  }
+
+  // An opening overlay moves until its entry animation ends, and text metrics change once the
+  // theme fonts have loaded.
+  await waitForAnimations(page);
+  await page.evaluate(async() => {
+    await document.fonts.ready;
+  });
 }
 
 /* Headless Chrome denies clipboard writes even with the permission granted, and the rejected
@@ -68,9 +88,7 @@ async function getA11yViolations(page: Page, { knownIssues = {} }: { knownIssues
   }
 
   // A fading element has a lower contrast than its settled state.
-  await page.waitForFunction(() => document.getAnimations().every((animation) => (
-    animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity
-  )));
+  await waitForAnimations(page);
 
   if (!await page.evaluate(() => 'axe' in window)) {
     await page.evaluate(axe.source);

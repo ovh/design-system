@@ -241,7 +241,7 @@ interface BreadcrumbLinkProp<T extends ElementType = 'a'> {
     /** @internal */
     isLast?: boolean;
 }
-declare const BreadcrumbLink: import('react').ForwardRefExoticComponent<Omit<BreadcrumbLinkProp<ElementType> & Omit<Omit<any, "ref">, keyof BreadcrumbLinkProp<T>>, "ref"> & import('react').RefAttributes<HTMLSpanElement | HTMLAnchorElement>>;
+declare const BreadcrumbLink: import('react').ForwardRefExoticComponent<Omit<BreadcrumbLinkProp<ElementType> & Omit<Omit<any, "ref">, keyof BreadcrumbLinkProp<"a">>, "ref"> & import('react').RefAttributes<HTMLSpanElement | HTMLAnchorElement>>;
 export { BreadcrumbLink, type BreadcrumbLinkProp, };
 
 // ==================== components/breadcrumb/src/components/breadcrumb-separator/BreadcrumbSeparator.d.ts ====================
@@ -345,7 +345,7 @@ import { BreadcrumbItem, BreadcrumbItemProp } from './components/breadcrumb-item
 import { BreadcrumbLink, BreadcrumbLinkProp } from './components/breadcrumb-link/BreadcrumbLink';
 declare const Breadcrumb: import('react').FC<BreadcrumbProp> & {
     Item: import('react').FC<BreadcrumbItemProp>;
-    Link: import('react').ForwardRefExoticComponent<Omit<BreadcrumbLinkProp<import('react').ElementType> & Omit<Omit<any, "ref">, keyof BreadcrumbLinkProp<T>>, "ref"> & import('react').RefAttributes<HTMLSpanElement | HTMLAnchorElement>>;
+    Link: import('react').ForwardRefExoticComponent<Omit<BreadcrumbLinkProp<import('react').ElementType> & Omit<Omit<any, "ref">, keyof BreadcrumbLinkProp<"a">>, "ref"> & import('react').RefAttributes<HTMLSpanElement | HTMLAnchorElement>>;
 };
 export { Breadcrumb };
 export { BreadcrumbItem, BreadcrumbLink };
@@ -3440,7 +3440,7 @@ interface LinkProp<T extends ElementType = 'a'> {
      */
     disabled?: boolean;
 }
-declare const Link: import('react').ForwardRefExoticComponent<Omit<LinkProp<ElementType> & Omit<any, keyof LinkProp<T>>, "ref"> & import('react').RefAttributes<HTMLAnchorElement>>;
+declare const Link: import('react').ForwardRefExoticComponent<Omit<LinkProp<ElementType> & Omit<any, keyof LinkProp<"a">>, "ref"> & import('react').RefAttributes<HTMLAnchorElement>>;
 export { Link, type LinkProp, };
 
 // ==================== components/link/src/index.d.ts ====================

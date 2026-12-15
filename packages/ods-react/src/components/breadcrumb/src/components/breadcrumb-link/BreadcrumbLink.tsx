@@ -14,12 +14,13 @@ interface BreadcrumbLinkProp<T extends ElementType = 'a'> {
   isLast?: boolean,
 }
 
+// `keyof BreadcrumbLinkProp` without T: forwardRef drops the generic, so the published types cannot name it.
 const BreadcrumbLink = forwardRef(function BreadcrumbLink<T extends ElementType>({
   as,
   autoFocus,
   isLast,
   ...props
-}: BreadcrumbLinkProp<T> & Omit<ComponentPropsWithoutRef<T>, keyof BreadcrumbLinkProp<T>>, ref: ForwardedRef<HTMLAnchorElement | HTMLSpanElement>): JSX.Element {
+}: BreadcrumbLinkProp<T> & Omit<ComponentPropsWithoutRef<T>, keyof BreadcrumbLinkProp>, ref: ForwardedRef<HTMLAnchorElement | HTMLSpanElement>): JSX.Element {
   const anchorRef = useRef<HTMLAnchorElement>(null);
   const spanRef = useRef<HTMLSpanElement>(null);
 

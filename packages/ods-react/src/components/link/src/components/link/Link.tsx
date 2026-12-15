@@ -24,12 +24,13 @@ interface LinkProp<T extends ElementType = 'a'> {
   disabled?: boolean,
 }
 
+// `keyof LinkProp` without T: forwardRef drops the generic, so the published types cannot name it.
 const Link = forwardRef(function Link<T extends ElementType>({
   as,
   className,
   disabled = false,
   ...props
-}: LinkProp<T> & Omit<ComponentPropsWithRef<T>, keyof LinkProp<T>>, ref: ForwardedRef<HTMLAnchorElement>): JSX.Element {
+}: LinkProp<T> & Omit<ComponentPropsWithRef<T>, keyof LinkProp>, ref: ForwardedRef<HTMLAnchorElement>): JSX.Element {
   const Component = as || 'a';
   const { children, ...linkProps } = props;
 

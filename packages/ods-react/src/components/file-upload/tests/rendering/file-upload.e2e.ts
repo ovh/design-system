@@ -38,4 +38,18 @@ describe('FileUpload rendering', () => {
       expect(await getErrorInks()).toEqual(['rgb(4, 5, 6)', 'rgb(4, 5, 6)']);
     });
   });
+
+  describe('in a scroll container', () => {
+    it('should not let the hidden input extend the document', async() => {
+      await gotoStory(page, 'rendering/in-scroll-container');
+      await page.waitForSelector('[data-ods="file-upload"] input');
+
+      const [scrollHeight, clientHeight] = await page.evaluate(() => [
+        document.documentElement.scrollHeight,
+        document.documentElement.clientHeight,
+      ]);
+
+      expect(scrollHeight).toBe(clientHeight);
+    });
+  });
 });

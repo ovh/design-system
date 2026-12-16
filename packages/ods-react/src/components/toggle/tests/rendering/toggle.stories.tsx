@@ -20,6 +20,16 @@ export const customStyle = () => (
   </Toggle>
 );
 
+export const inScrollContainer = () => (
+  <div style={{ height: '100px', overflow: 'auto' }}>
+    { /* Taller than the viewport: a shorter spacer keeps the hidden input in view and the test passes without the fix. */ }
+    <div style={{ height: '2000px' }} />
+    <Toggle>
+      <ToggleControl />
+    </Toggle>
+  </div>
+);
+
 export const render = () => (
   <Toggle data-testid="render">
     <ToggleControl />

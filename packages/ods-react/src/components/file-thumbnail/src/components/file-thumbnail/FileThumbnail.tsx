@@ -75,8 +75,10 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
   }, [file]);
   const isInProgress = isUploading(progress);
 
+  // Exposing the disabled state makes the dimmed texts part of an inactive component, which WCAG 1.4.3 exempts.
   return (
     <div
+      aria-disabled={ disabled || undefined }
       className={ classNames(
         style['file-thumbnail'],
         { [ style[ 'file-thumbnail--disabled' ] ]: disabled },
@@ -85,6 +87,7 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
       )}
       data-ods="file-thumbnail"
       ref={ ref }
+      role="group"
       { ...props }>
       {
         (preview && !imageError)

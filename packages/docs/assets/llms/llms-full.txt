@@ -8059,7 +8059,7 @@ Remove Action:
 ### States
 
 - Default: Thumbnail or fallback icon displayed with full metadata and remove button.
-- Read-only: Removal button disabled.
+- Disabled: Thumbnail dimmed and removal button disabled. To keep a file readable without letting users remove it, set `dismissible` to `false` instead.
 - Loading: Progress Bar shown in place of file size while file uploads.
 - Error: Error icon shown with a short error message (e.g., "Preview unavailable" or "Upload failed"); file name and extension remain visible.
 

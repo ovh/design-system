@@ -27,7 +27,9 @@ Commits made directly on a release branch come back to `master` as new commits, 
 
 ### 2. Add a "What's New" entry
 
-Edit `packages/docs/src/content/guides/whats-new.mdx` (the current major version; previous majors have their own `whats-new-vX.mdx` page), add a short description of the release, and commit it. Your working tree must be clean before the next step.
+Edit `packages/docs/src/content/guides/whats-new.mdx` (the current major version; previous majors have their own `whats-new-vX.mdx` page), add a short description of the release, and commit it. The entry of a final version replaces the entries of its prereleases. Run `pnpm build:prod && pnpm doc && pnpm --filter @ovhcloud/ods-docs run build` first and commit the regenerated `packages/docs/assets/llms` with the entry, so that the CI of this commit passes too. Your working tree must be clean before the next step.
+
+Then push the release branch: the version command pushes to it, and refuses to run while `origin` does not have it.
 
 ### 3. Bump the version
 
@@ -35,13 +37,15 @@ Run `pnpm ods:<VERSION_TYPE>` (see the table below to choose the type). This bum
 
 Before committing, the command rebuilds every package and regenerates the LLM documentation (`packages/docs/assets/llms`), which embeds the version number. This takes several minutes. The CI rebuilds the same files and stops if they differ from the committed ones.
 
-The release commit must be GPG-signed with a key our CI knows (`commit.gpgsign true`): the CI silently ignores a tag on an unsigned commit.
+The release commit and its tag must be GPG-signed with a key our CI knows (`commit.gpgsign true`, `tag.gpgsign true`): the CI silently ignores a tag on an unsigned commit. Only the ODS core team can push a `v*` tag.
 
 Once the tag is pushed, our CI takes over and the release is out shortly after.
 
 ### 4. Merge back to `master`
 
-Open a pull request from your release branch to `master` and rebase-merge it, so the version bump, changelogs, and "What's New" entry land on `master` before the next release branch is cut. Do not merge back a fix for an older line: port the fix to `master` on its own.
+Open a pull request from your release branch to `master` and rebase-merge it, so the version bump, changelogs, and "What's New" entry land on `master` before the next release branch is cut. Like any pull request to `master`, it needs the approval of a code owner other than the last pusher. Do not merge back a fix for an older line: port the fix to `master` on its own.
+
+You can then remove the graft with the `git replace -d` command that the version command printed.
 
 ## What the CI does
 
@@ -50,7 +54,7 @@ Our internal CI runs the release workflow, defined outside this repository, on e
 1. It builds the packages, the API documentation and the documentation site, and fails if `packages/docs/assets/llms` differs from the committed files.
 2. It publishes every public package listed by `pnpm exec lerna list` (`@ovhcloud/ods-react`, `@ovhcloud/ods-recipes`, `@ovhcloud/ods-themes`, `@ovhcloud/ods-docs`, `@ovhcloud/ods-mcp`, `@ovhcloud/ods-tailwind` and `@ovhcloud/ods-migrate`) to the internal registry. Only the newest final version gets `latest`: a prerelease gets `alpha` (`alpha-<major>` for an older major), an older final version `latest-<major>` (`latest-<major>.<minor>` within the newest major).
 3. It opens the npm sync pull request, which a maintainer must approve. The packages reach npmjs.com once that pull request is merged. The sync refuses a final version older than the newest one it already published, since npmjs.com could make it `latest`, and skips a version it already lists, so running it again is safe.
-4. It rebuilds the GitHub Pages site from the published documentation packages (`@ovhcloud/ods-storybook` up to 19.7.3, `@ovhcloud/ods-docs` after) and pushes it to the `gh-pages` branch. `latest` only moves forward: a prerelease or a fix for an older line leaves it on the newest final version.
+4. It rebuilds the GitHub Pages site from the published documentation packages (`@ovhcloud/ods-storybook` up to 19.7.3, `@ovhcloud/ods-docs` after) and pushes it to the `gh-pages` branch, which GitHub Pages then deploys with its own Actions run, `pages-build-deployment`. `latest` only moves forward: a prerelease or a fix for an older line leaves it on the newest final version.
 
 The documentation site is static, and its pages are pre-rendered: each one is a folder (`<route>/index.html`) whose assets are relative to it. Wherever it is hosted, the host must:
 

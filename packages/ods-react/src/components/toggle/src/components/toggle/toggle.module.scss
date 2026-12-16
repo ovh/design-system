@@ -1,6 +1,9 @@
 @layer ods-atoms {
+  // Ark's hidden input is absolute with no inset: without a positioned ancestor, it stretches the
+  // page from inside a scroll container. The control is positioned, but the input is its sibling.
   .toggle {
     display: inline-flex;
+    position: relative;
     gap: var(--ods-semantic-size-space-gap-block) var(--ods-semantic-size-space-gap-inline);
     cursor: pointer;
   }

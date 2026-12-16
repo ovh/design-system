@@ -16,4 +16,18 @@ describe('Checkbox rendering', () => {
       expect(await background()).toBe(highlight);
     });
   });
+
+  describe('in a scroll container', () => {
+    it('should not let the hidden input extend the document', async() => {
+      await gotoStory(page, 'rendering/in-scroll-container');
+      await page.waitForSelector('[data-ods="checkbox"] input');
+
+      const [scrollHeight, clientHeight] = await page.evaluate(() => [
+        document.documentElement.scrollHeight,
+        document.documentElement.clientHeight,
+      ]);
+
+      expect(scrollHeight).toBe(clientHeight);
+    });
+  });
 });

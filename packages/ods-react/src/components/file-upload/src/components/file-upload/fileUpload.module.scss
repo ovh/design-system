@@ -1,4 +1,6 @@
 @layer ods-organisms {
+  // Ark's hidden input is absolute with no inset: without a positioned ancestor, it stretches the
+  // page from inside a scroll container.
   .file-upload {
     --ods-file-upload-item-background-color-hover: var(--ods-semantic-color-interaction-highlight);
     --ods-file-upload-item-border-radius: calc(var(--ods-semantic-size-radius-container) / 2);
@@ -7,6 +9,7 @@
     --ods-file-upload-padding-vertical: var(--ods-semantic-size-space-inset-block);
 
     display: inline-flex;
+    position: relative;
     flex-flow: column;
     row-gap: var(--ods-semantic-size-space-gap-block);
     color: var(--ods-semantic-color-content-text);

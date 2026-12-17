@@ -331,6 +331,19 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  await check('a click on a link of the preview does not leave the page (hero)', async () => {
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await waitHydrated(page);
+    const before = page.url();
+    const link = page.locator('[class*="website-preview"] a[href]').first();
+    const href = await link.getAttribute('href');
+    await link.click();
+    await page.waitForTimeout(500);
+    if (page.url() !== before) {
+      throw new Error(`the click on ${href} navigated to ${page.url()}`);
+    }
+  });
+
   await check('the submit button of the search hero sits on the input, not on its label', async () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });

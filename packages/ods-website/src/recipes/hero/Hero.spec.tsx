@@ -188,7 +188,10 @@ describe('Hero', () => {
     it('shows the label above the field, and no placeholder when none is given', () => {
       render(<Hero {...searchProps} />);
 
-      expect(screen.getByText('Search a domain', { selector: 'label' })).toBeVisible();
+      // jsdom computes no clip, so toBeVisible() would pass inside VisuallyHidden too: the label must not be in it.
+      const label = screen.getByText('Search a domain', { selector: 'label' });
+      expect(label).toBeVisible();
+      expect(label.closest('[data-ods="visually-hidden"]')).toBeNull();
       expect(screen.getByRole('textbox', { name: 'Search a domain' })).not.toHaveAttribute('placeholder');
     });
 

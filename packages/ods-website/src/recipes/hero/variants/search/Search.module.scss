@@ -55,11 +55,12 @@
 }
 
 // The search bar across the bottom edge of the card, on the raised surface so that the field and its button read.
+// The field holds its label above the input: the button aligns on the end edge, the input's, not on the label.
 .hero-search__form {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ods-semantic-size-space-gap-inline);
-  align-items: center;
+  align-items: flex-end;
   background-color: var(--ods-semantic-color-surface-raised);
   padding: var(--ods-semantic-size-space-gap-group);
 }

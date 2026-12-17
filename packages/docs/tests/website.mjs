@@ -327,6 +327,26 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  await check('the submit button of the search hero sits on the input, not on its label', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+    await variantTabs.first().waitFor({ timeout: 15000 });
+    await variantTabs.filter({ hasText: 'Search' }).click();
+    const search = page.locator('article.doc').getByRole('search').first();
+    await search.waitFor({ timeout: 5000 });
+    const boxes = await search.evaluate((form) => {
+      const box = (element) => element.getBoundingClientRect();
+      // The box of the ODS Input is its wrapper, around the field.
+      const input = form.querySelector('input');
+      return { button: box(form.querySelector('button[type="submit"]')), input: box(input.parentElement), label: box(form.querySelector('label')) };
+    });
+    await page.setViewportSize({ width: 1280, height: 720 });
+    // The field is the label above the input: the button ends where the input does, not halfway down the label.
+    if (Math.abs(boxes.button.bottom - boxes.input.bottom) > 1) {
+      throw new Error(`button ${Math.round(boxes.button.top)}-${Math.round(boxes.button.bottom)}, input ${Math.round(boxes.input.top)}-${Math.round(boxes.input.bottom)}, label ${Math.round(boxes.label.top)}-${Math.round(boxes.label.bottom)}`);
+    }
+  });
+
   // Brand and colour scheme, set the way the docs' controls store them (localStorage), then each recipe
   // page: no page error, a screenshot of its preview, and the hero title readable on every variant's surface.
   const THEMES = [['blue-jeans', 'light'], ['blue-jeans', 'dark'], ['default', 'light'], ['default', 'dark'], ['white-label', 'light'], ['white-label', 'dark']];

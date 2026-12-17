@@ -67,6 +67,18 @@ describe('Hero', () => {
       expect(breadcrumb.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
+    it('puts the breadcrumb in the breadcrumb slot, which gives it the on-brand colours', () => {
+      render(
+        <Hero
+          breadcrumb={<nav aria-label="Breadcrumb" />}
+          title="Choose the right server"
+          variant="split"
+        />,
+      );
+
+      expect(screen.getByRole('navigation', { name: 'Breadcrumb' }).parentElement).toHaveClass('hero__breadcrumb');
+    });
+
     it('behaves as split when no variant is given', () => {
       const { container } = render(<Hero media={media} title="Choose the right server" />);
 

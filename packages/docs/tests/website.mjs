@@ -478,8 +478,9 @@ async function suite(browser, { base, version }) {
     for (let el = description; el && surface === 'rgba(0, 0, 0, 0)'; el = el.parentElement) {
       surface = getComputedStyle(el).backgroundColor;
     }
+    // A focus as from the keyboard, so that the focus ring shows: the check fails when it does not, rather than skip it.
     const read = (element) => {
-      element.focus();
+      element.focus({ focusVisible: true });
       return {
         color: getComputedStyle(element).color,
         focusVisible: element.matches(':focus-visible'),
@@ -522,8 +523,10 @@ async function suite(browser, { base, version }) {
         if (ratio < 4.5) {
           problems.push(`${brand} ${mode} ${name} ${ratio.toFixed(2)}:1`);
         }
-        // A focus ring is a graphical object: 3:1 against the band.
-        if (focusVisible && contrast(outline, slots.surface) < 3) {
+        // A focus ring is a graphical object: 3:1 against the band. The links of the slots must show it.
+        if (name !== 'richText' && !focusVisible) {
+          problems.push(`${brand} ${mode} ${name}: no focus ring to check, the link does not match :focus-visible`);
+        } else if (focusVisible && contrast(outline, slots.surface) < 3) {
           problems.push(`${brand} ${mode} ${name} focus ring ${contrast(outline, slots.surface).toFixed(2)}:1`);
         }
       }

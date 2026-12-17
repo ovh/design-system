@@ -280,7 +280,7 @@ function isRawProperty(property) {
 }
 
 /** Returns the violations of one declaration value; raw-value is reported once per declaration. */
-function checkValue({ value, property, raw, typography, context, file, line }) {
+function checkValue({ value, property, raw, typography, fontFamily = false, context, file, line }) {
   const violations = [];
   const report = (rule, token, text) =>
     violations.push({ file, line: lineOf(value, line, token?.start ?? 0), rule, value: text ?? token.text });
@@ -344,10 +344,11 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
         reportRaw(token);
       }
     }
-    // A font name is a raw value, whether it is a keyword or a string: the family is a theme token, or inherited.
-    if (property === 'font-family' && !isFontFamilyAllowed(flat, tokens)) {
-      reportRaw(null, value.trim());
-    }
+  }
+
+  // A font name is a raw value, whether it is a keyword or a string: the family is a theme token, or inherited.
+  if (fontFamily && !isFontFamilyAllowed(flat, context)) {
+    reportRaw(null, value.trim());
   }
 
   if (typography) {
@@ -413,12 +414,19 @@ function isNumberAllowed(token, property, calcHoldsToken) {
   return false;
 }
 
-/** A font family is one ODS token (a `var(--ods-…)` with no fallback font), or a CSS-wide keyword. */
-function isFontFamilyAllowed(value, tokens) {
-  if (CSS_WIDE_KEYWORDS.has(value.trim().toLowerCase())) {
+/**
+ * A font family is a CSS-wide keyword, or one `var()` and nothing else: an ODS token, or a custom property of the file,
+ * whose own declaration is checked as a font family. No fallback and no list: each ODS family token holds a whole
+ * stack that ends with a generic family, so a second family never applies, and a fallback applies only where the
+ * theme lacks the token, as a raw font.
+ */
+function isFontFamilyAllowed(value, context) {
+  const trimmed = value.trim();
+  if (CSS_WIDE_KEYWORDS.has(trimmed.toLowerCase())) {
     return true;
   }
-  return !/["']/.test(value) && tokens.length > 0 && tokens.every((token) => token.kind === 'var' && token.name.startsWith('--ods-'));
+  const name = /^var\(\s*(--[\w-]+)\s*\)$/.exec(trimmed)?.[1];
+  return name !== undefined && (name.startsWith('--ods-') || context.localCustomProperties.has(name));
 }
 
 /** Keywords that stand for a raw size: the thin, medium and thick widths, and a font weight by name. */
@@ -466,6 +474,10 @@ export function checkStylesheet(source, file, knownTokens) {
   };
   const referencedCustomProperties = new Set();
   const declarations = [];
+  const localCustomPropertyValues = new Map();
+  // The custom properties of the file that a font-family declaration reads, directly or through another one.
+  const fontFamilyCustomProperties = new Set();
+  const localReferences = (value) => [...value.matchAll(/var\(\s*(--[\w-]+)/g)].map((match) => match[1]).filter((name) => !name.startsWith('--ods-'));
 
   root.walkAtRules('use', (rule) => {
     const match = USE_PATTERN.exec(rule.params);
@@ -486,8 +498,11 @@ export function checkStylesheet(source, file, knownTokens) {
     declarations.push(decl);
     if (decl.prop.startsWith('--')) {
       context.localCustomProperties.add(decl.prop);
+      localCustomPropertyValues.set(decl.prop, [...(localCustomPropertyValues.get(decl.prop) ?? []), decl.value]);
     } else if (decl.prop.startsWith('$')) {
       context.localSassVariables.add(decl.prop.slice(1));
+    } else if (decl.prop.toLowerCase().replace(VENDOR_PREFIX, '') === 'font-family') {
+      localReferences(decl.value).forEach((name) => fontFamilyCustomProperties.add(name));
     }
     for (const match of decl.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
       if (!match[1].startsWith('--ods-')) {
@@ -495,6 +510,12 @@ export function checkStylesheet(source, file, knownTokens) {
       }
     }
   });
+
+  for (const name of fontFamilyCustomProperties) {
+    for (const value of localCustomPropertyValues.get(name) ?? []) {
+      localReferences(value).forEach((reference) => fontFamilyCustomProperties.add(reference));
+    }
+  }
 
   const violations = [];
   for (const decl of declarations) {
@@ -514,7 +535,7 @@ export function checkStylesheet(source, file, knownTokens) {
         continue;
       }
       const raw = name.startsWith('--ods-') || referencedCustomProperties.has(name);
-      violations.push(...checkValue({ ...base, property: name, raw, typography: null }));
+      violations.push(...checkValue({ ...base, property: name, raw, typography: null, fontFamily: fontFamilyCustomProperties.has(decl.prop) }));
     } else if (name.startsWith('$')) {
       // The layout module declares the source measures, and nothing else may hold a raw value.
       const isSourceMeasure = isLayoutFile && SOURCE_MEASURES.has(name.slice(1));
@@ -526,6 +547,7 @@ export function checkStylesheet(source, file, knownTokens) {
           property,
           raw: isRawProperty(property),
           typography: TYPOGRAPHY_PROPERTIES.has(property) ? property : null,
+          fontFamily: property === 'font-family',
         }),
       );
     }

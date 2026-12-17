@@ -96,6 +96,12 @@ function checkExamples(module) {
   if (unknown.length) {
     throw new Error(`Recipe "${module.metadata.name}" has the examples ${unknown.map((key) => `"${key}"`).join(', ')}, which are neither a declared variant nor "${DEFAULT_EXAMPLE}" for a recipe without variants.`);
   }
+
+  const missing = module.examples ? allowed.filter((key) => !(key in module.examples)) : [];
+
+  if (missing.length) {
+    throw new Error(`Recipe "${module.metadata.name}" has examples but none for ${missing.map((key) => `"${key}"`).join(', ')}: give one per declared variant, or "${DEFAULT_EXAMPLE}" for a recipe without variants.`);
+  }
 }
 
 async function getComponentReadMe(src) {
@@ -136,7 +142,11 @@ async function getImportedOdsComponents(src) {
     const oneliner = fileContent.split(/\r?\n/).join(' ');
 
     for (const match of oneliner.matchAll(/import\s+\{([^}]*)}\s+from\s+'@ovhcloud\/ods-react'/g)) {
-      odsImports = odsImports.concat(match[1].split(',').map((s) => s.trim()).filter(Boolean));
+      // "Button as OdsButton" uses Button; "type ButtonProp" is no component.
+      odsImports = odsImports.concat(match[1].split(',')
+        .map((specifier) => specifier.trim())
+        .filter((specifier) => specifier && !/^type\s/.test(specifier))
+        .map((specifier) => specifier.split(/\s+as\s+/)[0]));
     }
   }
 

@@ -80,6 +80,12 @@ describe('getComponentData', () => {
     assert.deepEqual(data.odsComponents, ['Button', 'Text']);
   });
 
+  it('records the exported name of an aliased import and leaves out the type-only ones', async () => {
+    const data = await getComponentData(fixture('aliased-imports'), metadata('aliased-imports'));
+
+    assert.deepEqual(data.odsComponents, ['Button', 'Text']);
+  });
+
   it('rejects a declared variant that has no folder, naming the recipe and the variant', async () => {
     await assert.rejects(
       getComponentData(fixture('missing-folder'), metadata('missing-folder', ['a', 'b'])),
@@ -131,6 +137,22 @@ describe('getComponentData', () => {
   it('accepts the examples keyed by a declared variant or by default', async () => {
     await getComponentData(fixture('with-variants'), metadata('with-variants', ['a', 'b'], { a: {}, b: {} }));
     await getComponentData(fixture('plain'), metadata('plain', undefined, { default: {} }));
+  });
+
+  it('rejects examples that leave out a declared variant, or default on a recipe without variants', async () => {
+    await assert.rejects(
+      getComponentData(fixture('with-variants'), metadata('with-variants', ['a', 'b'], { a: {} })),
+      (error) => {
+        assert.match(error.message, /"with-variants"/);
+        assert.match(error.message, /"b"/);
+        assert.match(error.message, /examples/);
+        return true;
+      },
+    );
+    await assert.rejects(
+      getComponentData(fixture('plain'), metadata('plain', undefined, {})),
+      /"plain".*"default"/,
+    );
   });
 
   it('rejects an example keyed by neither a declared variant nor default, naming the recipe and the key', async () => {

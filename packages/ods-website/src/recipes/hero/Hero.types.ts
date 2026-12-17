@@ -11,7 +11,7 @@ type HeroBaseProp = {
 };
 
 type HeroSplitProp = HeroBaseProp & {
-  /** A breadcrumb, passed as an element (an ODS Breadcrumb), rendered above the eyebrow. */
+  /** A breadcrumb, passed as an element (an ODS Breadcrumb), rendered above the eyebrow in the on-brand colours of the band. */
   breadcrumb?: ReactNode,
   eyebrow?: ReactNode,
   features?: string[],

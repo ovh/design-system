@@ -17,7 +17,7 @@ The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero
 
 - Use one hero per page, at the top, with `headingLevel` left at 1 for the page's main title.
 - Pass the image `alt` as a text that describes what the image shows. Pass `alt=""` for a decorative image.
-- Pass `breadcrumb` as an element, for example an ODS Breadcrumb, when the page sits below other pages.
+- Pass `breadcrumb` as an element, for example an ODS Breadcrumb, when the page sits below other pages. The breadcrumb and the description take the on-brand content colour of the band for their text, their links and their focus ring, so that an ODS Breadcrumb or a `RichText` reads on it.
 - Give each call to action a label that says what the link does, and pass `href` for each.
 - Pass the tracking and CMS editing attributes in the action or the media object, for example `data-tc-clic` on an action or `data-dam-id` on the media.
 - Pass `inputName` and `searchLabel` in the language of the page, and point `action` at the URL that answers the query. `searchLabel` is the visible label of the field, above it; `searchPlaceholder` is an optional example of a query, like `example.com`, not a replacement for the label.

@@ -44,6 +44,19 @@ describe('checkStylesheet', () => {
     expectRules('.a { --a-gap: var(--ods-semantic-size-space-gap-block); gap: var(--a-gap); }', []);
   });
 
+  it('accepts a locally declared custom property that holds a font family token, as a font family', () => {
+    expectRules('.a { --a-font: var(--ods-semantic-font-family-body); font-family: var(--a-font); }', []);
+  });
+
+  it('reports, at its declaration, a local custom property that a font family reads and that holds a font name', () => {
+    const [violation] = expectRules('.a { --a-font: Georgia, serif; font-family: var(--a-font); }', ['raw-value']);
+    assert.equal(violation.value, 'Georgia, serif');
+  });
+
+  it('reports a font name that a font family reads through two local custom properties', () => {
+    expectRules('.a { --a-font: Georgia; --b-font: var(--a-font); font-family: var(--b-font); }', ['raw-value']);
+  });
+
   it('reports the three declarations of the review, with the padding', () => {
     const source = [
       '.a {',
@@ -239,6 +252,8 @@ const CASES = [
   ['a font family named by keywords', '.a { font-family: Georgia, serif; }', ['raw-value']],
   ['a font family named by a string', '.a { font-family: "Source Sans Pro"; }', ['raw-value']],
   ['a font family token with a fallback font', '.a { font-family: var(--ods-semantic-font-family-body, sans-serif); }', ['raw-value']],
+  ['a font family token with a token as fallback', '.a { font-family: var(--ods-semantic-font-family-body, var(--ods-semantic-font-family-heading)); }', ['raw-value']],
+  ['a list of font family tokens', '.a { font-family: var(--ods-semantic-font-family-body), var(--ods-semantic-font-family-heading); }', ['raw-value']],
   ['a font family token is allowed', '.a { font-family: var(--ods-semantic-font-family-body); }', []],
   ['font-family: inherit is allowed', '.a { font-family: inherit; }', []],
   ['a local Sass variable in @media', '@media (min-width: $breakpoint) { .a { color: var(--ods-semantic-color-content-text); } }', ['raw-value']],

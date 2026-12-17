@@ -727,6 +727,22 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  await check('each Website gallery has a Markdown link to the llms document of its group', async () => {
+    const hrefs = [];
+    for (const group of ['components', 'recipes']) {
+      await page.goto(`${root}/website/${group}`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[class*="website-gallery__card-title"] a').first().waitFor({ timeout: 15000 });
+      const link = page.locator('[data-testid="view-as-markdown"]');
+      const href = await link.count() ? await link.getAttribute('href') : null;
+      if (!href?.endsWith(`/llms/website-${group}.txt`)) {
+        hrefs.push(`${group}: ${href}`);
+      }
+    }
+    if (hrefs.length) {
+      throw new Error(`Markdown link ${hrefs.join(', ')}`);
+    }
+  });
+
   await check('the llms index has no website entry (packages/mcp copies it), and the website llms documents are still served', async () => {
     // packages/mcp/scripts/copy-content.mjs copies this whole index into the published bundle.
     const res = await page.request.get(`${root}/llms/llms-index.json`);

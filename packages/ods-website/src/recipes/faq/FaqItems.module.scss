@@ -1,4 +1,5 @@
 @use '@ovhcloud/ods-react/style' as ods;
+@use '../../styles/link' as link;
 
 .faq-items {
   display: flex;
@@ -60,4 +61,9 @@
 
 .faq-items__answer {
   padding-block-end: var(--ods-semantic-size-space-gap-group);
+
+  // An answer is a ReactNode, and may hold a link: it takes the link of running text, as the rich text does.
+  a {
+    @include link.inline-link;
+  }
 }

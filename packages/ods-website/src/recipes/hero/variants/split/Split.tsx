@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import { type ReactElement } from 'react';
 import { MediaImage } from '../../../../shared';
 import { type HeroSplitProp } from '../../Hero.types';
-import { HeroActions, HeroDescription, HeroEyebrow, HeroFeatures, HeroTitle } from '../../HeroBody';
+import { HeroActions, HeroBreadcrumb, HeroDescription, HeroEyebrow, HeroFeatures, HeroTitle } from '../../HeroBody';
 import styles from './Split.module.scss';
 
 /** A brand band: the text on the start side, the media beside it. The media comes first on mobile. */
@@ -20,7 +20,7 @@ const Split = ({
 }: HeroSplitProp): ReactElement => (
   <section className={classNames(styles.hero, className)}>
     <div className={styles['hero__content']}>
-      {breadcrumb}
+      {breadcrumb && <HeroBreadcrumb breadcrumb={breadcrumb} />}
       {eyebrow && <HeroEyebrow eyebrow={eyebrow} />}
       <HeroTitle headingLevel={headingLevel} title={title} />
       {description && <HeroDescription description={description} />}

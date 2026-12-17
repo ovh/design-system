@@ -3,7 +3,7 @@
 // recipe lists that must not pick up a website page.
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { makeChecker } from './helpers.mjs';
+import { makeChecker, waitHydrated } from './helpers.mjs';
 
 const SCREENS = fileURLToPath(new URL('./.screens/website/', import.meta.url));
 
@@ -19,6 +19,28 @@ const luminance = (value) => {
 const contrast = (a, b) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
+};
+
+// The class of a CSS module of the website package, found in the page's stylesheets by its local name:
+// `rich-text` gives `_rich-text_1xvp3_5`. Lets a check put real markup of an entry where an example has none.
+const moduleClass = (name) => {
+  const pattern = new RegExp(`\\.(_${name}_[a-z0-9]+_\\d+)(?![\\w-])`);
+  const visit = (rules) => {
+    for (const rule of rules) {
+      const found = rule.selectorText?.match(pattern)?.[1] ?? (rule.cssRules ? visit(rule.cssRules) : null);
+      if (found) {
+        return found;
+      }
+    }
+    return null;
+  };
+  for (const sheet of document.styleSheets) {
+    const found = visit(sheet.cssRules);
+    if (found) {
+      return found;
+    }
+  }
+  return null;
 };
 
 // The title of the hero preview, its colour, and the background of the nearest ancestor that paints one.
@@ -371,6 +393,83 @@ async function suite(browser, { base, version }) {
       }
     });
   }
+  // What the README of the hero puts in its slots: a breadcrumb of ODS links, and a RichText as the description.
+  // The examples have neither, so the check puts the real markup in the split band: the class of the breadcrumb
+  // slot and of the RichText from the stylesheets, and an ODS Link cloned from the docs' own Markdown link.
+  const fillHeroSlots = ([breadcrumbSlot, richText]) => {
+    const preview = document.querySelector('[class*="website-preview"]');
+    const markdownLink = document.querySelector('[data-testid="view-as-markdown"]');
+    if (!preview || !markdownLink || !breadcrumbSlot || !richText) {
+      return null;
+    }
+    const crumb = markdownLink.cloneNode(false);
+    crumb.removeAttribute('data-testid');
+    crumb.removeAttribute('target');
+    crumb.setAttribute('href', '#crumb');
+    crumb.textContent = 'Home';
+    const slot = document.createElement('div');
+    slot.className = breadcrumbSlot;
+    slot.append(Object.assign(document.createElement('nav'), { ariaLabel: 'Breadcrumb' }));
+    slot.firstChild.append(crumb);
+    preview.querySelector('[class*="hero__content"]').prepend(slot);
+    preview.querySelector('[class*="hero__description"]').innerHTML = `<div class="${richText}"><p>A description from the CMS, with <a href="#rich">a link</a>.</p></div>`;
+
+    const description = preview.querySelector('[class*="hero__description"]');
+    let surface = 'rgba(0, 0, 0, 0)';
+    for (let el = description; el && surface === 'rgba(0, 0, 0, 0)'; el = el.parentElement) {
+      surface = getComputedStyle(el).backgroundColor;
+    }
+    const read = (element) => {
+      element.focus();
+      return {
+        color: getComputedStyle(element).color,
+        focusVisible: element.matches(':focus-visible'),
+        outline: getComputedStyle(element).outlineColor,
+      };
+    };
+    return {
+      crumb: read(crumb),
+      richLink: read(description.querySelector('a')),
+      richText: { color: getComputedStyle(description.querySelector('p')).color },
+      surface,
+    };
+  };
+
+  await check('the breadcrumb and a RichText description of the split hero read on the brand band, in every theme', async () => {
+    const problems = [];
+    for (const [brand, mode] of THEMES) {
+      await page.goto(`${root}/`, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(([b, m]) => {
+        localStorage.setItem('ods-doc-brand', b);
+        localStorage.setItem('ods-doc-theme', JSON.stringify(m));
+      }, [brand, mode]);
+      await page.goto(`${root}/website/recipes/hero`, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, mode === 'dark', { timeout: 15000 });
+      await page.locator('[class*="website-preview"] [class*="hero__description"]').waitFor({ timeout: 15000 });
+      await waitHydrated(page);
+      const classes = [await page.evaluate(moduleClass, 'hero__breadcrumb'), await page.evaluate(moduleClass, 'rich-text')];
+      const slots = await page.evaluate(fillHeroSlots, classes);
+      if (!slots) {
+        problems.push(`${brand} ${mode}: the slots could not be filled (classes ${classes.join(', ')})`);
+        continue;
+      }
+      for (const [name, { color, focusVisible, outline }] of Object.entries({ crumb: slots.crumb, richLink: slots.richLink, richText: slots.richText })) {
+        const ratio = contrast(color, slots.surface);
+        if (ratio < 4.5) {
+          problems.push(`${brand} ${mode} ${name} ${ratio.toFixed(2)}:1`);
+        }
+        // A focus ring is a graphical object: 3:1 against the band.
+        if (focusVisible && contrast(outline, slots.surface) < 3) {
+          problems.push(`${brand} ${mode} ${name} focus ring ${contrast(outline, slots.surface).toFixed(2)}:1`);
+        }
+      }
+      await page.locator('[class*="website-preview"]').first().screenshot({ path: `${SCREENS}hero-slots-${brand}-${mode}.png` });
+    }
+    if (problems.length) {
+      throw new Error(problems.join('; '));
+    }
+  });
+
   await check('every variant and the RichText page render at 360px in the default theme, captured for review', async () => {
     await page.goto(`${root}/`, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => {

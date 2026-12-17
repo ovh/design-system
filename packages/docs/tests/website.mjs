@@ -310,11 +310,15 @@ async function suite(browser, { base, version }) {
 
   await check('the Component Gallery lists no website page', async () => {
     await page.goto(`${root}/tools/component-gallery`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#root *', { timeout: 15000 });
-    await page.waitForTimeout(400);
-    const links = await page.locator('a[href*="/website/"]').count();
-    if (links) {
-      throw new Error(`${links} link(s) to a website page`);
+    // The gallery is a lazy tool route: the pre-rendered shell has no card until its chunk renders the toolbar,
+    // then the cards, in the frame of the previews.
+    await page.getByRole('combobox', { name: 'Filter by category' }).waitFor({ timeout: 15000 });
+    const frame = page.frameLocator('iframe').first();
+    await frame.locator('li').first().waitFor({ timeout: 15000 });
+    const componentLinks = await frame.locator('a[href*="/components/"]').count();
+    const links = await page.locator('#main-content a[href*="/website/"]').count() + await frame.locator('a[href*="/website/"]').count();
+    if (!componentLinks || links) {
+      throw new Error(`${componentLinks} link(s) to a component page, ${links} link(s) to a website page`);
     }
   });
 

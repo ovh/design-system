@@ -587,7 +587,7 @@ async function suite(browser, { base, version }) {
     }
   });
 
-  await check('no website section is wider than its container at 375px on a page that keeps content-box', async () => {
+  await check('no website section is wider than its container at 375px on a page that keeps content-box, and its content starts on the same edge in both box models at 1400px', async () => {
     // A block that pairs `width: 100%` with an inline padding is wider than its container in the content-box model.
     await page.setViewportSize({ width: 375, height: 800 });
     const overflow = [];
@@ -618,6 +618,52 @@ async function suite(browser, { base, version }) {
         }, aside);
         if (wider.length) {
           overflow.push(`${path} (variant ${i + 1}): ${wider.join(', ')}`);
+        }
+      }
+    }
+    // The content of a website section starts on the same edge in either box model. A centred container keeps
+    // content-box, so that its max-width is the width of its content in both: it binds from the widescreen
+    // breakpoint, on a preview as wide as the viewport, where the content of a full-width box starts on the same edge.
+    await page.setViewportSize({ width: 1400, height: 800 });
+    const contentEdges = () => {
+      // The preview covers the viewport while it is measured, then gets its own style back.
+      const preview = document.querySelector('[class*="website-preview"]');
+      const own = preview.getAttribute('style');
+      Object.assign(preview.style, { height: '100vh', insetBlockStart: '0', insetInlineStart: '0', overflow: 'auto', position: 'fixed', width: '100vw', zIndex: '1000' });
+      const { left } = preview.getBoundingClientRect();
+      const found = [...preview.querySelectorAll('section')].map((section) => {
+        const style = getComputedStyle(section);
+        return section.getBoundingClientRect().left - left + parseFloat(style.borderInlineStartWidth) + parseFloat(style.paddingInlineStart);
+      });
+      if (own === null) {
+        preview.removeAttribute('style');
+      } else {
+        preview.setAttribute('style', own);
+      }
+      return found;
+    };
+    // The RichText page has no section: it is a component, laid out by the section that holds it.
+    for (const path of ['/website/recipes/faq', '/website/recipes/hero', '/website/recipes/text-media']) {
+      await page.goto(`${root}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[class*="website-preview"]').first().waitFor({ timeout: 15000 });
+      const states = Math.max(1, await variantTabs.count());
+      const edges = { 'border-box': [], 'content-box': [] };
+      for (const model of ['border-box', 'content-box']) {
+        if (model === 'content-box' && !await page.evaluate(dropGlobalBorderBox)) {
+          throw new Error('the global border-box rule of the docs shell was not found');
+        }
+        for (let i = 0; i < states; i++) {
+          if (await variantTabs.count()) {
+            await variantTabs.nth(i).click();
+            await page.waitForTimeout(200);
+          }
+          edges[model].push(await page.evaluate(contentEdges));
+        }
+      }
+      for (let i = 0; i < states; i++) {
+        const [borderBox, contentBox] = [edges['border-box'][i], edges['content-box'][i]];
+        if (!borderBox.length || borderBox.some((edge, index) => Math.abs(edge - contentBox[index]) > 0.5)) {
+          overflow.push(`${path} (variant ${i + 1}) at 1400px: the content starts at ${borderBox.map(Math.round).join(', ') || 'no section'}px in border-box, ${contentBox.map(Math.round).join(', ')}px in content-box`);
         }
       }
     }

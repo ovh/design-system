@@ -68,7 +68,7 @@ When the nearest token changes the look of a section, the token wins and the REA
 
 - `pnpm run build:prod`: lint the tokens, type-check, bundle and generate the JSON.
 - `pnpm run test:spec`: Vitest specs (`src/**/*.spec.tsx`) and the generator specs.
-- `pnpm run test:ssr`: render every entry and example with `renderToStaticMarkup`, after `build:prod`.
+- `pnpm run test:ssr`: render every entry and example with `renderToStaticMarkup`, after `build:prod`. The CI runs it through `test:e2e:ci`, after the build.
 - `pnpm run lint:scss` (tokens, then stylelint) and `pnpm run lint:ts`.
 
 ## Deferred

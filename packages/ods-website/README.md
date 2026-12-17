@@ -56,7 +56,7 @@ It must stay out of `packages/mcp`, which is published to npm.
 
 Stylesheets use the semantic v20 tokens (`--ods-semantic-*`) and no raw colour, font or size. Integer counts in `repeat()` are
 allowed. `pnpm --filter @ovhcloud/ods-website run lint:tokens` (also run by `build:prod` and `lint:scss`) rejects a raw length or
-colour, a palette token (`--ods-palette-*`), a retired name (the list of `packages/themes/scripts/retired-tokens.txt`), an unknown token
+colour, a font named in the stylesheet, a palette token (`--ods-palette-*`), a retired name (the list of `packages/themes/scripts/retired-tokens.txt`), an unknown token
 name and a colour token of another role than the property it paints (a content colour as a background, a surface as a text colour).
 The two public overrides of the ODS link, `--ods-link-underline-thickness` and `--ods-link-underline-thickness-hover`, are accepted.
 Confirm a token in `packages/themes/dist/white-label/light.css` before using it: the semantic names are the same in every theme.

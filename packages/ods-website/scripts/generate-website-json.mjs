@@ -3,7 +3,10 @@
  * consumed through the `@ovhcloud/ods-website/json` export.
  *
  * Each folder under src/components/ or src/recipes/ must match one key of WEBSITE_ENTRIES
- * (the PascalCase of the folder name is the reactTag), and the other way round.
+ * (the PascalCase of the folder name is the reactTag), and the other way round. The docs read
+ * what the entry declares, so the build also fails when the entry's `metadata.reactTag` is not
+ * that key, when its variant folders are not the variant names of its metadata, or when its
+ * examples are not one per variant (one `default` example for an entry without variants).
  *
  * Usage: node scripts/generate-website-json.mjs   (from packages/ods-website, after vite build)
  */
@@ -109,6 +112,33 @@ async function buildEntryData(folder, metadata) {
   };
 }
 
+// The example of an entry without variants: the docs render it under this key.
+const DEFAULT_EXAMPLE = 'default';
+
+const sameNames = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+const quote = (names) => (names.length ? names.map((name) => `"${name}"`).join(', ') : 'none');
+
+/**
+ * Fails when an entry does not match what the docs read: they find the entry by `metadata.reactTag`,
+ * render one tab per variant of the metadata with its example, and show the source of its variant folder.
+ */
+async function checkEntry(folder, label, reactTag, entry) {
+  const { examples = {}, metadata } = entry;
+  if (metadata?.reactTag !== reactTag) {
+    throw new Error(`${label}: metadata.reactTag is "${metadata?.reactTag}", expected "${reactTag}" (its key in WEBSITE_ENTRIES)`);
+  }
+  const variantNames = (metadata.variants ?? []).map((variant) => variant.name);
+  const variantFolders = await listFolders(join(folder, VARIANTS_DIRECTORY));
+  if (!sameNames(variantFolders, variantNames)) {
+    throw new Error(`${label}: the variant folders (${quote(variantFolders)}) are not the variants of the metadata (${quote(variantNames)})`);
+  }
+  const exampleNames = Object.keys(examples);
+  const expectedExamples = variantNames.length ? variantNames : [DEFAULT_EXAMPLE];
+  if (!sameNames(exampleNames, expectedExamples)) {
+    throw new Error(`${label}: the examples (${quote(exampleNames)}) are not one per variant (${quote(expectedExamples)})`);
+  }
+}
+
 function toPascalCase(folderName) {
   return folderName
     .split('-')
@@ -129,6 +159,7 @@ export async function buildWebsiteJson(srcDir, entries) {
         throw new Error(`${directory}/${name} has no entry in WEBSITE_ENTRIES (expected the key "${reactTag}")`);
       }
       matchedTags.add(reactTag);
+      await checkEntry(join(srcDir, directory, name), `${directory}/${name}`, reactTag, entry);
       json[kind][name] = await buildEntryData(join(srcDir, directory, name), entry.metadata);
     }
     json.list[directory] = names;

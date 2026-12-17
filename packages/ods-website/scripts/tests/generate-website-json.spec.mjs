@@ -30,7 +30,7 @@ describe('buildWebsiteJson', () => {
     writeFixtureFile(srcDir, 'recipes/sample/Sample.tsx', "import { Text, Badge } from '@ovhcloud/ods-react';\n");
     writeFixtureFile(srcDir, 'recipes/sample/Sample.spec.tsx', "import { Button } from '@ovhcloud/ods-react';\n");
     writeFixtureFile(srcDir, 'recipes/sample/variants/one/One.tsx', 'export {};\n');
-    json = await buildWebsiteJson(srcDir, { Sample: { metadata } });
+    json = await buildWebsiteJson(srcDir, { Sample: { examples: { one: {} }, metadata } });
   });
 
   after(() => {
@@ -76,9 +76,60 @@ describe('buildWebsiteJson with mismatched folders', () => {
   it('names an entry that has no folder', async () => {
     const srcDir = mkdtempSync(join(tmpdir(), 'ods-website-json-'));
     try {
-      await assert.rejects(buildWebsiteJson(srcDir, { Ghost: { metadata } }), /Ghost/);
+      await assert.rejects(buildWebsiteJson(srcDir, { Ghost: { examples: { one: {} }, metadata } }), /Ghost/);
     } finally {
       rmSync(srcDir, { force: true, recursive: true });
     }
+  });
+});
+
+describe('buildWebsiteJson with an entry that does not match what the docs read', () => {
+  let srcDir;
+
+  before(() => {
+    srcDir = mkdtempSync(join(tmpdir(), 'ods-website-json-'));
+    writeFixtureFile(srcDir, 'recipes/sample/index.ts', 'export {};\n');
+    writeFixtureFile(srcDir, 'recipes/sample/variants/one/One.tsx', 'export {};\n');
+    writeFixtureFile(srcDir, 'components/plain-block/index.ts', 'export {};\n');
+  });
+
+  after(() => {
+    rmSync(srcDir, { force: true, recursive: true });
+  });
+
+  const block = { examples: { default: {} }, metadata: { ...metadata, kind: 'component', reactTag: 'PlainBlock', variants: [] } };
+
+  it('names a metadata reactTag that is not the key of the entry', async () => {
+    await assert.rejects(
+      buildWebsiteJson(srcDir, { PlainBlock: block, Sample: { examples: { one: {} }, metadata: { ...metadata, reactTag: 'Sampel' } } }),
+      /recipes\/sample: metadata\.reactTag is "Sampel", expected "Sample"/,
+    );
+  });
+
+  it('names a variant folder that is not a variant of the metadata', async () => {
+    const variants = [{ description: 'Other variant', name: 'two', sourceIds: [] }];
+    await assert.rejects(
+      buildWebsiteJson(srcDir, { PlainBlock: block, Sample: { examples: { two: {} }, metadata: { ...metadata, variants } } }),
+      /recipes\/sample: the variant folders \("one"\) are not the variants of the metadata \("two"\)/,
+    );
+  });
+
+  it('names a variant that has no example', async () => {
+    await assert.rejects(
+      buildWebsiteJson(srcDir, { PlainBlock: block, Sample: { examples: { uno: {} }, metadata } }),
+      /recipes\/sample: the examples \("uno"\) are not one per variant \("one"\)/,
+    );
+  });
+
+  it('asks an entry without variants for one default example', async () => {
+    await assert.rejects(
+      buildWebsiteJson(srcDir, { PlainBlock: { ...block, examples: { main: {} } }, Sample: { examples: { one: {} }, metadata } }),
+      /components\/plain-block: the examples \("main"\) are not one per variant \("default"\)/,
+    );
+  });
+
+  it('accepts the entries once they match', async () => {
+    const json = await buildWebsiteJson(srcDir, { PlainBlock: block, Sample: { examples: { one: {} }, metadata } });
+    assert.deepEqual(json.list, { components: ['plain-block'], recipes: ['sample'] });
   });
 });

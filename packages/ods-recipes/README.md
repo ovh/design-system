@@ -1,5 +1,19 @@
 # ODS Recipes
 
+## Use a recipe
+
+The [Recipe Gallery](https://ovh.github.io/design-system/latest/recipes/components) shows each recipe live, with its source code to copy into your project.
+
+You can also render a recipe from this package:
+
+```tsx
+import { DashboardCard } from '@ovhcloud/ods-recipes';
+
+<DashboardCard.CssModule />
+```
+
+Some recipes also come in Tailwind CSS (`DashboardCard.Tailwind`). These variants ship their classes, not their CSS: add this package to the files Tailwind scans, or they render with no layout of their own. See the [Tailwind CSS guide](https://ovh.github.io/design-system/latest/guides/tailwind#recipes).
+
 ## Create a new recipe
 
 From the root of the `design-system` project, run the following:

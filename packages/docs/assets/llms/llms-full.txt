@@ -26211,6 +26211,32 @@ The ODS styles then win over the Tailwind base styles, and your utilities, outsi
 
 The opacity modifiers (`bg-ods-surface-raised/50`) give no style in v3, as the colors are CSS variables.
 
+## Recipes
+
+Some [recipes](https://ovh.github.io/design-system/v20.0.0/recipes/components) also come in Tailwind CSS, as `DashboardCard.Tailwind` for instance. These variants ship their classes, not their CSS: your Tailwind build generates it. Tailwind does not scan `node_modules`, so when you render them from `@ovhcloud/ods-recipes`, add the package to the files it scans, or they render with no layout of their own (no padding, gap or grid):
+
+```css
+/* Tailwind CSS v4, in src/index.css */
+@import '@ovhcloud/ods-tailwind';
+@import '@ovhcloud/ods-themes/default/css';
+@import '@ovhcloud/ods-themes/default/fonts';
+
+/* Relative to this stylesheet */
+@source '../node_modules/@ovhcloud/ods-recipes/dist';
+```
+
+```js
+// Tailwind CSS v3, in tailwind.config.js
+module.exports = {
+  content: [
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
+    './node_modules/@ovhcloud/ods-recipes/dist/**/*.js',
+  ],
+  // …
+};
+```
+
 ## Integration with IDEs
 
 In VS Code, install the [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) extension: the `ods-*` classes complete from your CSS file (v4) or your configuration (v3). In Tailwind CSS v4, if the extension does not find your CSS file, point its `tailwindCSS.experimental.configFile` setting at it. JetBrains IDEs complete them with no setup.

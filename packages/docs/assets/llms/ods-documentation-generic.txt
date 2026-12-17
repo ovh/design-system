@@ -2758,7 +2758,7 @@ slug: ovhcloud-design-system-customize-tailwind-css-integration
 category: generic
 type: overview
 version: 20.0.0
-tokens: 3353
+tokens: 3584
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-customize-tailwind-css-integration.txt
 ---
 
@@ -3040,6 +3040,32 @@ With a Content Security Policy, allow this inline style with its hash or a nonce
 The ODS styles then win over the Tailwind base styles, and your utilities, outside any layer, over the ODS styles. Keep the base styles: the `border` utility, for instance, relies on them for its style.
 
 The opacity modifiers (`bg-ods-surface-raised/50`) give no style in v3, as the colors are CSS variables.
+
+## Recipes
+
+Some [recipes](https://ovh.github.io/design-system/v20.0.0/recipes/components) also come in Tailwind CSS, as `DashboardCard.Tailwind` for instance. These variants ship their classes, not their CSS: your Tailwind build generates it. Tailwind does not scan `node_modules`, so when you render them from `@ovhcloud/ods-recipes`, add the package to the files it scans, or they render with no layout of their own (no padding, gap or grid):
+
+```css
+/* Tailwind CSS v4, in src/index.css */
+@import '@ovhcloud/ods-tailwind';
+@import '@ovhcloud/ods-themes/default/css';
+@import '@ovhcloud/ods-themes/default/fonts';
+
+/* Relative to this stylesheet */
+@source '../node_modules/@ovhcloud/ods-recipes/dist';
+```
+
+```js
+// Tailwind CSS v3, in tailwind.config.js
+module.exports = {
+  content: [
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
+    './node_modules/@ovhcloud/ods-recipes/dist/**/*.js',
+  ],
+  // …
+};
+```
 
 ## Integration with IDEs
 

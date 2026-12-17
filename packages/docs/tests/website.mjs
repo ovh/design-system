@@ -691,6 +691,51 @@ async function suite(browser, { base, version }) {
     }
   });
 
+  await check('a heading of a RichText keeps its distance from the text around it', async () => {
+    await page.goto(`${root}/website/components/rich-text`, { waitUntil: 'domcontentloaded' });
+    const richText = page.locator('[class*="website-preview"] [class*="rich-text"]').first();
+    await richText.waitFor({ timeout: 15000 });
+    await waitHydrated(page);
+    const gaps = await richText.evaluate((element) => {
+      element.innerHTML = '<p>Our plans.</p><h3>Pricing</h3><p>The price of each plan.</p>';
+      const [intro, heading, body] = [...element.children].map((child) => child.getBoundingClientRect());
+      return { above: heading.top - intro.bottom, below: body.top - heading.bottom };
+    });
+    if (gaps.above < 1 || gaps.below < 1) {
+      throw new Error(`${gaps.above}px above the heading, ${gaps.below}px below it`);
+    }
+  });
+
+  await check('a link in a FAQ answer is a link of running text, readable on the dark page', async () => {
+    await page.goto(`${root}/`, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      localStorage.setItem('ods-doc-brand', 'default');
+      localStorage.setItem('ods-doc-theme', JSON.stringify('dark'));
+    });
+    await page.goto(`${root}/website/recipes/faq`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.body.hasAttribute('data-theme'), null, { timeout: 15000 });
+    await page.locator('[class*="website-preview"] details').first().waitFor({ timeout: 15000 });
+    await waitHydrated(page);
+    const link = await page.evaluate(() => {
+      const details = document.querySelector('[class*="website-preview"] details');
+      details.open = true;
+      const answer = details.querySelector('[class*="faq-items__answer"]');
+      answer.innerHTML = 'See <a href="#guide">the guide</a> to get started.';
+      let surface = 'rgba(0, 0, 0, 0)';
+      for (let element = answer; element && surface === 'rgba(0, 0, 0, 0)'; element = element.parentElement) {
+        surface = getComputedStyle(element).backgroundColor;
+      }
+      const style = getComputedStyle(answer.querySelector('a'));
+      return { color: style.color, decoration: style.textDecorationLine, surface, weight: style.fontWeight };
+    });
+    await page.evaluate(() => localStorage.setItem('ods-doc-theme', JSON.stringify('light')));
+    const ratio = contrast(link.color, link.surface);
+    // The link of running text: the ODS link colour and weight, underlined by its text decoration.
+    if (ratio < 4.5 || !link.decoration.includes('underline') || Number(link.weight) < 600) {
+      throw new Error(`${link.color} on ${link.surface} (${ratio.toFixed(2)}:1), ${link.decoration}, weight ${link.weight}`);
+    }
+  });
+
   await check('every website entry page has exactly one h1, in every variant', async () => {
     // The page title of the shell is the one h1: the examples of the preview take a lower heading level.
     const counts = [];

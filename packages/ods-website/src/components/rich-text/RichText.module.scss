@@ -51,6 +51,16 @@
     @include ods.ods-text-heading-4;
   }
 
+  // The heading presets reset the margins: a heading takes the section gap above it and the block gap below it,
+  // so that it does not touch the text around it. After the heading rules, which they override.
+  * + :is(h2, h3, h4) {
+    margin-block-start: var(--ods-semantic-size-space-gap-section);
+  }
+
+  :is(h2, h3, h4) + * {
+    margin-block-start: var(--ods-semantic-size-space-gap-block);
+  }
+
   strong {
     font-weight: var(--ods-semantic-font-weight-bold);
   }

@@ -26,6 +26,12 @@ describe('RichText', () => {
     expect(container.querySelector('h2 > span.rich-text > em')).not.toBeNull();
   });
 
+  it('marks its root as a rich text, which the slots of the hero read to give it the on-brand colours', () => {
+    const { container } = render(<RichText html="<p>a</p>" />);
+
+    expect(container.firstElementChild).toHaveAttribute('data-website', 'rich-text');
+  });
+
   it('renders a div by default', () => {
     const { container } = render(<RichText html="<p>a</p>" />);
 

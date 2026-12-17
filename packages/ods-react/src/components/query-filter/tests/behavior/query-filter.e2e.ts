@@ -5,6 +5,8 @@ import { gotoStory } from '../../../../helpers/test';
 async function openContent(page: Page): Promise<void> {
   await page.click('[data-ods="query-filter-control"]');
   await page.waitForSelector('[data-ods="query-filter-content"] [role="option"]');
+  // The content shows at the page origin until the positioner sets its coordinates.
+  await page.waitForFunction(() => document.querySelector('[data-ods="query-filter-content"]')?.parentElement?.style.getPropertyValue('--y') !== '');
 }
 
 async function getHighlightedIndex(page: Page): Promise<number> {
@@ -28,6 +30,17 @@ async function getListScrollTop(page: Page): Promise<number> {
 
 async function nextFrame(page: Page): Promise<void> {
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+}
+
+// Waits until the highlight is on the option at this index: each key press or hover is handled
+// asynchronously, so a press sent before the previous one is applied would start from a stale option.
+async function waitForHighlightedIndex(page: Page, index: number): Promise<void> {
+  await page.waitForFunction(
+    (idx) => Array.from(document.querySelectorAll('[data-ods="query-filter-content"] [role="option"]'))
+      .findIndex((el) => el.getAttribute('aria-selected') === 'true') === idx,
+    {},
+    index,
+  );
 }
 
 describe('QueryFilter behavior', () => {
@@ -59,8 +72,11 @@ describe('QueryFilter behavior', () => {
 
       // The pointer stays still on the partly visible option from here on.
       await page.mouse.move(x, y);
+      await waitForHighlightedIndex(page, index);
       await page.keyboard.press('ArrowUp');
+      await waitForHighlightedIndex(page, index - 1);
       await page.keyboard.press('ArrowDown');
+      await waitForHighlightedIndex(page, index);
       await nextFrame(page);
 
       expect(await getHighlightedIndex(page)).toBe(index);
@@ -79,6 +95,8 @@ describe('QueryFilter behavior', () => {
       });
 
       await page.mouse.move(x, y);
+      // Nothing is highlighted on open: a key pressed before the hover is applied would start from no option.
+      await waitForHighlightedIndex(page, 0);
       // Past the clipped option, so that the list scrolls under the pointer.
       await Array.from({ length: index + 3 }).reduce<Promise<void>>(
         (previous) => previous.then(async() => {

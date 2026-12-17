@@ -16,7 +16,7 @@ const metadata = {
   name: 'Sample',
   reactTag: 'Sample',
   tags: ['form'],
-  variants: [{ description: 'First variant', name: 'one', sourceIds: [] }],
+  variants: [{ description: 'First variant', name: 'one' }],
 };
 
 describe('buildWebsiteJson', () => {
@@ -107,7 +107,7 @@ describe('buildWebsiteJson with an entry that does not match what the docs read'
   });
 
   it('names a variant folder that is not a variant of the metadata', async () => {
-    const variants = [{ description: 'Other variant', name: 'two', sourceIds: [] }];
+    const variants = [{ description: 'Other variant', name: 'two' }];
     await assert.rejects(
       buildWebsiteJson(srcDir, { PlainBlock: block, Sample: { examples: { two: {} }, metadata: { ...metadata, variants } } }),
       /recipes\/sample: the variant folders \("one"\) are not the variants of the metadata \("two"\)/,

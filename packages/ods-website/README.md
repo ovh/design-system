@@ -40,7 +40,7 @@ It must stay out of `packages/mcp`, which is published to npm.
 1. Create `src/components/<name>/` or `src/recipes/<name>/`. Name the folder in kebab case: the JSON generator matches it to the entry by
    its `reactTag`, the PascalCase of the folder name (`text-media` is `TextMedia`), and fails the build on a mismatch.
 2. Write the component or the recipe with its entry in `index.ts`: `Component`, `examples` (plain props, one per variant for a recipe,
-   one `default` for a component) and `metadata` (`kind`, `name`, `reactTag`, `tags`, `variants` with `sourceIds`).
+   one `default` for a component) and `metadata` (`kind`, `name`, `reactTag`, `tags`, `variants` with their `name` and `description`).
    Every visible string and every accessible label is a prop: the package ships no default text, and no brand or universe name
    (`ovhcloud`, `kimsufi`, `webcloud`, `baremetal`, `generic`) appears in a class, prop, variant or file name.
 3. Add the entry to `src/index.ts` (the exports and `WEBSITE_ENTRIES`).

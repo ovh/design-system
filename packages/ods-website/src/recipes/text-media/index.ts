@@ -41,12 +41,10 @@ const TextMediaEntry: WebsiteEntry<TextMediaProp> = {
       {
         description: 'Text and media side by side, half each, stacked on mobile. Badges and up to two calls to action; mediaPosition flips the sides.',
         name: 'split',
-        sourceIds: ['generic/TextMedia/Display1', 'webcloud/TextMedia/Display2', 'kimsufi/TextMedia/Display1'],
       },
       {
         description: 'A text block, then full-width rounded media. mediaPosition puts the media on top; mediaRatio can crop it to 16:9.',
         name: 'stacked',
-        sourceIds: ['generic/TextMedia/Display3', 'baremetal/TextMedia/Display4'],
       },
     ],
   },

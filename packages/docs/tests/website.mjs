@@ -43,6 +43,22 @@ const moduleClass = (name) => {
   return null;
 };
 
+// The docs shell sets border-box on every element (shell.css), which the ODS normalize does not: a website page with
+// the ODS styles alone keeps content-box. Drops that rule from the page; returns how many rules it dropped.
+const dropGlobalBorderBox = () => {
+  let dropped = 0;
+  for (const sheet of document.styleSheets) {
+    for (let index = sheet.cssRules.length - 1; index >= 0; index--) {
+      const rule = sheet.cssRules[index];
+      if (rule.selectorText?.trim().startsWith('*') && rule.style?.boxSizing === 'border-box') {
+        sheet.deleteRule(index);
+        dropped += 1;
+      }
+    }
+  }
+  return dropped;
+};
+
 // The title of the hero preview, its colour, and the background of the nearest ancestor that paints one.
 const heroTitleAndSurfaces = () => {
   const title = document.querySelector('[class*="website-preview"] [class*="hero__title"]');
@@ -517,6 +533,46 @@ async function suite(browser, { base, version }) {
     await page.setViewportSize({ width: 1280, height: 720 });
     if (overflow.length) {
       throw new Error(`scrolls sideways: ${overflow.join(', ')}`);
+    }
+  });
+
+  await check('no website section is wider than its container at 375px on a page that keeps content-box', async () => {
+    // A block that pairs `width: 100%` with an inline padding is wider than its container in the content-box model.
+    await page.setViewportSize({ width: 375, height: 800 });
+    const overflow = [];
+    for (const path of ['/website/components/rich-text', '/website/recipes/faq', '/website/recipes/hero', '/website/recipes/text-media']) {
+      await page.goto(`${root}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[class*="website-preview"]').first().waitFor({ timeout: 15000 });
+      if (!await page.evaluate(dropGlobalBorderBox)) {
+        throw new Error('the global border-box rule of the docs shell was not found');
+      }
+      const aside = await page.evaluate(moduleClass, 'framed__aside');
+      const states = Math.max(1, await variantTabs.count());
+      for (let i = 0; i < states; i++) {
+        if (await variantTabs.count()) {
+          await variantTabs.nth(i).click();
+          await page.waitForTimeout(200);
+        }
+        const wider = await page.evaluate((asideClass) => {
+          const preview = document.querySelector('[class*="website-preview"]');
+          // The framed FAQ example has no aside: the check adds one, below the questions as on a phone.
+          const layout = preview.querySelector('[class*="framed__layout"]');
+          if (layout && asideClass && !layout.querySelector('aside')) {
+            layout.append(Object.assign(document.createElement('aside'), { className: asideClass, textContent: 'Need help? Contact the support.' }));
+          }
+          const boxes = [...preview.querySelectorAll('section, aside')]
+            .filter((element) => element.getBoundingClientRect().width > element.parentElement.clientWidth + 0.5)
+            .map((element) => `${element.tagName.toLowerCase()} ${Math.round(element.getBoundingClientRect().width)}px in ${element.parentElement.clientWidth}px`);
+          return preview.scrollWidth > preview.clientWidth ? [...boxes, `the preview scrolls ${preview.scrollWidth - preview.clientWidth}px`] : boxes;
+        }, aside);
+        if (wider.length) {
+          overflow.push(`${path} (variant ${i + 1}): ${wider.join(', ')}`);
+        }
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+    if (overflow.length) {
+      throw new Error(overflow.join('; '));
     }
   });
 

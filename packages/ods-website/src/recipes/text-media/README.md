@@ -34,9 +34,9 @@ Calls to action are real links, so they work with no JavaScript. The text is ser
 
 - The source's Bootstrap grid is replaced by the recipe's own flex layout: the split columns are half each from the tablet breakpoint, and the source's `order-md-*` reversal is a modifier class.
 - The `surface="decorative"` band uses `--ods-semantic-color-surface-accent-subtle`, a neutral accent tint, in place of the source's cyan-to-blue gradient: the status surfaces (information, success…) are kept for statuses.
-- The title uses the design system's 24px heading preset for both layouts. The source's 36px title of the baremetal stacked section is not reproduced.
+- The title uses the design system's heading-3 preset for both layouts. The source's 36px title of the baremetal stacked section is not reproduced.
 - The calls to action are design system buttons on anchors: the primary is the filled look and the secondary the outlined look.
 - The stacked media uses the design system's container radius, in place of the source's pill radius.
 - The source's tracking hooks are not built in: they are passed through the action and media objects.
-- The side gutter of both layouts is 16px (`--ods-semantic-size-space-gap-group`) on every width. The source's section uses the `container` class, which pads 1rem (16px) on each side through its `responsive-container` mixin, so the gutter is the same value; the port keeps it below the tablet breakpoint too, where the source has the same padding.
+- The side gutter of both layouts is `--ods-semantic-size-space-gap-group` on every width, in place of the 1rem (16px) that the source's `container` class pads on each side through its `responsive-container` mixin; the port keeps it below the tablet breakpoint too, where the source has the same padding.
 - The source's video embed and specs blocks of the baremetal stacked section are not ported.

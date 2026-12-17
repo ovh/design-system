@@ -6,7 +6,7 @@ import { type HeroCardProp } from '../../Hero.types';
 import { HeroDescription, HeroTitle } from '../../HeroBody';
 import styles from './Card.module.scss';
 
-/** A solid rounded card: a pill badge and the title, the media beside them. The description goes beside the media on request. */
+/** A solid rounded card: a pill badge and the title, the media beside them. The description goes under the media on request. */
 const Card = ({
   badge,
   className,

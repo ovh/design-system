@@ -133,7 +133,7 @@ const ComponentsUsed = ({ odsComponents }: { odsComponents: string[] }) => {
 };
 
 /* The README of a recipe or a website entry, as its documentation: the one-line summary, then the
-   children (the live preview and the components used, placed by the page), then the Overview. The
+   children, placed by the page (the live preview, and on a recipe page the components used), then the Overview. The
    README's own "# Title" is dropped, its "## Do's & don'ts" is shown as two columns. */
 const RecipeReadme = ({ children, name, odsComponents, readme: raw }: { children?: ReactNode, name: string, odsComponents: string[], readme: string }) => {
   const components = useMemo(() => componentPagesOf(odsComponents), [odsComponents]);

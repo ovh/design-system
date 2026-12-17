@@ -11,7 +11,8 @@ The package has two kinds of entry:
 
 ## Private, and why
 
-`package.json` sets `"private": true`: nothing from this package is published to npm. The package is the website's own sections,
+`package.json` sets `"private": true`: this package is not published on its own; its entries reach npm only inside the built docs of
+`@ovhcloud/ods-docs` (below). The package is the website's own sections,
 not part of the design system's public release. Lerna still bumps it with each ODS release, as it does every private package
 of the repository, so its version follows ODS and its `feat(website)` and `fix(website)` commits appear in the root `CHANGELOG.md`. Its consumers are the docs site
 (`packages/docs`), which reads its JSON and renders its entries, and the OVHcloud websites that import it.
@@ -82,14 +83,18 @@ Not ported yet, on purpose:
 - The PromoBadge component: the ODS Badge has a `promotion` status, so it is dropped rather than ported.
 - `pnpm new:recipe` does not yet offer a website target: entries are written by hand, as above.
 
-## What a push makes public beyond this package
+## What the docs make public beyond this package
 
-The package stays private, but the docs site is published, so a push of this branch (and its docs deployment) exposes more than the package:
+The package stays private, but the docs are published, so each docs deployment, and each npm release of `@ovhcloud/ods-docs`, exposes
+more than the package:
 
 - the entry pages of the docs show the source code of every website entry (the `Source code` block of each page, with the entry's
   root files and the selected variant's files);
 - the committed `packages/docs/assets/llms/website-components.txt` and `website-recipes.txt` list the name, summary, tags,
   variant descriptions and ODS components of every entry;
-- the search index of the docs carries the README text, tags and variant descriptions of every entry.
+- the search index of the docs carries the README text, tags and variant descriptions of every entry;
+- `@ovhcloud/ods-docs` is published to npm with its `dist`, which bundles `WEBSITE_ENTRIES` and `dist/ods-website.json`: the metadata,
+  README and sources of every entry.
 
-Nothing from this package goes to npm, and `packages/mcp` does not read it.
+This package is not published on its own; its entries reach npm only inside the built docs of `@ovhcloud/ods-docs`, and `packages/mcp`
+does not read it.

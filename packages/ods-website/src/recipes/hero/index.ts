@@ -58,7 +58,7 @@ const HeroEntry: WebsiteEntry<HeroProp> = {
         sourceIds: ['generic/Hero/Display1', 'webcloud/Hero/Display1', 'kimsufi/Hero/Display1', 'baremetal/Hero/Display1'],
       },
       {
-        description: 'A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description beside the media.',
+        description: 'A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description under the media.',
         name: 'card',
         sourceIds: ['generic/Hero/Display2', 'baremetal/Hero/Display2'],
       },

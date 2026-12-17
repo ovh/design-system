@@ -31223,7 +31223,7 @@ Tags: header
 
 Variants:
 - split: A brand band with the text on one side and the media on the other, the media first on mobile. An optional breadcrumb, eyebrow, feature checklist and up to two calls to action.
-- card: A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description beside the media.
+- card: A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description under the media.
 - search: A solid rounded card with a title, a description and the media, and a search form across its bottom edge that submits to a URL.
 
 ODS components used: Icon, Text, Badge, Button, FormField, FormFieldLabel, Input

@@ -33,6 +33,7 @@
     "lint:scss": "pnpm run lint:tokens && stylelint 'src/**/*.scss' --allow-empty-input",
     "lint:tokens": "node scripts/check-tokens.mjs 'src/**/*.scss'",
     "lint:ts": "eslint 'src/**/*.{ts,tsx}'",
+    "test:e2e:ci": "pnpm run test:ssr",
     "test:spec": "vitest run && node --test 'scripts/tests/*.spec.mjs'",
     "test:spec:ci": "pnpm run test:spec",
     "test:ssr": "node scripts/test-ssr.mjs"

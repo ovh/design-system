@@ -142,21 +142,25 @@ describe('Faq', () => {
       const { container } = render(<Faq items={items} title="Questions" />);
 
       expect(container.querySelectorAll('details')).toHaveLength(2);
-      expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+      expect(container.querySelector('aside')).toBeNull();
     });
   });
 
+  // The aside is not a landmark: unnamed, inside the section, browsers expose it as a generic element. jsdom maps
+  // every aside to the complementary role, so the specs read the element, not the role.
   describe('framed', () => {
-    it('renders the aside in a complementary landmark', () => {
-      render(<Faq aside={<p>help</p>} items={items} title="Questions" variant="framed" />);
+    it('renders the aside in an aside element, after the questions', () => {
+      const { container } = render(<Faq aside={<p>help</p>} items={items} title="Questions" variant="framed" />);
 
-      expect(screen.getByRole('complementary')).toHaveTextContent('help');
+      const aside = container.querySelector('aside');
+      expect(aside).toHaveTextContent('help');
+      expect(container.querySelector('details')?.compareDocumentPosition(aside as Node)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     });
 
-    it('renders no complementary landmark without an aside', () => {
-      render(<Faq items={items} title="Questions" variant="framed" />);
+    it('renders no aside element without an aside', () => {
+      const { container } = render(<Faq items={items} title="Questions" variant="framed" />);
 
-      expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+      expect(container.querySelector('aside')).toBeNull();
     });
   });
 

@@ -48,7 +48,7 @@ const NON_COLOR_KEYWORDS = new Set(['transparent', 'currentcolor', 'inherit']);
 const COLOR_FUNCTIONS = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color']);
 // Keywords that stand for a raw width, and the CSS-wide keywords that do not.
 const WIDTH_KEYWORDS = new Set(['thin', 'medium', 'thick']);
-const FONT_WEIGHT_ALLOWED_KEYWORDS = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer']);
+const CSS_WIDE_KEYWORDS = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer']);
 const VENDOR_PREFIX = /^-(webkit|moz|ms|o)-/;
 const V20_TOKEN_NAME = /^--ods-(semantic|palette)-/;
 const PALETTE_TOKEN_PREFIX = '--ods-palette-';
@@ -86,7 +86,8 @@ const RETIRED_TOKENS = new Set(
     .filter(Boolean),
 );
 const RAW_PROPERTY_PATTERNS = [
-  /^(transform|translate|background-position|background-size)$/,
+  // The background shorthand takes a position and a size, as its long-hands do.
+  /^(transform|translate|background|background-position|background-size)$/,
   /^margin(-|$)/,
   /^padding(-|$)/,
   /^inset(-|$)/,
@@ -101,7 +102,8 @@ const RAW_PROPERTY_PATTERNS = [
   /^grid-(template|auto-rows|auto-columns)(-|$)/,
   /^scroll-(margin|padding)(-|$)/,
   /^(text-shadow|filter|backdrop-filter|border-spacing|letter-spacing|word-spacing|text-indent)$/,
-  /^text-(decoration-thickness|underline-offset)$/,
+  // The text-decoration shorthand takes a thickness, as text-decoration-thickness does.
+  /^text-(decoration|decoration-thickness|underline-offset)$/,
 ];
 const TYPOGRAPHY_PROPERTIES = new Set(['font-size', 'line-height', 'font']);
 const ODS_STYLE_MODULE = '@ovhcloud/ods-react/style';
@@ -315,10 +317,10 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
   checkColorRole({ tokens, property, report });
 
   let rawReported = false;
-  const reportRaw = (token) => {
+  const reportRaw = (token, text) => {
     if (!rawReported) {
       rawReported = true;
-      report('raw-value', token);
+      report('raw-value', token, text);
     }
   };
 
@@ -341,6 +343,10 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
       } else if (token.kind === 'ident' && isRawKeyword(property, token.name)) {
         reportRaw(token);
       }
+    }
+    // A font name is a raw value, whether it is a keyword or a string: the family is a theme token, or inherited.
+    if (property === 'font-family' && !isFontFamilyAllowed(flat, tokens)) {
+      reportRaw(null, value.trim());
     }
   }
 
@@ -407,10 +413,18 @@ function isNumberAllowed(token, property, calcHoldsToken) {
   return false;
 }
 
+/** A font family is one ODS token (a `var(--ods-…)` with no fallback font), or a CSS-wide keyword. */
+function isFontFamilyAllowed(value, tokens) {
+  if (CSS_WIDE_KEYWORDS.has(value.trim().toLowerCase())) {
+    return true;
+  }
+  return !/["']/.test(value) && tokens.length > 0 && tokens.every((token) => token.kind === 'var' && token.name.startsWith('--ods-'));
+}
+
 /** Keywords that stand for a raw size: the thin, medium and thick widths, and a font weight by name. */
 function isRawKeyword(property, name) {
   if (property === 'font-weight') {
-    return !FONT_WEIGHT_ALLOWED_KEYWORDS.has(name);
+    return !CSS_WIDE_KEYWORDS.has(name);
   }
   return /^(border|outline)/.test(property) && WIDTH_KEYWORDS.has(name);
 }

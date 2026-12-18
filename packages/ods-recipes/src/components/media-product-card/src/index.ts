@@ -6,6 +6,7 @@ const metadata: ComponentMetadata = {
   name: 'Media Product Card',
   reactTag: 'MediaProductCard',
   tags: [
+    SEARCH_TAG.media,
     SEARCH_TAG.product,
     SEARCH_TAG.presentation,
   ],

@@ -31145,7 +31145,7 @@ ODS components used: Badge, Card, Icon, Link, Select, SelectContent, SelectContr
 
 ## Media Product Card
 
-Tags: product, presentation
+Tags: media, product, presentation
 
 ODS components used: Card, Icon, Link, Medium, Text
 

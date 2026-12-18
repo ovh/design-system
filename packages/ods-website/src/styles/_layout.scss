@@ -65,6 +65,8 @@ $website-display-line-height: 1.15;
 
 /// Full-width box whose content is centred in the website container. The box keeps its own background
 /// across the page, and its inline padding steps with the breakpoints, like the max-width of the container.
+/// It sets no width: a block fills its container in either box model, where `width: 100%` plus the padding
+/// would overflow it on a page that keeps the default content-box.
 @mixin full-width-container {
   @include until-tablet {
     padding-inline: var(--ods-semantic-size-space-gap-group);
@@ -85,12 +87,12 @@ $website-display-line-height: 1.15;
   @include from-widescreen {
     padding-inline: max(var(--ods-semantic-size-space-gap-group), calc((100% - $website-content-max-width) / 2));
   }
-
-  width: 100%;
 }
 
 /// Centred content box of the website, stepping its max-width with the breakpoints, with the
-/// inline padding of the design system.
+/// inline padding of the design system. It sets no width, for the same reason as the full-width box, and keeps
+/// the content-box model on a page that sets border-box globally: the max-width is then the width of the content,
+/// which starts on the same edge as the content of a full-width box.
 @mixin container {
   @include from-tablet {
     max-width: $website-container-max-width-tablet;
@@ -108,7 +110,7 @@ $website-display-line-height: 1.15;
     max-width: $website-content-max-width;
   }
 
+  box-sizing: content-box;
   margin-inline: auto;
   padding-inline: var(--ods-semantic-size-space-gap-group);
-  width: 100%;
 }

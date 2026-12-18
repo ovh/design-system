@@ -44,6 +44,39 @@ describe('checkStylesheet', () => {
     expectRules('.a { --a-gap: var(--ods-semantic-size-space-gap-block); gap: var(--a-gap); }', []);
   });
 
+  it('accepts a locally declared custom property that holds a font family token, as a font family', () => {
+    expectRules('.a { --a-font: var(--ods-semantic-font-family-body); font-family: var(--a-font); }', []);
+  });
+
+  it('reports, at its declaration, a local custom property that a font family reads and that holds a font name', () => {
+    const [violation] = expectRules('.a { --a-font: Georgia, serif; font-family: var(--a-font); }', ['raw-value']);
+    assert.equal(violation.value, 'Georgia, serif');
+  });
+
+  it('reports a font name that a font family reads through two local custom properties', () => {
+    expectRules('.a { --a-font: Georgia; --b-font: var(--a-font); font-family: var(--b-font); }', ['raw-value']);
+  });
+
+  it('reports the three declarations of the review, with the padding', () => {
+    const source = [
+      '.a {',
+      '  background: var(--ods-semantic-color-surface-brand) 12px 8px / 16px no-repeat;',
+      '  text-decoration: underline 3px;',
+      '  font-family: Georgia, serif;',
+      '  padding: 12px;',
+      '}',
+    ].join('\n');
+    assert.deepEqual(
+      checkStylesheet(source, FILE).map(({ line, rule, value }) => ({ line, rule, value })),
+      [
+        { line: 2, rule: 'raw-value', value: '12px' },
+        { line: 3, rule: 'raw-value', value: '3px' },
+        { line: 4, rule: 'raw-value', value: 'Georgia, serif' },
+        { line: 5, rule: 'raw-value', value: '12px' },
+      ],
+    );
+  });
+
   it('reports a font size written in a stylesheet', () => {
     expectRules('.a { font-size: 1rem; }', ['typography']);
   });
@@ -210,6 +243,19 @@ const CASES = [
   ['a rotation is not a size', '.a { transform: rotate(180deg); }', []],
   ['a scale factor is not a size', '.a { transform: scale(1.1); }', []],
   ['background-size with a raw length', '.a { background-size: 16px 16px; }', ['raw-value']],
+  ['the background shorthand with a raw position and size', '.a { background: var(--ods-semantic-color-surface-brand) 12px 8px / 16px no-repeat; }', ['raw-value']],
+  ['the background shorthand with a token alone is allowed', '.a { background: var(--ods-semantic-color-surface-brand); }', []],
+
+  // The text-decoration shorthand and the font family.
+  ['the text-decoration shorthand with a raw thickness', '.a { text-decoration: underline 3px; }', ['raw-value']],
+  ['the text-decoration shorthand with a keyword is allowed', '.a { text-decoration: underline; }', []],
+  ['a font family named by keywords', '.a { font-family: Georgia, serif; }', ['raw-value']],
+  ['a font family named by a string', '.a { font-family: "Source Sans Pro"; }', ['raw-value']],
+  ['a font family token with a fallback font', '.a { font-family: var(--ods-semantic-font-family-body, sans-serif); }', ['raw-value']],
+  ['a font family token with a token as fallback', '.a { font-family: var(--ods-semantic-font-family-body, var(--ods-semantic-font-family-heading)); }', ['raw-value']],
+  ['a list of font family tokens', '.a { font-family: var(--ods-semantic-font-family-body), var(--ods-semantic-font-family-heading); }', ['raw-value']],
+  ['a font family token is allowed', '.a { font-family: var(--ods-semantic-font-family-body); }', []],
+  ['font-family: inherit is allowed', '.a { font-family: inherit; }', []],
   ['a local Sass variable in @media', '@media (min-width: $breakpoint) { .a { color: var(--ods-semantic-color-content-text); } }', ['raw-value']],
 
   // Colour roles: a colour token must belong to the family its property paints.

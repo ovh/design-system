@@ -24,6 +24,14 @@ const HeroEyebrow = ({ eyebrow }: { eyebrow: ReactNode }): ReactElement => (
   </Text>
 );
 
+/** The breadcrumb slot: what it holds takes the on-brand colours of the band. */
+const HeroBreadcrumb = ({ breadcrumb }: { breadcrumb: ReactNode }): ReactElement => (
+  <div className={styles['hero__breadcrumb']}>
+    {breadcrumb}
+  </div>
+);
+
+/** The description slot: a text, or a RichText, that takes the on-brand colours of the surface. */
 const HeroDescription = ({ description }: { description: ReactNode }): ReactElement => (
   <Text as="div" className={styles['hero__description']} preset="paragraph">
     {description}
@@ -79,4 +87,4 @@ const HeroActions = ({ primaryAction, secondaryAction }: HeroActionsProp): React
   );
 };
 
-export { HeroActions, HeroDescription, HeroEyebrow, HeroFeatures, HeroTitle };
+export { HeroActions, HeroBreadcrumb, HeroDescription, HeroEyebrow, HeroFeatures, HeroTitle };

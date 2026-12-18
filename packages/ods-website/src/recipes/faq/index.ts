@@ -32,12 +32,10 @@ const FaqEntry: WebsiteEntry<FaqProp> = {
       {
         description: 'Title and a full-width list of questions, with no frame. The title is centred, or left-aligned with align="start".',
         name: 'plain',
-        sourceIds: ['generic/Faq/Display1', 'baremetal/Faq/Display1'],
       },
       {
         description: 'Raised, bordered column holding the questions, with an optional aside beside it on desktop and below it on mobile.',
         name: 'framed',
-        sourceIds: ['generic/Faq/Display2'],
       },
     ],
   },

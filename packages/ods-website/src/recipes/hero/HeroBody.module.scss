@@ -22,9 +22,37 @@
   font-weight: var(--ods-semantic-font-weight-bold);
 }
 
+// The breadcrumb and the description are slots: what a consumer passes there is made for the page surface. An ODS
+// Breadcrumb, an ODS Text or a RichText sets the page text colour on its own elements, its links take the brand content
+// colour and its focus ring the focus colour, and none of them reads on the brand surface. Inside the slots, their
+// text, the links in every state and the focus ring take the on-brand content colour. A component that paints its own
+// surface, an ODS Badge for one, keeps its own colours: the on-brand colour would not read on that surface. The
+// selectors outrank those of the RichText (`.rich-text p`, `.rich-text a`, `.rich-text a:focus-visible`); the ODS ones
+// sit in a cascade layer.
+.hero__breadcrumb,
 .hero__description {
   overflow-wrap: anywhere;
   color: var(--ods-semantic-color-content-on-brand-solid);
+
+  :any-link,
+  [data-ods='text'],
+  [data-ods='breadcrumb'] *,
+  [data-website='rich-text'],
+  [data-website='rich-text'] * {
+    color: inherit;
+  }
+
+  // The ODS link declares its colours on the link itself, so they are set on the link.
+  :any-link {
+    --ods-link-text-color: var(--ods-semantic-color-content-on-brand-solid);
+    --ods-link-text-color-hover: var(--ods-semantic-color-content-on-brand-solid);
+    --ods-link-text-color-visited: var(--ods-semantic-color-content-on-brand-solid);
+  }
+
+  :any-link:focus-visible,
+  [class]:focus-visible {
+    outline-color: var(--ods-semantic-color-content-on-brand-solid);
+  }
 }
 
 .hero__features {

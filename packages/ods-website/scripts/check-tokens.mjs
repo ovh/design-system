@@ -48,7 +48,7 @@ const NON_COLOR_KEYWORDS = new Set(['transparent', 'currentcolor', 'inherit']);
 const COLOR_FUNCTIONS = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color']);
 // Keywords that stand for a raw width, and the CSS-wide keywords that do not.
 const WIDTH_KEYWORDS = new Set(['thin', 'medium', 'thick']);
-const FONT_WEIGHT_ALLOWED_KEYWORDS = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer']);
+const CSS_WIDE_KEYWORDS = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer']);
 const VENDOR_PREFIX = /^-(webkit|moz|ms|o)-/;
 const V20_TOKEN_NAME = /^--ods-(semantic|palette)-/;
 const PALETTE_TOKEN_PREFIX = '--ods-palette-';
@@ -86,7 +86,8 @@ const RETIRED_TOKENS = new Set(
     .filter(Boolean),
 );
 const RAW_PROPERTY_PATTERNS = [
-  /^(transform|translate|background-position|background-size)$/,
+  // The background shorthand takes a position and a size, as its long-hands do.
+  /^(transform|translate|background|background-position|background-size)$/,
   /^margin(-|$)/,
   /^padding(-|$)/,
   /^inset(-|$)/,
@@ -101,7 +102,8 @@ const RAW_PROPERTY_PATTERNS = [
   /^grid-(template|auto-rows|auto-columns)(-|$)/,
   /^scroll-(margin|padding)(-|$)/,
   /^(text-shadow|filter|backdrop-filter|border-spacing|letter-spacing|word-spacing|text-indent)$/,
-  /^text-(decoration-thickness|underline-offset)$/,
+  // The text-decoration shorthand takes a thickness, as text-decoration-thickness does.
+  /^text-(decoration|decoration-thickness|underline-offset)$/,
 ];
 const TYPOGRAPHY_PROPERTIES = new Set(['font-size', 'line-height', 'font']);
 const ODS_STYLE_MODULE = '@ovhcloud/ods-react/style';
@@ -278,7 +280,7 @@ function isRawProperty(property) {
 }
 
 /** Returns the violations of one declaration value; raw-value is reported once per declaration. */
-function checkValue({ value, property, raw, typography, context, file, line }) {
+function checkValue({ value, property, raw, typography, fontFamily = false, context, file, line }) {
   const violations = [];
   const report = (rule, token, text) =>
     violations.push({ file, line: lineOf(value, line, token?.start ?? 0), rule, value: text ?? token.text });
@@ -315,10 +317,10 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
   checkColorRole({ tokens, property, report });
 
   let rawReported = false;
-  const reportRaw = (token) => {
+  const reportRaw = (token, text) => {
     if (!rawReported) {
       rawReported = true;
-      report('raw-value', token);
+      report('raw-value', token, text);
     }
   };
 
@@ -342,6 +344,11 @@ function checkValue({ value, property, raw, typography, context, file, line }) {
         reportRaw(token);
       }
     }
+  }
+
+  // A font name is a raw value, whether it is a keyword or a string: the family is a theme token, or inherited.
+  if (fontFamily && !isFontFamilyAllowed(flat, context)) {
+    reportRaw(null, value.trim());
   }
 
   if (typography) {
@@ -407,10 +414,25 @@ function isNumberAllowed(token, property, calcHoldsToken) {
   return false;
 }
 
+/**
+ * A font family is a CSS-wide keyword, or one `var()` and nothing else: an ODS token, or a custom property of the file,
+ * whose own declaration is checked as a font family. No fallback and no list: each ODS family token holds a whole
+ * stack that ends with a generic family, so a second family never applies, and a fallback applies only where the
+ * theme lacks the token, as a raw font.
+ */
+function isFontFamilyAllowed(value, context) {
+  const trimmed = value.trim();
+  if (CSS_WIDE_KEYWORDS.has(trimmed.toLowerCase())) {
+    return true;
+  }
+  const name = /^var\(\s*(--[\w-]+)\s*\)$/.exec(trimmed)?.[1];
+  return name !== undefined && (name.startsWith('--ods-') || context.localCustomProperties.has(name));
+}
+
 /** Keywords that stand for a raw size: the thin, medium and thick widths, and a font weight by name. */
 function isRawKeyword(property, name) {
   if (property === 'font-weight') {
-    return !FONT_WEIGHT_ALLOWED_KEYWORDS.has(name);
+    return !CSS_WIDE_KEYWORDS.has(name);
   }
   return /^(border|outline)/.test(property) && WIDTH_KEYWORDS.has(name);
 }
@@ -452,6 +474,10 @@ export function checkStylesheet(source, file, knownTokens) {
   };
   const referencedCustomProperties = new Set();
   const declarations = [];
+  const localCustomPropertyValues = new Map();
+  // The custom properties of the file that a font-family declaration reads, directly or through another one.
+  const fontFamilyCustomProperties = new Set();
+  const localReferences = (value) => [...value.matchAll(/var\(\s*(--[\w-]+)/g)].map((match) => match[1]).filter((name) => !name.startsWith('--ods-'));
 
   root.walkAtRules('use', (rule) => {
     const match = USE_PATTERN.exec(rule.params);
@@ -472,8 +498,11 @@ export function checkStylesheet(source, file, knownTokens) {
     declarations.push(decl);
     if (decl.prop.startsWith('--')) {
       context.localCustomProperties.add(decl.prop);
+      localCustomPropertyValues.set(decl.prop, [...(localCustomPropertyValues.get(decl.prop) ?? []), decl.value]);
     } else if (decl.prop.startsWith('$')) {
       context.localSassVariables.add(decl.prop.slice(1));
+    } else if (decl.prop.toLowerCase().replace(VENDOR_PREFIX, '') === 'font-family') {
+      localReferences(decl.value).forEach((name) => fontFamilyCustomProperties.add(name));
     }
     for (const match of decl.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
       if (!match[1].startsWith('--ods-')) {
@@ -481,6 +510,12 @@ export function checkStylesheet(source, file, knownTokens) {
       }
     }
   });
+
+  for (const name of fontFamilyCustomProperties) {
+    for (const value of localCustomPropertyValues.get(name) ?? []) {
+      localReferences(value).forEach((reference) => fontFamilyCustomProperties.add(reference));
+    }
+  }
 
   const violations = [];
   for (const decl of declarations) {
@@ -500,7 +535,7 @@ export function checkStylesheet(source, file, knownTokens) {
         continue;
       }
       const raw = name.startsWith('--ods-') || referencedCustomProperties.has(name);
-      violations.push(...checkValue({ ...base, property: name, raw, typography: null }));
+      violations.push(...checkValue({ ...base, property: name, raw, typography: null, fontFamily: fontFamilyCustomProperties.has(decl.prop) }));
     } else if (name.startsWith('$')) {
       // The layout module declares the source measures, and nothing else may hold a raw value.
       const isSourceMeasure = isLayoutFile && SOURCE_MEASURES.has(name.slice(1));
@@ -512,6 +547,7 @@ export function checkStylesheet(source, file, knownTokens) {
           property,
           raw: isRawProperty(property),
           typography: TYPOGRAPHY_PROPERTIES.has(property) ? property : null,
+          fontFamily: property === 'font-family',
         }),
       );
     }

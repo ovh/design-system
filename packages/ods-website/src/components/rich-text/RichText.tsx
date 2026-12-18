@@ -9,7 +9,11 @@ type RichTextProp = {
 };
 
 const RichText = ({ as: Element = 'div', className, html }: RichTextProp): ReactElement => (
-  <Element className={classNames(styles['rich-text'], className)} dangerouslySetInnerHTML={{ __html: html }} />
+  <Element
+    className={classNames(styles['rich-text'], className)}
+    dangerouslySetInnerHTML={{ __html: html }}
+    data-website="rich-text"
+  />
 );
 
 export { RichText, type RichTextProp };

@@ -11,7 +11,8 @@ The package has two kinds of entry:
 
 ## Private, and why
 
-`package.json` sets `"private": true`: nothing from this package is published to npm. The package is the website's own sections,
+`package.json` sets `"private": true`: this package is not published on its own; its entries reach npm only inside the built docs of
+`@ovhcloud/ods-docs` (below). The package is the website's own sections,
 not part of the design system's public release. Lerna still bumps it with each ODS release, as it does every private package
 of the repository, so its version follows ODS and its `feat(website)` and `fix(website)` commits appear in the root `CHANGELOG.md`. Its consumers are the docs site
 (`packages/docs`), which reads its JSON and renders its entries, and the OVHcloud websites that import it.
@@ -39,7 +40,7 @@ It must stay out of `packages/mcp`, which is published to npm.
 1. Create `src/components/<name>/` or `src/recipes/<name>/`. Name the folder in kebab case: the JSON generator matches it to the entry by
    its `reactTag`, the PascalCase of the folder name (`text-media` is `TextMedia`), and fails the build on a mismatch.
 2. Write the component or the recipe with its entry in `index.ts`: `Component`, `examples` (plain props, one per variant for a recipe,
-   one `default` for a component) and `metadata` (`kind`, `name`, `reactTag`, `tags`, `variants` with `sourceIds`).
+   one `default` for a component) and `metadata` (`kind`, `name`, `reactTag`, `tags`, `variants` with their `name` and `description`).
    Every visible string and every accessible label is a prop: the package ships no default text, and no brand or universe name
    (`ovhcloud`, `kimsufi`, `webcloud`, `baremetal`, `generic`) appears in a class, prop, variant or file name.
 3. Add the entry to `src/index.ts` (the exports and `WEBSITE_ENTRIES`).
@@ -56,7 +57,7 @@ It must stay out of `packages/mcp`, which is published to npm.
 
 Stylesheets use the semantic v20 tokens (`--ods-semantic-*`) and no raw colour, font or size. Integer counts in `repeat()` are
 allowed. `pnpm --filter @ovhcloud/ods-website run lint:tokens` (also run by `build:prod` and `lint:scss`) rejects a raw length or
-colour, a palette token (`--ods-palette-*`), a retired name (the list of `packages/themes/scripts/retired-tokens.txt`), an unknown token
+colour, a font named in the stylesheet, a palette token (`--ods-palette-*`), a retired name (the list of `packages/themes/scripts/retired-tokens.txt`), an unknown token
 name and a colour token of another role than the property it paints (a content colour as a background, a surface as a text colour).
 The two public overrides of the ODS link, `--ods-link-underline-thickness` and `--ods-link-underline-thickness-hover`, are accepted.
 Confirm a token in `packages/themes/dist/white-label/light.css` before using it: the semantic names are the same in every theme.
@@ -68,7 +69,7 @@ When the nearest token changes the look of a section, the token wins and the REA
 
 - `pnpm run build:prod`: lint the tokens, type-check, bundle and generate the JSON.
 - `pnpm run test:spec`: Vitest specs (`src/**/*.spec.tsx`) and the generator specs.
-- `pnpm run test:ssr`: render every entry and example with `renderToStaticMarkup`, after `build:prod`.
+- `pnpm run test:ssr`: render every entry and example with `renderToStaticMarkup`, after `build:prod`. The CI runs it through `test:e2e:ci`, after the build.
 - `pnpm run lint:scss` (tokens, then stylelint) and `pnpm run lint:ts`.
 
 ## Deferred
@@ -82,14 +83,18 @@ Not ported yet, on purpose:
 - The PromoBadge component: the ODS Badge has a `promotion` status, so it is dropped rather than ported.
 - `pnpm new:recipe` does not yet offer a website target: entries are written by hand, as above.
 
-## What a push makes public beyond this package
+## What the docs make public beyond this package
 
-The package stays private, but the docs site is published, so a push of this branch (and its docs deployment) exposes more than the package:
+The package stays private, but the docs are published, so each docs deployment, and each npm release of `@ovhcloud/ods-docs`, exposes
+more than the package:
 
 - the entry pages of the docs show the source code of every website entry (the `Source code` block of each page, with the entry's
   root files and the selected variant's files);
 - the committed `packages/docs/assets/llms/website-components.txt` and `website-recipes.txt` list the name, summary, tags,
   variant descriptions and ODS components of every entry;
-- the search index of the docs carries the README text, tags and variant descriptions of every entry.
+- the search index of the docs carries the README text, tags and variant descriptions of every entry;
+- `@ovhcloud/ods-docs` is published to npm with its `dist`, which bundles `WEBSITE_ENTRIES` and `dist/ods-website.json`: the metadata,
+  README and sources of every entry.
 
-Nothing from this package goes to npm, and `packages/mcp` does not read it.
+This package is not published on its own; its entries reach npm only inside the built docs of `@ovhcloud/ods-docs`, and `packages/mcp`
+does not read it.

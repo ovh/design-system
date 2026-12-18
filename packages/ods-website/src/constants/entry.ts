@@ -6,7 +6,6 @@ type WebsiteKind = 'component' | 'recipe';
 type WebsiteVariant = {
   description: string,
   name: string,
-  sourceIds: string[],
 };
 
 type WebsiteMetadata = {

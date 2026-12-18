@@ -192,10 +192,11 @@ else
 fi
 
 if [ -d "$DIST_REACT" ]; then
-  a_count="$(ls "$ASSETS" | wc -l | tr -d ' ')"
+  # copy:llms leaves the website documents out of the published package on purpose.
+  a_count="$(ls "$ASSETS" | grep -cv '^website-')"
   d_count="$(ls "$DIST_REACT" | wc -l | tr -d ' ')"
   [ "$a_count" = "$d_count" ] \
-    && ok "ods-react/dist/llms complete ($d_count files, = assets)" \
+    && ok "ods-react/dist/llms complete ($d_count files, = assets without the website documents)" \
     || ko "ods-react/dist/llms incomplete ($d_count vs $a_count)"
   # a relative link from the local copy resolves to a sibling file
   ( cd "$DIST_REACT" && [ -f ./llms-full.txt ] && [ -f ./react-components-button.txt ] ) \

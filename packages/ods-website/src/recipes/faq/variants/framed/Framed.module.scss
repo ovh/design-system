@@ -46,9 +46,10 @@
     width: layout.$website-aside-width;
   }
 
+  // Below the desktop breakpoint, the column layout stretches the aside to its width: no width, so that the
+  // padding does not add to it.
   @include layout.until-desktop {
     padding-inline: var(--ods-semantic-size-space-gap-group);
-    width: 100%;
   }
 
   flex-shrink: 0;

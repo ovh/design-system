@@ -55,17 +55,14 @@ const HeroEntry: WebsiteEntry<HeroProp> = {
       {
         description: 'A brand band with the text on one side and the media on the other, the media first on mobile. An optional breadcrumb, eyebrow, feature checklist and up to two calls to action.',
         name: 'split',
-        sourceIds: ['generic/Hero/Display1', 'webcloud/Hero/Display1', 'kimsufi/Hero/Display1', 'baremetal/Hero/Display1'],
       },
       {
-        description: 'A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description beside the media.',
+        description: 'A solid rounded card with a pill badge, a title and the media. descriptionPlacement moves the description under the media.',
         name: 'card',
-        sourceIds: ['generic/Hero/Display2', 'baremetal/Hero/Display2'],
       },
       {
         description: 'A solid rounded card with a title, a description and the media, and a search form across its bottom edge that submits to a URL.',
         name: 'search',
-        sourceIds: ['webcloud/Hero/Display2'],
       },
     ],
   },

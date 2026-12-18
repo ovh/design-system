@@ -67,6 +67,18 @@ describe('Hero', () => {
       expect(breadcrumb.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
+    it('puts the breadcrumb in the breadcrumb slot, which gives it the on-brand colours', () => {
+      render(
+        <Hero
+          breadcrumb={<nav aria-label="Breadcrumb" />}
+          title="Choose the right server"
+          variant="split"
+        />,
+      );
+
+      expect(screen.getByRole('navigation', { name: 'Breadcrumb' }).parentElement).toHaveClass('hero__breadcrumb');
+    });
+
     it('behaves as split when no variant is given', () => {
       const { container } = render(<Hero media={media} title="Choose the right server" />);
 
@@ -188,7 +200,10 @@ describe('Hero', () => {
     it('shows the label above the field, and no placeholder when none is given', () => {
       render(<Hero {...searchProps} />);
 
-      expect(screen.getByText('Search a domain', { selector: 'label' })).toBeVisible();
+      // jsdom computes no clip, so toBeVisible() would pass inside VisuallyHidden too: the label must not be in it.
+      const label = screen.getByText('Search a domain', { selector: 'label' });
+      expect(label).toBeVisible();
+      expect(label.closest('[data-ods="visually-hidden"]')).toBeNull();
       expect(screen.getByRole('textbox', { name: 'Search a domain' })).not.toHaveAttribute('placeholder');
     });
 

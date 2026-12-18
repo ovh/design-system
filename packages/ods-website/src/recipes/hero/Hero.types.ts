@@ -11,7 +11,7 @@ type HeroBaseProp = {
 };
 
 type HeroSplitProp = HeroBaseProp & {
-  /** A breadcrumb, passed as an element (an ODS Breadcrumb), rendered above the eyebrow. */
+  /** A breadcrumb, passed as an element (an ODS Breadcrumb), rendered above the eyebrow in the on-brand colours of the band. */
   breadcrumb?: ReactNode,
   eyebrow?: ReactNode,
   features?: string[],
@@ -34,9 +34,9 @@ type HeroSearchProp = HeroBaseProp & {
   inputName?: string,
   /** When set, the submit is intercepted and this receives the trimmed query instead of navigating. */
   onSearch?: (query: string) => void,
-  /** The accessible name of the search field. */
+  /** The visible label of the search field, and the name of the search landmark. */
   searchLabel: string,
-  /** The visible hint inside the field. Without it, the field shows searchLabel, so a sighted reader always has one. */
+  /** An optional example of a query, shown inside the field. It does not replace the label. */
   searchPlaceholder?: string,
   /** The text of the submit button. */
   submitLabel: string,

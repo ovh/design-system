@@ -128,13 +128,14 @@ async function suite(browser, { base, version }) {
   const expectGallery = async (label, expected, selected) => {
     const state = async () => ({
       counted: (await page.locator('[class*="gallery-toolbar__count"]').textContent())?.replace(/\s+/g, ' ').trim(),
-      empty: await page.getByText('No recipe matches your filters').count(),
+      empty: (await page.locator('[class*="recipes__grid__empty"]').allTextContents()).join('').trim(),
       selected: await selectedTags(),
       shown: (await galleryNames.allTextContents()).sort(),
     });
     const wanted = {
       counted: `${expected.length} / ${recipes.length}`,
-      empty: expected.length ? 0 : 1,
+      // Tags that no recipe carries together are named as the cause, as the "match all" rule is not visible.
+      empty: expected.length ? '' : (selected.length > 1 && !namesWith(selected).length ? 'No recipe carries all the selected tags' : 'No recipe matches your filters'),
       selected: selected.map(tagLabel).sort(),
       shown: expected,
     };

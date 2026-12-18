@@ -8,7 +8,6 @@ enum SEARCH_TAG {
   presentation = 'presentation',
   product = 'product',
   status = 'status',
-  website = 'website',
 }
 
 type SearchTag = `${SEARCH_TAG}`;

@@ -121,7 +121,6 @@ The tags are what the Recipe Gallery filters on. Use the ones that describe what
 | `presentation` | Read-only display of content. |
 | `product` | Presentation of an offer: card, tile, list of features. |
 | `status` | Feedback on a state or on the result of an action. |
-| `website` | Sections of a public website page. |
 
 ##### Variants
 

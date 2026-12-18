@@ -63,12 +63,11 @@ const Recipes = ({ component, searchable = false }: { component?: string, search
     }, { flushSync: true });
   };
 
+  const tagged = useMemo(() => entries.filter(({ recipe }) => tags.every((tag) => recipe.tags?.includes(tag))), [entries, tags]);
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
-    return entries
-      .filter(({ recipe }) => tags.every((tag) => recipe.tags?.includes(tag)))
-      .filter(({ recipe }) => !term || recipe.name.toLowerCase().includes(term) || recipe.tags?.some((tag) => tag.toLowerCase().includes(term)));
-  }, [entries, search, tags]);
+    return tagged.filter(({ recipe }) => !term || recipe.name.toLowerCase().includes(term) || recipe.tags?.some((tag) => tag.toLowerCase().includes(term)));
+  }, [search, tagged]);
 
   if (!entries.length) {
     return <p>No recipe defined for now.</p>;
@@ -98,7 +97,8 @@ const Recipes = ({ component, searchable = false }: { component?: string, search
         ) : (
           <Message className={ styles['recipes__grid__empty'] } status={ MESSAGE_STATUS.information } dismissible={ false }>
             <MessageIcon name={ ICON_NAME.circleInfo } />
-            <MessageBody>No recipe matches your filters</MessageBody>
+            {/* The "match all" rule is only in the label of the filter, which is visually hidden. */}
+            <MessageBody>{ tags.length > 1 && !tagged.length ? 'No recipe carries all the selected tags' : 'No recipe matches your filters' }</MessageBody>
           </Message>
         ) }
       </div>

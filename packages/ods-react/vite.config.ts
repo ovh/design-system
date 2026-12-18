@@ -39,6 +39,13 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    // react-shiki imports the stylesheet of its own component, which ods-react does not render.
+    // Shipped, its `@layer base` breaks the consumer builds that run Tailwind CSS v3.
+    {
+      enforce: 'pre',
+      load: (id) => (/\/react-shiki\/dist\/[^/]+\.css$/.test(id) ? '' : null),
+      name: 'drop-react-shiki-css',
+    },
     libInjectCss(),
     dts({
       tsconfigPath: 'tsconfig.json',

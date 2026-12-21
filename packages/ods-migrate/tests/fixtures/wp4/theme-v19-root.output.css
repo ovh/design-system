@@ -105,7 +105,7 @@
   --ods-palette-orange-800: #663800;
   --ods-palette-orange-900: #4d2a00;
   --ods-semantic-color-content-brand: #0050d7;
-  /* TODO(ods-v20): --ods-theme-anchor-text-color-hover: no v20 theme role: the Link hover colour is `--ods-link-text-color-hover`, set it on `[data-ods="link"]`. Its default is the rest colour, and the thicker underline is the hover signal in v20. */
+  /* TODO(ods-v20): --ods-theme-anchor-text-color-hover: no v20 theme role: the Link hover colour is `--ods-link-text-color-hover`, set it on `[data-ods="link"]`, `[data-ods="breadcrumb-link"]`, `[data-ods="skip-link-item"]` and `[data-ods="breadcrumb"] li > button` (the Breadcrumb ellipsis). Its default is the rest colour, and the thicker underline is the hover signal in v20. */
   --ods-theme-anchor-text-color-hover: #002dbe;
   --ods-semantic-color-interaction-brand-visited: #000e9c;
   --ods-semantic-color-surface-raised: #fff;

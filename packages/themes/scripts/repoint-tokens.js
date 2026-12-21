@@ -237,7 +237,7 @@ function rampRole(kind, family, rung, prop) {
  */
 const NOTES = {
   theme: {
-    'anchor-text-color-hover': 'no semantic role: the Link hover is `--ods-link-text-color-hover`, set it on `[data-ods="link"]`. Its default is the rest color (BC-19); `interaction-brand-hover` now drives the brand Button hover.',
+    'anchor-text-color-hover': 'no semantic role: the Link hover is `--ods-link-text-color-hover`, set it on `[data-ods="link"]`, `[data-ods="breadcrumb-link"]`, `[data-ods="skip-link-item"]` and the `Breadcrumb` ellipsis, as the Link rule of BC-19 does. Its default is the rest color (BC-19); `interaction-brand-hover` now drives the brand Button hover.',
     'input-text-color-checked': 'the tick, the Radio dot, the Toggle ON label and thumb, the Select and TreeView boxes and the `ods-checkbox()` mixin read `content-on-control-solid`.',
     'background-color': 'per site: `surface-page` for the page, `surface-raised` for a card or a panel, `surface-overlay` for a popover, a modal or a drawer, `surface-control` for a field. ODS reads all four.',
     'heading-text-color': 'a group label in a list (Select, Combobox, Menu, Query Filter) reads `content-group-label`.',

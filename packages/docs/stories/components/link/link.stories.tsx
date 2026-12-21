@@ -116,13 +116,12 @@ export const AccessibilityInANewTab: Story = {
 };
 
 export const AccessibilityFileDownload: Story = {
-  decorators: [(story) => <div style={{ display: 'grid', gridTemplateColumns: '1fr' }}>{ story() }</div>],
   globals: {
     imports: `import { ICON_NAME, Icon, Link } from '@ovhcloud/ods-react';`,
   },
   tags: ['!dev'],
   render: ({}) => (
-    <>
+    <div style={{ display: 'grid', gap: '8px', gridTemplateColumns: '1fr' }}>
       <Link
         aria-label="Download WCAG20 Guidelines (PDF, 481 KB)"
         href="https://www.w3.org/TR/2024/REC-WCAG21-20241212.pdf">
@@ -134,7 +133,7 @@ export const AccessibilityFileDownload: Story = {
 
         <span>Download WCAG20 Guidelines (PDF, 481 KB)</span>
       </Link>
-    </>
+    </div>
   ),
 };
 

@@ -174,9 +174,9 @@
 ## Link
 
 - [Overview](./react-components-link.txt) (~197 tokens)
-- [Documentation](./react-components-link--documentation.txt) (~1660 tokens)
+- [Documentation](./react-components-link--documentation.txt) (~1762 tokens)
 - [Technical Information](./react-components-link--technical-information.txt) (~238 tokens)
-- [Examples](./react-components-link--examples.txt) (~310 tokens)
+- [Examples](./react-components-link--examples.txt) (~328 tokens)
 
 ## Logo
 

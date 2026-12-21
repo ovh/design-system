@@ -102,6 +102,8 @@ This component complies with the <ExternalLink href="https://www.w3.org/WAI/ARIA
 
 If a **Link** is represented only by an **Icon**, it must have an explicit accessible label to provide context about its destination or action.
 
+When an icon-only **Link** is smaller than 24 by 24 CSS pixels, the minimum target size of WCAG 2.2 (2.5.8), keep it apart from the other targets: a 24px circle centered on it must not intersect another target, nor the circle of another small target. The file download example below leaves a gap between its two links for this reason.
+
 <Canvas story="AccessibilityIconOnlyLink" />
 
 <Icon name="circle-check"

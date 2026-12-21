@@ -4,7 +4,7 @@ slug: link
 category: component
 type: examples
 version: 20.0.0
-tokens: 310
+tokens: 328
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-link--examples.txt
 ---
 
@@ -68,7 +68,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-link--
 ## Accessibility File Download
 
 ```tsx
-<>
+<div style={{ display: 'grid', gap: '8px', gridTemplateColumns: '1fr' }}>
   <Link
     aria-label="Download WCAG20 Guidelines (PDF, 481 KB)"
     href="https://www.w3.org/TR/2024/REC-WCAG21-20241212.pdf">
@@ -80,5 +80,5 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-link--
 
     <span>Download WCAG20 Guidelines (PDF, 481 KB)</span>
   </Link>
-</>
+</div>
 ```

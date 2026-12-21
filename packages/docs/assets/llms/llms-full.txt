@@ -10572,6 +10572,8 @@ This component complies with the [Link WAI-ARIA design pattern](https://www.w3.o
 
 If a **Link** is represented only by an **Icon**, it must have an explicit accessible label to provide context about its destination or action.
 
+When an icon-only **Link** is smaller than 24 by 24 CSS pixels, the minimum target size of WCAG 2.2 (2.5.8), keep it apart from the other targets: a 24px circle centered on it must not intersect another target, nor the circle of another small target. The file download example below leaves a gap between its two links for this reason.
+
 ```tsx
 <Link
   aria-label="Go to homepage"
@@ -10602,7 +10604,7 @@ When a **Link** opens in a new tab (`target="_blank"`), users should be informed
 If a **Link** points to a file download, it should include the file type and size information.
 
 ```tsx
-<>
+<div style={{ display: 'grid', gap: '8px', gridTemplateColumns: '1fr' }}>
   <Link
     aria-label="Download WCAG20 Guidelines (PDF, 481 KB)"
     href="https://www.w3.org/TR/2024/REC-WCAG21-20241212.pdf">
@@ -10614,7 +10616,7 @@ If a **Link** points to a file download, it should include the file type and siz
 
     <span>Download WCAG20 Guidelines (PDF, 481 KB)</span>
   </Link>
-</>
+</div>
 ```
 
  Screen readers will announce the link, the link label with the file name, type and size, ensuring users know they are downloading a file.
@@ -10706,7 +10708,7 @@ If a **Link** points to a file download, it should include the file type and siz
 ## Accessibility File Download
 
 ```tsx
-<>
+<div style={{ display: 'grid', gap: '8px', gridTemplateColumns: '1fr' }}>
   <Link
     aria-label="Download WCAG20 Guidelines (PDF, 481 KB)"
     href="https://www.w3.org/TR/2024/REC-WCAG21-20241212.pdf">
@@ -10718,7 +10720,7 @@ If a **Link** points to a file download, it should include the file type and siz
 
     <span>Download WCAG20 Guidelines (PDF, 481 KB)</span>
   </Link>
-</>
+</div>
 ```
 
 ## Logo

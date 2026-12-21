@@ -4,7 +4,7 @@ slug: phone-number
 category: component
 type: overview
 version: 20.0.0
-tokens: 1368
+tokens: 1371
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-phone-number.txt
 ---
 
@@ -40,6 +40,7 @@ _**Phone Number** component is a combo of a selection of country phone indicator
 - Loading
 - Locale
 - Country List
+- Controlled
 - In Form Field
 - Accessibility Label
 - Accessibility Form Field

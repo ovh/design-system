@@ -6,7 +6,7 @@ import {
   FormField, FormFieldError, FormFieldHelper, FormFieldLabel,
   Input,
   Password,
-  PhoneNumber, PhoneNumberControl, PhoneNumberCountryList,
+  PhoneNumber, PhoneNumberControl, type PhoneNumberCountryIsoCode, PhoneNumberCountryList,
   Quantity, QuantityControl, QuantityInput,
   Radio, RadioControl, RadioLabel, RadioGroup,
   Range,
@@ -14,7 +14,7 @@ import {
   Textarea,
   Timepicker, TimepickerControl,
 } from '@ovhcloud/ods-react';
-import React, { type ReactElement, useState } from 'react';
+import React, { type ReactElement, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import styles from './formHookForm.scss';
 
@@ -52,6 +52,7 @@ const defaultValue: FormData = {
 
 function FormHookForm(): ReactElement {
   const {
+    clearErrors,
     control,
     formState: { errors },
     handleSubmit,
@@ -64,6 +65,26 @@ function FormHookForm(): ReactElement {
     mode: 'onBlur',
   });
   const [areAllRequired, setAreAllRequired] = useState(false);
+  const [phoneNumberCountry, setPhoneNumberCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+  const phoneNumberInput = useRef(defaultValue.phoneNumber);
+  const [phoneNumberKey, setPhoneNumberKey] = useState(0);
+
+  function updatePhoneNumber(isNumberValid: boolean, parsingError?: string): void {
+    if (isNumberValid || (!areAllRequired && !phoneNumberInput.current)) {
+      setValue('phoneNumber', phoneNumberInput.current);
+      clearErrors('phoneNumber');
+    } else {
+      setError('phoneNumber', { message: parsingError });
+    }
+  }
+
+  // The Phone Number keeps its own input state, so it is mounted again to forget the typed number.
+  function onReset(): void {
+    reset(defaultValue);
+    phoneNumberInput.current = defaultValue.phoneNumber;
+    setPhoneNumberCountry('fr');
+    setPhoneNumberKey((key) => key + 1);
+  }
 
   function onSubmit(data: FormData): void {
     console.log('-- submit --')
@@ -247,17 +268,24 @@ function FormHookForm(): ReactElement {
       <Controller
         control={ control }
         name="phoneNumber"
-        render={ ({ field }) => (
+        render={ () => (
           <FormField invalid={ !!errors.phoneNumber }>
             <FormFieldLabel>
               Phone number:
             </FormFieldLabel>
 
             <PhoneNumber
-              country="fr"
+              country={ phoneNumberCountry }
               defaultValue={ defaultValue.phoneNumber }
-              onValueChange={ ({ isNumberValid, parsingError, value }) =>
-                isNumberValid ? setValue(field.name, value) : setError(field.name, { message: parsingError }) }
+              key={ phoneNumberKey }
+              onCountryChange={ ({ isNumberValid, value }) => {
+                setPhoneNumberCountry(value);
+                updatePhoneNumber(isNumberValid);
+              }}
+              onValueChange={ ({ isNumberValid, parsingError, value }) => {
+                phoneNumberInput.current = value;
+                updatePhoneNumber(isNumberValid, parsingError);
+              }}
               required={ areAllRequired }>
               <PhoneNumberCountryList />
 
@@ -455,7 +483,7 @@ function FormHookForm(): ReactElement {
       <div>
         <Button
           emphasis="medium"
-          onClick={ () => reset(defaultValue) }
+          onClick={ onReset }
           type="reset">
           Reset button
         </Button>

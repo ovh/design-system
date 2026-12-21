@@ -17,7 +17,7 @@ The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero
 
 - Use one hero per page, at the top, with `headingLevel` left at 1 for the page's main title.
 - Pass the image `alt` as a text that describes what the image shows. Pass `alt=""` for a decorative image.
-- Pass `breadcrumb` as an element, for example an ODS Breadcrumb, when the page sits below other pages. The breadcrumb and the description take the on-brand content colour of the band for their text, their links and their focus ring, so that an ODS Breadcrumb, an ODS Text or a `RichText` reads on it. A component that paints its own surface, such as an ODS Badge, keeps its own colours.
+- Pass `breadcrumb` as an element, for example an ODS Breadcrumb, when the page sits below other pages. The breadcrumb and the description take the on-brand content colour of the band for their text, their links and their focus ring, so that an ODS Breadcrumb, an ODS Text or a `RichText` reads on it. A component that paints its own surface and sets the colour of its text, such as an ODS Badge, keeps its own colours.
 - Give each call to action a label that says what the link does, and pass `href` for each.
 - Pass the tracking and CMS editing attributes in the action or the media object, for example `data-tc-clic` on an action or `data-dam-id` on the media.
 - Pass `inputName` and `searchLabel` in the language of the page, and point `action` at the URL that answers the query. `searchLabel` is the visible label of the field, above it; `searchPlaceholder` is an optional example of a query, like `example.com`, not a replacement for the label.
@@ -31,6 +31,7 @@ The title is a level 1 heading by default. Pass `headingLevel={2}` when the hero
 - Don't put a heading in `eyebrow`: it is a paragraph, and the title is the heading.
 - Don't pass `onSearch` to make the search work: the form already submits to `action`. Pass it only to handle the query in the page.
 - Don't pass HTML that has not been sanitised as `description`: wrap CMS HTML in `RichText`, and keep the text short.
+- Don't put a component that paints a surface but leaves the colour of its text to its parent, such as an ODS Card, in `breadcrumb` or `description`: what it holds takes the on-brand colours of the band, which do not read on that surface.
 - Don't count on JavaScript for a call to action or for the search: both are plain links and a plain form.
 
 ## Differences from the source

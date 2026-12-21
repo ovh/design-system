@@ -483,10 +483,11 @@ async function suite(browser, { base, version }) {
     // A focus as from the keyboard, so that the focus ring shows: the check fails when it does not, rather than skip it.
     const read = (element) => {
       element.focus({ focusVisible: true });
+      const style = getComputedStyle(element);
       return {
-        color: getComputedStyle(element).color,
+        color: style.color,
         focusVisible: element.matches(':focus-visible'),
-        outline: getComputedStyle(element).outlineColor,
+        outline: { color: style.outlineColor, style: style.outlineStyle, width: style.outlineWidth },
       };
     };
     const badgeColours = (element) => ({ background: getComputedStyle(element).backgroundColor, color: getComputedStyle(element).color });
@@ -540,12 +541,15 @@ async function suite(browser, { base, version }) {
           problems.push(`${brand} ${mode} ${name} ${ratio.toFixed(2)}:1`);
         }
       }
-      // A focus ring is a graphical object: 3:1 against the band. The links of the slots must show it.
+      // A focus ring is a graphical object: 3:1 against the band. The links of the slots must show it: an outline of
+      // no style or no width matches :focus-visible too.
       for (const [name, { focusVisible, outline }] of Object.entries({ crumb: slots.crumb, richLink: slots.richLink })) {
         if (!focusVisible) {
           problems.push(`${brand} ${mode} ${name}: no focus ring to check, the link does not match :focus-visible`);
-        } else if (contrast(outline, slots.surface) < 3) {
-          problems.push(`${brand} ${mode} ${name} focus ring ${contrast(outline, slots.surface).toFixed(2)}:1`);
+        } else if (['none', 'hidden'].includes(outline.style) || !(parseFloat(outline.width) > 0)) {
+          problems.push(`${brand} ${mode} ${name}: no focus ring drawn, outline ${outline.style} ${outline.width}`);
+        } else if (contrast(outline.color, slots.surface) < 3) {
+          problems.push(`${brand} ${mode} ${name} focus ring ${contrast(outline.color, slots.surface).toFixed(2)}:1`);
         }
       }
       for (const [name, { background, color }] of Object.entries(slots.badges)) {

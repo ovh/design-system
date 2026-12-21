@@ -4,13 +4,13 @@ slug: ovhcloud-design-system-upgrade-migration-19-x-to-20-x
 category: generic
 type: overview
 version: 20.0.0
-tokens: 22009
+tokens: 22023
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-upgrade-migration-19-x-to-20-x.txt
 ---
 
 # Migration 19.x to 20.x
 
-Version 20 adds support for [React 19](https://react.dev/blog/2024/12/05/react-19) **while keeping support for React 18**.
+Version 20 adds support for [React 19](https://react.dev/blog/2024/12/05/react-19). React 18 keeps working, on a best-effort basis: the continuous integration only tests React 19.
 
 The peer dependency range is unchanged:
 

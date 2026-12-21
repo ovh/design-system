@@ -652,7 +652,7 @@
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 1660,
+          "tokens": 1762,
           "url": "./react-components-link--documentation.txt"
         },
         "technical-information": {
@@ -662,7 +662,7 @@
         },
         "examples": {
           "type": "examples",
-          "tokens": 310,
+          "tokens": 328,
           "url": "./react-components-link--examples.txt"
         }
       }

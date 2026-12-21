@@ -21,7 +21,7 @@ export const Disabled = () => (
 );
 
 export const FileDownload = () => (
-  <div style={{ display: 'grid', gridTemplateColumns: '1fr' }}>
+  <div style={{ display: 'grid', gap: '8px', gridTemplateColumns: '1fr' }}>
     <Link
       aria-label="Download WCAG20 Guidelines (PDF, 481 KB)"
       href="https://www.w3.org/TR/2024/REC-WCAG21-20241212.pdf">

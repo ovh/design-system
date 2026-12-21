@@ -27,7 +27,7 @@
 - [Style Customization](./ovhcloud-design-system-customize-style-customization.txt) (~631 tokens)
 - [Tailwind CSS Integration](./ovhcloud-design-system-customize-tailwind-css-integration.txt) (~3584 tokens)
 - [Themes](./ovhcloud-design-system-customize-themes.txt) (~2184 tokens)
-- [Troubleshooting](./ovhcloud-design-system-troubleshooting.txt) (~912 tokens)
+- [Troubleshooting](./ovhcloud-design-system-troubleshooting.txt) (~1043 tokens)
 - [Welcome](./ovhcloud-design-system-welcome.txt) (~259 tokens)
 - [What's new](./ovhcloud-design-system-upgrade-what-s-new.txt) (~924 tokens)
 - [What's new in v12 and earlier](./ovhcloud-design-system-upgrade-what-s-new-v12.txt) (~1397 tokens)

@@ -4,7 +4,7 @@ slug: phone-number
 category: component
 type: examples
 version: 20.0.0
-tokens: 620
+tokens: 801
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-phone-number--examples.txt
 ---
 
@@ -124,6 +124,29 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-phone-
 </>
 ```
 
+## Controlled
+
+```tsx
+{
+    const [country, setCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+    return (
+      <>
+        <PhoneNumber
+          country={ country }
+          onCountryChange={ ({ value }) => setCountry(value) }>
+          <PhoneNumberCountryList />
+
+          <PhoneNumberControl />
+        </PhoneNumber>
+
+        <div style={{ marginTop: 8 }}>
+          <strong>Selected country:</strong> { country }
+        </div>
+      </>
+    );
+  }
+```
+
 ## In Form Field
 
 ```tsx
@@ -173,20 +196,26 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-phone-
 ## Accessibility I18n
 
 ```tsx
-<FormField>
-  <FormFieldLabel>
-    Phone number:
-  </FormFieldLabel>
+{
+    const [country, setCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+    return (
+      <FormField>
+        <FormFieldLabel>
+          Phone number:
+        </FormFieldLabel>
 
-  <PhoneNumber
-    country="fr"
-    defaultValue="06 01 02 03 04"
-    i18n={{
-      [INPUT_I18N.clearButton]: 'Clear phone number',
-    }}>
-    <PhoneNumberCountryList />
+        <PhoneNumber
+          country={ country }
+          defaultValue="06 01 02 03 04"
+          i18n={{
+            [INPUT_I18N.clearButton]: 'Clear phone number',
+          }}
+          onCountryChange={ ({ value }) => setCountry(value) }>
+          <PhoneNumberCountryList />
 
-    <PhoneNumberControl clearable />
-  </PhoneNumber>
-</FormField>
+          <PhoneNumberControl clearable />
+        </PhoneNumber>
+      </FormField>
+    );
+  }
 ```

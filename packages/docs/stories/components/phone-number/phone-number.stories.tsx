@@ -1,8 +1,8 @@
 import { type Meta, type StoryObj } from '@storybook/react';
-import React from 'react';
+import React, { useState } from 'react';
 import { FormField, FormFieldLabel } from '../../../../ods-react/src/components/form-field/src';
 import { INPUT_I18N } from '../../../../ods-react/src/components/input/src';
-import { PhoneNumber, PhoneNumberControl, PhoneNumberCountryList, type PhoneNumberProp } from '../../../../ods-react/src/components/phone-number/src';
+import { PhoneNumber, PhoneNumberControl, type PhoneNumberCountryIsoCode, PhoneNumberCountryList, type PhoneNumberProp } from '../../../../ods-react/src/components/phone-number/src';
 import { excludeFromDemoControls } from '../../support/controls';
 import { staticSourceRenderConfig } from '../../support/source';
 
@@ -176,6 +176,37 @@ export const CountryList: Story = {
   ),
 };
 
+export const Controlled: Story = {
+  globals: {
+    imports: `import { PhoneNumber, PhoneNumberControl, type PhoneNumberCountryIsoCode, PhoneNumberCountryList } from '@ovhcloud/ods-react';
+import { useState } from 'react';`,
+  },
+  tags: ['!dev'],
+  parameters: {
+    docs: {
+      source: { ...staticSourceRenderConfig() },
+    },
+  },
+  render: ({}) => {
+    const [country, setCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+    return (
+      <>
+        <PhoneNumber
+          country={ country }
+          onCountryChange={ ({ value }) => setCountry(value) }>
+          <PhoneNumberCountryList />
+
+          <PhoneNumberControl />
+        </PhoneNumber>
+
+        <div style={{ marginTop: 8 }}>
+          <strong>Selected country:</strong> { country }
+        </div>
+      </>
+    );
+  },
+};
+
 export const InFormField: Story = {
   globals: {
     imports: `import { FormField, FormFieldLabel, PhoneNumber, PhoneNumberControl } from '@ovhcloud/ods-react';`,
@@ -250,7 +281,8 @@ export const AccessibilityFormField: Story = {
 
 export const AccessibilityI18n: Story = {
   globals: {
-    imports: `import { INPUT_I18N, FormField, FormFieldLabel, PhoneNumber, PhoneNumberControl, PhoneNumberCountryList } from '@ovhcloud/ods-react';`,
+    imports: `import { INPUT_I18N, FormField, FormFieldLabel, PhoneNumber, PhoneNumberControl, type PhoneNumberCountryIsoCode, PhoneNumberCountryList } from '@ovhcloud/ods-react';
+import { useState } from 'react';`,
   },
   tags: ['!dev'],
   parameters: {
@@ -258,24 +290,28 @@ export const AccessibilityI18n: Story = {
       source: { ...staticSourceRenderConfig() },
     },
   },
-  render: ({}) => (
-    <FormField>
-      <FormFieldLabel>
-        Phone number:
-      </FormFieldLabel>
+  render: ({}) => {
+    const [country, setCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+    return (
+      <FormField>
+        <FormFieldLabel>
+          Phone number:
+        </FormFieldLabel>
 
-      <PhoneNumber
-        country="fr"
-        defaultValue="06 01 02 03 04"
-        i18n={{
-          [INPUT_I18N.clearButton]: 'Clear phone number',
-        }}>
-        <PhoneNumberCountryList />
+        <PhoneNumber
+          country={ country }
+          defaultValue="06 01 02 03 04"
+          i18n={{
+            [INPUT_I18N.clearButton]: 'Clear phone number',
+          }}
+          onCountryChange={ ({ value }) => setCountry(value) }>
+          <PhoneNumberCountryList />
 
-        <PhoneNumberControl clearable />
-      </PhoneNumber>
-    </FormField>
-  ),
+          <PhoneNumberControl clearable />
+        </PhoneNumber>
+      </FormField>
+    );
+  },
 };
 
 export const ThemeGenerator: Story = {

@@ -933,12 +933,12 @@
       "pages": {
         "overview": {
           "type": "overview",
-          "tokens": 1368,
+          "tokens": 1371,
           "url": "./react-components-phone-number.txt"
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 1533,
+          "tokens": 1647,
           "url": "./react-components-phone-number--documentation.txt"
         },
         "technical-information": {
@@ -948,7 +948,7 @@
         },
         "examples": {
           "type": "examples",
-          "tokens": 620,
+          "tokens": 801,
           "url": "./react-components-phone-number--examples.txt"
         }
       }

@@ -6,7 +6,7 @@ import {
   FormField, FormFieldError, FormFieldHelper, FormFieldLabel,
   Input,
   Password,
-  PhoneNumber, PhoneNumberControl, PhoneNumberCountryList,
+  PhoneNumber, PhoneNumberControl, type PhoneNumberCountryIsoCode, PhoneNumberCountryList,
   Quantity, QuantityControl, QuantityInput,
   Radio, RadioControl, RadioLabel, RadioGroup,
   Range,
@@ -20,6 +20,7 @@ import styles from './formNative.scss';
 function FormNative(): ReactElement {
   const formRef = useRef<HTMLFormElement>(null);
   const [areAllRequired, setAreAllRequired] = useState(true);
+  const [phoneNumberCountry, setPhoneNumberCountry] = useState<PhoneNumberCountryIsoCode>('fr');
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -187,9 +188,10 @@ function FormNative(): ReactElement {
         </FormFieldLabel>
 
         <PhoneNumber
-          country="fr"
+          country={ phoneNumberCountry }
           defaultValue="+33612345678"
           name="phone-number"
+          onCountryChange={ ({ value }) => setPhoneNumberCountry(value) }
           required={ areAllRequired }>
           <PhoneNumberCountryList />
 

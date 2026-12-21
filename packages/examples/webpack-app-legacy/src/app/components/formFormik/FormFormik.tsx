@@ -6,7 +6,7 @@ import {
   FormField, FormFieldError, FormFieldHelper, FormFieldLabel,
   Input,
   Password,
-  PhoneNumber, PhoneNumberControl, PhoneNumberCountryList,
+  PhoneNumber, PhoneNumberControl, type PhoneNumberCountryIsoCode, PhoneNumberCountryList,
   Quantity, QuantityControl, QuantityInput,
   Radio, RadioControl, RadioLabel, RadioGroup,
   Range,
@@ -15,7 +15,7 @@ import {
   Timepicker, TimepickerControl,
 } from '@ovhcloud/ods-react';
 import { useFormik } from 'formik';
-import React, { type ReactElement } from 'react';
+import React, { type ReactElement, useRef, useState } from 'react';
 import * as yup from 'yup';
 import styles from './formFormik.scss';
 
@@ -74,6 +74,26 @@ function FormFormik(): ReactElement {
     validateOnMount: true,
     validationSchema,
   });
+  const [phoneNumberCountry, setPhoneNumberCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+  const phoneNumberInput = useRef(formik.initialValues.phoneNumber);
+  const [phoneNumberKey, setPhoneNumberKey] = useState(0);
+
+  function updatePhoneNumber(isNumberValid: boolean, parsingError?: string): void {
+    if (isNumberValid) {
+      formik.setFieldValue('phoneNumber', phoneNumberInput.current);
+    } else {
+      formik.setFieldValue('phoneNumber', '');
+      formik.setFieldError('phoneNumber', parsingError);
+    }
+  }
+
+  // The Phone Number keeps its own input state, so it is mounted again to forget the typed number.
+  function onReset(): void {
+    formik.resetForm({ values: formik.initialValues });
+    phoneNumberInput.current = formik.initialValues.phoneNumber;
+    setPhoneNumberCountry('fr');
+    setPhoneNumberKey((key) => key + 1);
+  }
 
   return (
     <form
@@ -234,16 +254,17 @@ function FormFormik(): ReactElement {
         </FormFieldLabel>
 
         <PhoneNumber
-          country="fr"
+          country={ phoneNumberCountry }
           defaultValue={ formik.initialValues.phoneNumber }
+          key={ phoneNumberKey }
           name="phoneNumber"
+          onCountryChange={ ({ isNumberValid, value }) => {
+            setPhoneNumberCountry(value);
+            updatePhoneNumber(isNumberValid);
+          }}
           onValueChange={ ({ isNumberValid, parsingError, value }) => {
-            if (isNumberValid) {
-              formik.setFieldValue('phoneNumber', value);
-            } else {
-              formik.setFieldValue('phoneNumber', '');
-              formik.setFieldError('phoneNumber', parsingError);
-            }
+            phoneNumberInput.current = value;
+            updatePhoneNumber(isNumberValid, parsingError);
           }}
           required={ true }>
           <PhoneNumberCountryList />
@@ -430,7 +451,7 @@ function FormFormik(): ReactElement {
       <div>
         <Button
           emphasis="medium"
-          onClick={ () => formik.resetForm({ values: formik.initialValues }) }
+          onClick={ onReset }
           type="reset">
           Reset button
         </Button>

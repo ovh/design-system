@@ -250,10 +250,10 @@
 
 ## Phone Number
 
-- [Overview](./react-components-phone-number.txt) (~1368 tokens)
-- [Documentation](./react-components-phone-number--documentation.txt) (~1533 tokens)
+- [Overview](./react-components-phone-number.txt) (~1371 tokens)
+- [Documentation](./react-components-phone-number--documentation.txt) (~1647 tokens)
 - [Technical Information](./react-components-phone-number--technical-information.txt) (~2280 tokens)
-- [Examples](./react-components-phone-number--examples.txt) (~620 tokens)
+- [Examples](./react-components-phone-number--examples.txt) (~801 tokens)
 
 ## Popover
 

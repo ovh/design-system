@@ -912,7 +912,7 @@ const hints = {
   'is-disabled-mixin': '`ods-is-disabled()` now dims with `opacity: var(--ods-semantic-opacity-disabled)` instead of painting the v19 disabled grey: anything painted on this element is dimmed too. To keep a grey, set the colours here yourself.',
   'message-close': 'removed: the close button of a Message keeps its neutral look on every status and emphasis in v20, so an override has no effect and a read resolves to nothing. Remove it, or style the close button inside `[data-ods="message"]` yourself.',
   'button-status-removed': 'removed: the `information`, `success` and `warning` Buttons are gone in v20 (use `status="neutral"`, or a Message for a status), so an override of it paints nothing: delete it.',
-  'link-hover': 'no v20 theme role: the Link hover colour is `--ods-link-text-color-hover`, set it on `[data-ods="link"]`. Its default is the rest colour, and the thicker underline is the hover signal in v20.',
+  'link-hover': 'no v20 theme role: the Link hover colour is `--ods-link-text-color-hover`, set it on `[data-ods="link"]`, `[data-ods="breadcrumb-link"]`, `[data-ods="skip-link-item"]` and `[data-ods="breadcrumb"] li > button` (the Breadcrumb ellipsis). Its default is the rest colour, and the thicker underline is the hover signal in v20.',
   'modal-color-mixin': 'removed: the header background it painted belongs to a `color` the Modal no longer renders. Delete this include.',
   'modal-header': 'removed: the Modal header has no status colour in v20, so an override has no effect and a read resolves to nothing. Remove it, or style the header inside `[data-ods="modal-content"]` yourself.',
   'modal-margin': 'removed: use `$ods-modal-margin-horizontal` or `$ods-modal-margin-vertical`, or write its v19 value, 16px.',

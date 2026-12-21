@@ -26,9 +26,10 @@
 // Breadcrumb, an ODS Text or a RichText sets the page text colour on its own elements, its links take the brand content
 // colour and its focus ring the focus colour, and none of them reads on the brand surface. Inside the slots, their
 // text, the links in every state and the focus ring take the on-brand content colour. A component that paints its own
-// surface, an ODS Badge for one, keeps its own colours: the on-brand colour would not read on that surface. The
-// selectors outrank those of the RichText (`.rich-text p`, `.rich-text a`, `.rich-text a:focus-visible`); the ODS ones
-// sit in a cascade layer.
+// surface, an ODS Badge for one, keeps its own colours: the on-brand colour would not read on that surface, so the
+// selectors name the elements that set a text colour (the items and the ellipsis button of the breadcrumb, the text
+// elements of the RichText) rather than every descendant, where a Badge can sit. They outrank those of the RichText
+// (`.rich-text p`, `.rich-text a`, `.rich-text a:focus-visible`); the ODS ones sit in a cascade layer.
 .hero__breadcrumb,
 .hero__description {
   overflow-wrap: anywhere;
@@ -36,9 +37,10 @@
 
   :any-link,
   [data-ods='text'],
-  [data-ods='breadcrumb'] *,
+  [data-ods='breadcrumb'] li,
+  [data-ods='breadcrumb'] li > button:not([data-ods]),
   [data-website='rich-text'],
-  [data-website='rich-text'] * {
+  [data-website='rich-text'] :is(p, li, h2, h3, h4, th, td) {
     color: inherit;
   }
 

@@ -446,16 +446,19 @@ async function suite(browser, { base, version }) {
       }
     });
   }
-  // What the README of the hero puts in its slots: a breadcrumb of ODS links, and a RichText as the description.
-  // The examples have neither, so the check puts the real markup in the split band: the classes of the breadcrumb
-  // slot, of the RichText and of the ODS Badge from the stylesheets, and an ODS Link cloned from the docs' own Markdown
-  // link. The description also holds the Badge, which paints its own surface: it keeps the colours it has outside.
-  const fillHeroSlots = ([breadcrumbSlot, richText, badge, badgeCritical]) => {
+  // What the README of the hero puts in its slots: an ODS Breadcrumb, and a RichText as the description. The examples
+  // have neither, so the check puts the real markup in the split band: the classes of the breadcrumb slot, of the ODS
+  // Breadcrumb, of the RichText and of the ODS Badge from the stylesheets, and an ODS Link cloned from the docs' own
+  // Markdown link. A Badge, which paints its own surface, sits in an item of the breadcrumb and in a paragraph of the
+  // RichText: it keeps the colours it has outside.
+  const fillHeroSlots = ([breadcrumbSlot, breadcrumbList, breadcrumbItem, richText, badge, badgeCritical]) => {
     const preview = document.querySelector('[class*="website-preview"]');
     const markdownLink = document.querySelector('[data-testid="view-as-markdown"]');
-    if (!preview || !markdownLink || !breadcrumbSlot || !richText || !badge || !badgeCritical) {
+    if (!preview || !markdownLink || !breadcrumbSlot || !breadcrumbList || !breadcrumbItem || !richText || !badge || !badgeCritical) {
       return null;
     }
+    // The markup of an ODS Badge of the critical status, in the default medium emphasis.
+    const badgeMarkup = `<span class="${badge} ${badgeCritical}" data-ods="badge">-20%</span>`;
     const crumb = markdownLink.cloneNode(false);
     crumb.removeAttribute('data-testid');
     crumb.removeAttribute('target');
@@ -463,12 +466,11 @@ async function suite(browser, { base, version }) {
     crumb.textContent = 'Home';
     const slot = document.createElement('div');
     slot.className = breadcrumbSlot;
-    slot.append(Object.assign(document.createElement('nav'), { ariaLabel: 'Breadcrumb' }));
-    slot.firstChild.append(crumb);
+    // The markup of an ODS Breadcrumb: a link to the home page, then the current page with a badge.
+    slot.innerHTML = `<nav aria-label="Breadcrumb" data-ods="breadcrumb"><ol class="${breadcrumbList}"><li class="${breadcrumbItem}" data-ods="breadcrumb-item"></li><li class="${breadcrumbItem}" data-ods="breadcrumb-item"><span aria-current="page" data-ods="breadcrumb-link">Offers</span> ${badgeMarkup}</li></ol></nav>`;
+    slot.querySelector('li').append(crumb);
     preview.querySelector('[class*="hero__content"]').prepend(slot);
-    // The markup of a RichText and of an ODS Badge of the critical status, in the default medium emphasis.
-    const badgeMarkup = `<span class="${badge} ${badgeCritical}" data-ods="badge">-20%</span>`;
-    preview.querySelector('[class*="hero__description"]').innerHTML = `<div class="${richText}" data-website="rich-text"><p>A description from the CMS, with <a href="#rich">a link</a>.</p></div><p>Offer ${badgeMarkup}</p>`;
+    preview.querySelector('[class*="hero__description"]').innerHTML = `<div class="${richText}" data-website="rich-text"><p>A description from the CMS, with <a href="#rich">a link</a>. Offer ${badgeMarkup}</p></div>`;
     // The same badge outside the hero, on the page: the colours it has of its own.
     const outside = Object.assign(document.createElement('p'), { innerHTML: badgeMarkup });
     preview.parentElement.append(outside);
@@ -489,9 +491,13 @@ async function suite(browser, { base, version }) {
     };
     const badgeColours = (element) => ({ background: getComputedStyle(element).backgroundColor, color: getComputedStyle(element).color });
     const slots = {
-      badge: badgeColours(description.querySelector('[data-ods="badge"]')),
       badgeOutside: badgeColours(outside.firstElementChild),
+      badges: {
+        breadcrumb: badgeColours(slot.querySelector('[data-ods="badge"]')),
+        richText: badgeColours(description.querySelector('[data-ods="badge"]')),
+      },
       crumb: read(crumb),
+      currentCrumb: { color: getComputedStyle(slot.querySelector('[aria-current="page"]')).color },
       richLink: read(description.querySelector('a')),
       richText: { color: getComputedStyle(description.querySelector('p')).color },
       surface,
@@ -500,8 +506,15 @@ async function suite(browser, { base, version }) {
     return slots;
   };
 
-  await check('the breadcrumb and a RichText description of the split hero read on the brand band and an ODS Badge in it keeps its colours, in every theme', async () => {
+  await check('the breadcrumb and a RichText description of the split hero read on the brand band and an ODS Badge in either keeps its colours, in every theme', async () => {
     const problems = [];
+    // The hero page does not load the stylesheet of the ODS Breadcrumb: the check takes it from the Breadcrumb page.
+    await page.goto(`${root}/components/breadcrumb`, { waitUntil: 'domcontentloaded' });
+    await waitHydrated(page);
+    const breadcrumbSheet = await page.evaluate(() => [...document.styleSheets].find((sheet) => [...sheet.cssRules].some((rule) => rule.cssText.includes('_breadcrumb-item_')))?.href);
+    if (!breadcrumbSheet) {
+      throw new Error('no stylesheet of the ODS Breadcrumb on its page');
+    }
     for (const [brand, mode] of THEMES) {
       await page.goto(`${root}/`, { waitUntil: 'domcontentloaded' });
       await page.evaluate(([b, m]) => {
@@ -512,26 +525,33 @@ async function suite(browser, { base, version }) {
       await page.waitForFunction((dark) => document.body.hasAttribute('data-theme') === dark, mode === 'dark', { timeout: 15000 });
       await page.locator('[class*="website-preview"] [class*="hero__description"]').waitFor({ timeout: 15000 });
       await waitHydrated(page);
-      const classes = await Promise.all(['hero__breadcrumb', 'rich-text', 'badge', 'badge--critical'].map((name) => page.evaluate(moduleClass, name)));
+      await page.evaluate((href) => new Promise((resolve, reject) => {
+        document.head.append(Object.assign(document.createElement('link'), { href, onerror: reject, onload: resolve, rel: 'stylesheet' }));
+      }), breadcrumbSheet);
+      const classes = await Promise.all(['hero__breadcrumb', 'breadcrumb__list', 'breadcrumb-item', 'rich-text', 'badge', 'badge--critical'].map((name) => page.evaluate(moduleClass, name)));
       const slots = await page.evaluate(fillHeroSlots, classes);
       if (!slots) {
         problems.push(`${brand} ${mode}: the slots could not be filled (classes ${classes.join(', ')})`);
         continue;
       }
-      for (const [name, { color, focusVisible, outline }] of Object.entries({ crumb: slots.crumb, richLink: slots.richLink, richText: slots.richText })) {
+      for (const [name, { color }] of Object.entries({ crumb: slots.crumb, currentCrumb: slots.currentCrumb, richLink: slots.richLink, richText: slots.richText })) {
         const ratio = contrast(color, slots.surface);
         if (ratio < 4.5) {
           problems.push(`${brand} ${mode} ${name} ${ratio.toFixed(2)}:1`);
         }
-        // A focus ring is a graphical object: 3:1 against the band. The links of the slots must show it.
-        if (name !== 'richText' && !focusVisible) {
+      }
+      // A focus ring is a graphical object: 3:1 against the band. The links of the slots must show it.
+      for (const [name, { focusVisible, outline }] of Object.entries({ crumb: slots.crumb, richLink: slots.richLink })) {
+        if (!focusVisible) {
           problems.push(`${brand} ${mode} ${name}: no focus ring to check, the link does not match :focus-visible`);
-        } else if (focusVisible && contrast(outline, slots.surface) < 3) {
+        } else if (contrast(outline, slots.surface) < 3) {
           problems.push(`${brand} ${mode} ${name} focus ring ${contrast(outline, slots.surface).toFixed(2)}:1`);
         }
       }
-      if (slots.badge.color !== slots.badgeOutside.color || slots.badge.background !== slots.badgeOutside.background) {
-        problems.push(`${brand} ${mode} badge in the description: ${slots.badge.color} on ${slots.badge.background}, ${contrast(slots.badge.color, slots.badge.background).toFixed(2)}:1, not its own ${slots.badgeOutside.color} on ${slots.badgeOutside.background}`);
+      for (const [name, { background, color }] of Object.entries(slots.badges)) {
+        if (color !== slots.badgeOutside.color || background !== slots.badgeOutside.background) {
+          problems.push(`${brand} ${mode} badge in the ${name}: ${color} on ${background}, ${contrast(color, background).toFixed(2)}:1, not its own ${slots.badgeOutside.color} on ${slots.badgeOutside.background}`);
+        }
       }
       await page.locator('[class*="website-preview"]').first().screenshot({ path: `${SCREENS}hero-slots-${brand}-${mode}.png` });
     }

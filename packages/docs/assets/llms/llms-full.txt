@@ -30886,6 +30886,24 @@ If the error is `document is not defined` and the page renders a `Toaster`, it c
 
 See [Get Started](https://ovh.github.io/design-system/v20.0.0/guides/get-started) for the full setup.
 
+## TypeError: Unknown file extension ".css" (Vitest)
+
+The components of `@ovhcloud/ods-react` import their stylesheet. Vitest leaves the packages of `node_modules` to Node, which cannot import a `.css` file. Have Vitest process the package itself, in `vitest.config.ts` or in the `test` block of your Vite configuration:
+
+```typescript
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    server: {
+      deps: {
+        inline: [/@ovhcloud\/ods-react/],
+      },
+    },
+  },
+});
+```
+
 ## FAQ
 
 # FAQ

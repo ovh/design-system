@@ -4,7 +4,7 @@ slug: ovhcloud-design-system-troubleshooting
 category: generic
 type: overview
 version: 20.0.0
-tokens: 912
+tokens: 1043
 source: https://ovh.github.io/design-system/v20.0.0/llms/ovhcloud-design-system-troubleshooting.txt
 ---
 
@@ -114,3 +114,21 @@ Use them from client components, marked with the `'use client'` directive, and k
 If the error is `document is not defined` and the page renders a `Toaster`, it comes from its default portal into `document.body`: pass `createPortal={ false }`, or render the `Toaster` only once the page is mounted in the browser.
 
 See [Get Started](https://ovh.github.io/design-system/v20.0.0/guides/get-started) for the full setup.
+
+## TypeError: Unknown file extension ".css" (Vitest)
+
+The components of `@ovhcloud/ods-react` import their stylesheet. Vitest leaves the packages of `node_modules` to Node, which cannot import a `.css` file. Have Vitest process the package itself, in `vitest.config.ts` or in the `test` block of your Vite configuration:
+
+```typescript
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    server: {
+      deps: {
+        inline: [/@ovhcloud\/ods-react/],
+      },
+    },
+  },
+});
+```

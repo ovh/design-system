@@ -6,7 +6,7 @@ v20 has breaking changes in the component API and in the theme. Follow the <DocL
 
 <Heading label="Project changes" level={ 3 } />
 
-- **React 19** is supported, and React 18 still is: the peer dependency range is unchanged.
+- **React 19** is supported. React 18 keeps working, on a best-effort basis: the peer dependency range is unchanged, but the continuous integration only tests React 19.
 - **Themes** are rebuilt on a semantic layer of tokens, and the default theme gets a new, neutral look. Four themes are shipped, each as one complete stylesheet: the default theme (Aluminium), its dark mode, Blue Jeans (the OVHcloud look) and its dark mode. See <DocLink to="/guides/themes">Themes</DocLink>.
 - **Documentation** moves from Storybook to a new documentation website, published as `@ovhcloud/ods-docs` in place of `@ovhcloud/ods-storybook`.
 - **APIs deprecated in v19 are removed**, the Switch component among them. The `color` prop is removed too, in favor of `status` where the component has one.

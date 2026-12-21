@@ -15004,30 +15004,6 @@ Update the content type on the **Popover Trigger**, which is set by default to `
       <td>Dialog</td>
       <td>`aria-haspopup="dialog"`</td>
     </tr>
-    <tr>
-      <td>Comment</td>
-      <td>`aria-details="comment"`</td>
-    </tr>
-    <tr>
-      <td>Definition</td>
-      <td>`aria-details="term"` + `role="definition"`</td>
-    </tr>
-    <tr>
-      <td>Caption</td>
-      <td>`aria-details="figure"`</td>
-    </tr>
-    <tr>
-      <td>Footnote</td>
-      <td>`aria-details="doc-footnote"`</td>
-    </tr>
-    <tr>
-      <td>Endnote</td>
-      <td>`aria-details="doc-endnote"`</td>
-    </tr>
-    <tr>
-      <td>Description</td>
-      <td>`aria-details="true"`</td>
-    </tr>
   </tbody>
 
 ### Using aria-popup for a Popover containing a Menu

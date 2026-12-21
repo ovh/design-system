@@ -258,7 +258,7 @@
 ## Popover
 
 - [Overview](./react-components-popover.txt) (~373 tokens)
-- [Documentation](./react-components-popover--documentation.txt) (~1666 tokens)
+- [Documentation](./react-components-popover--documentation.txt) (~1535 tokens)
 - [Technical Information](./react-components-popover--technical-information.txt) (~525 tokens)
 - [Examples](./react-components-popover--examples.txt) (~1559 tokens)
 

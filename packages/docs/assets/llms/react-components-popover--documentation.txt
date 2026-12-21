@@ -4,7 +4,7 @@ slug: popover
 category: component
 type: documentation
 version: 20.0.0
-tokens: 1666
+tokens: 1535
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-popover--documentation.txt
 ---
 
@@ -155,30 +155,6 @@ Update the content type on the **Popover Trigger**, which is set by default to `
     <tr>
       <td>Dialog</td>
       <td>`aria-haspopup="dialog"`</td>
-    </tr>
-    <tr>
-      <td>Comment</td>
-      <td>`aria-details="comment"`</td>
-    </tr>
-    <tr>
-      <td>Definition</td>
-      <td>`aria-details="term"` + `role="definition"`</td>
-    </tr>
-    <tr>
-      <td>Caption</td>
-      <td>`aria-details="figure"`</td>
-    </tr>
-    <tr>
-      <td>Footnote</td>
-      <td>`aria-details="doc-footnote"`</td>
-    </tr>
-    <tr>
-      <td>Endnote</td>
-      <td>`aria-details="doc-endnote"`</td>
-    </tr>
-    <tr>
-      <td>Description</td>
-      <td>`aria-details="true"`</td>
     </tr>
   </tbody>
 

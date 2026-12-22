@@ -111,8 +111,7 @@ const Input: FC<InputProp> = forwardRef(({
         )}
         data-disabled={ props.disabled ? true : undefined }
         data-invalid={ isInvalid ? true : undefined }
-        data-readonly={ props.readOnly ? true: undefined }
-        role={ hasActions ? 'group' : undefined }>
+        data-readonly={ props.readOnly ? true: undefined }>
 
         { renderSlot(startContent, 'start') }
 

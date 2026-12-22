@@ -28,9 +28,9 @@ const AccordionTrigger: FC<AccordionTriggerProp> = forwardRef(({
       data-ods="accordion-trigger"
       ref={ ref }
       { ...props }>
-      <div className={ style['accordion-trigger__content'] }>
+      <span className={ style['accordion-trigger__content'] }>
         { children }
-      </div>
+      </span>
 
       <Accordion.ItemIndicator asChild>
         <Icon

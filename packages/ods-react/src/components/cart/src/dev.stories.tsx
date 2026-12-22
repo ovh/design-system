@@ -49,10 +49,10 @@ export const CustomProductGroup = () => (
       label={ <span className={ styles['custom-cart__product__label'] }>#Product#</span> }
       onRemove={ () => {} }
       price={
-        <div className={ styles['custom-cart__product__price'] }>
+        <span className={ styles['custom-cart__product__price'] }>
           <span className={ styles['custom-cart__product__price__old'] }>{ formatPrice(13.25) }</span>
           <span>{ formatPrice(13.24) }</span>
-        </div>
+        </span>
       } />
 
     <CartAction>

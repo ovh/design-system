@@ -49,8 +49,8 @@ const CartProductGroup: FC<CartProductGroupProp> = forwardRef(({
           <AccordionTrigger
             className={ style['cart-product-group__header__trigger'] }
             expandIconPosition="left">
-            <div className={ style['cart-product-group__header__trigger__product'] }>
-              <div className={ style['cart-product-group__header__trigger__product__labels'] }>
+            <span className={ style['cart-product-group__header__trigger__product'] }>
+              <span className={ style['cart-product-group__header__trigger__product__labels'] }>
                 {
                   details &&
                   <span className={ style['cart-product-group__header__trigger__product__labels__details'] }>
@@ -64,14 +64,14 @@ const CartProductGroup: FC<CartProductGroupProp> = forwardRef(({
                   preset={ TEXT_PRESET.heading5 }>
                   { label }
                 </Text>
-              </div>
+              </span>
 
               <Text
                 as="span"
                 preset={ TEXT_PRESET.heading6 }>
                 { price }
               </Text>
-            </div>
+            </span>
           </AccordionTrigger>
 
           {

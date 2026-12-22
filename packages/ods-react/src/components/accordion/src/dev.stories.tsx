@@ -40,7 +40,7 @@ export const Multiple = () => (
     <Accordion>
       <AccordionItem value="1">
         <AccordionTrigger>
-          <Text preset="heading-4">Multiple</Text>
+          <Text as="span" preset="heading-4">Multiple</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -50,7 +50,7 @@ export const Multiple = () => (
       </AccordionItem>
       <AccordionItem value="2">
         <AccordionTrigger>
-          <Text preset="heading-4">Multiple</Text>
+          <Text as="span" preset="heading-4">Multiple</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -63,7 +63,7 @@ export const Multiple = () => (
     <Accordion multiple={ false }>
       <AccordionItem value="3">
         <AccordionTrigger>
-          <Text preset="heading-4">Non-multiple</Text>
+          <Text as="span" preset="heading-4">Non-multiple</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -73,7 +73,7 @@ export const Multiple = () => (
       </AccordionItem>
       <AccordionItem value="4">
         <AccordionTrigger>
-          <Text preset="heading-4">Non-multiple</Text>
+          <Text as="span" preset="heading-4">Non-multiple</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -89,7 +89,7 @@ export const Disabled = () => (
   <Accordion disabled>
     <AccordionItem value="section1">
       <AccordionTrigger>
-        <Text preset="heading-4">Disabled accordion 1</Text>
+        <Text as="span" preset="heading-4">Disabled accordion 1</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="heading-4">Disabled accordion 1</Text>
@@ -97,7 +97,7 @@ export const Disabled = () => (
     </AccordionItem>
     <AccordionItem value="section2">
       <AccordionTrigger>
-        <Text preset="heading-4">Disabled accordion 2</Text>
+        <Text as="span" preset="heading-4">Disabled accordion 2</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="heading-4">Disabled accordion 2</Text>
@@ -113,7 +113,7 @@ export const ItemDisabled = () => {
     <Accordion>
       <AccordionItem value="1" disabled={ isDisabled }>
         <AccordionTrigger>
-          <Text preset="paragraph">Disabled item</Text>
+          <Text as="span" preset="paragraph">Disabled item</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -123,7 +123,7 @@ export const ItemDisabled = () => {
       </AccordionItem>
       <AccordionItem value="2" disabled={ isDisabled }>
         <AccordionTrigger>
-          <Text preset="paragraph">Non disabled item</Text>
+          <Text as="span" preset="paragraph">Non disabled item</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -133,7 +133,7 @@ export const ItemDisabled = () => {
       </AccordionItem>
       <AccordionItem value="3" disabled>
         <AccordionTrigger>
-          <Text preset="paragraph">Disabled item</Text>
+          <Text as="span" preset="paragraph">Disabled item</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -166,7 +166,7 @@ export const Nested = () => (
   <Accordion>
     <AccordionItem value="1">
       <AccordionTrigger>
-        <Text preset="heading-4">My content</Text>
+        <Text as="span" preset="heading-4">My content</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -175,7 +175,7 @@ export const Nested = () => (
         <Accordion>
           <AccordionItem value="2">
             <AccordionTrigger>
-              <Text preset="heading-6">My sub-content</Text>
+              <Text as="span" preset="heading-6">My sub-content</Text>
             </AccordionTrigger>
             <AccordionContent>
               <Text preset="paragraph">
@@ -194,7 +194,7 @@ export const ExpandIconPosition = () => (
     <Accordion>
       <AccordionItem value="1">
         <AccordionTrigger expandIconPosition={ EXPAND_ICON_POSITION.right }>
-          <Text preset="paragraph">Icon on the right side</Text>
+          <Text as="span" preset="paragraph">Icon on the right side</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -207,7 +207,7 @@ export const ExpandIconPosition = () => (
     <Accordion>
       <AccordionItem value="2">
         <AccordionTrigger expandIconPosition={ EXPAND_ICON_POSITION.left }>
-          <Text preset="paragraph">Icon on the left side</Text>
+          <Text as="span" preset="paragraph">Icon on the left side</Text>
         </AccordionTrigger>
         <AccordionContent>
           <Text preset="paragraph">
@@ -223,7 +223,7 @@ export const Product = () => (
   <Accordion>
     <AccordionItem value="1">
       <AccordionTrigger className={ style['accordion-custom-trigger'] } expandIconPosition={ EXPAND_ICON_POSITION.left }>
-        <Text preset={ TEXT_PRESET.paragraph } style={{ margin: 0 }}>Nom de la famille du produit</Text>
+        <Text as="span" preset={ TEXT_PRESET.paragraph } style={{ display: 'block', margin: 0 }}>Nom de la famille du produit</Text>
         <Text preset={ TEXT_PRESET.heading4 } as={'span'} style={{ margin: 0 }}>Nom du produit</Text>
       </AccordionTrigger>
       <AccordionContent className={ style['product-details']}>

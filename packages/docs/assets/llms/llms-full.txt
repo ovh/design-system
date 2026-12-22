@@ -221,7 +221,9 @@ Arrow keys (`Arrow Up` / `Arrow Down`) do not move between **Accordions** by def
 
 ## Accessibility
 
-This component complies with the [Accordion WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion).
+This component follows the [Accordion WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion) for its roles, states and keyboard interaction, but it does not wrap each header in the heading the pattern requires: screen reader users cannot reach the headers through heading navigation.
+
+The **AccordionTrigger** renders a button, which only accepts non-interactive phrasing content, such as text, `<span>` or `<strong>`: no `<div>`, link, button or `tabindex`. A heading inside it loses its role, so to give it a heading style, use `<Text as="span" preset="heading-4">`.
 
 ## Accordion
 
@@ -315,7 +317,7 @@ This component extends all the native `<button>` attributes.
   <Accordion>
     <AccordionItem value="1">
       <AccordionTrigger>
-        <Text preset="heading-4">Multiple</Text>
+        <Text as="span" preset="heading-4">Multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -325,7 +327,7 @@ This component extends all the native `<button>` attributes.
     </AccordionItem>
     <AccordionItem value="2">
       <AccordionTrigger>
-        <Text preset="heading-4">Multiple</Text>
+        <Text as="span" preset="heading-4">Multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -338,7 +340,7 @@ This component extends all the native `<button>` attributes.
   <Accordion multiple={ false }>
     <AccordionItem value="3">
       <AccordionTrigger>
-        <Text preset="heading-4">Non-multiple</Text>
+        <Text as="span" preset="heading-4">Non-multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -348,7 +350,7 @@ This component extends all the native `<button>` attributes.
     </AccordionItem>
     <AccordionItem value="4">
       <AccordionTrigger>
-        <Text preset="heading-4">Non-multiple</Text>
+        <Text as="span" preset="heading-4">Non-multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -2913,6 +2915,10 @@ return (
 ```
 
  Screen readers will inform users of product additions and removals through your status region, and of the new total through **CartTotal**.
+
+### Product group header
+
+The `details`, `label` and `price` of a **CartProductGroup** render inside the button that expands it: pass non-interactive phrasing content, such as text or a `<span>`, with no `<div>`, link, button or `tabindex`.
 
 ## Cart
 

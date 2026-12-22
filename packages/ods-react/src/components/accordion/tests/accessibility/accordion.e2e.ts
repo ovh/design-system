@@ -14,4 +14,13 @@ describe('Accordion accessibility', () => {
       expect(await getA11yViolations(page)).toEqual([]);
     });
   });
+
+  it('should only hold phrasing content in the trigger', async() => {
+    await gotoStory(page, 'accessibility/default');
+    await page.waitForSelector('[data-ods="accordion-trigger"]');
+
+    const tags = await page.$$eval('[data-ods="accordion-trigger"] *', (els) => Array.from(new Set(els.map((el) => el.tagName))));
+
+    expect(tags).toEqual(['SPAN']);
+  });
 });

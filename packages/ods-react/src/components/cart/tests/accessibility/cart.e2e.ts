@@ -54,4 +54,13 @@ describe('Cart accessibility', () => {
       'Supprimer Extra IP',
     ]);
   });
+
+  it('should only hold phrasing content in the product group trigger', async() => {
+    await gotoStory(page, 'accessibility/full');
+    await page.waitForSelector('[data-ods="accordion-trigger"]');
+
+    const tags = await page.$$eval('[data-ods="accordion-trigger"] *', (els) => Array.from(new Set(els.map((el) => el.tagName))));
+
+    expect(tags).toEqual(['SPAN']);
+  });
 });

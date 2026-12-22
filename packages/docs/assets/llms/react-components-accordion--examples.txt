@@ -4,7 +4,7 @@ slug: accordion
 category: component
 type: examples
 version: 20.0.0
-tokens: 1342
+tokens: 1352
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-accordion--examples.txt
 ---
 
@@ -32,7 +32,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-accord
   <Accordion>
     <AccordionItem value="1">
       <AccordionTrigger>
-        <Text preset="heading-4">Multiple</Text>
+        <Text as="span" preset="heading-4">Multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -42,7 +42,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-accord
     </AccordionItem>
     <AccordionItem value="2">
       <AccordionTrigger>
-        <Text preset="heading-4">Multiple</Text>
+        <Text as="span" preset="heading-4">Multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -55,7 +55,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-accord
   <Accordion multiple={ false }>
     <AccordionItem value="3">
       <AccordionTrigger>
-        <Text preset="heading-4">Non-multiple</Text>
+        <Text as="span" preset="heading-4">Non-multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">
@@ -65,7 +65,7 @@ source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-accord
     </AccordionItem>
     <AccordionItem value="4">
       <AccordionTrigger>
-        <Text preset="heading-4">Non-multiple</Text>
+        <Text as="span" preset="heading-4">Non-multiple</Text>
       </AccordionTrigger>
       <AccordionContent>
         <Text preset="paragraph">

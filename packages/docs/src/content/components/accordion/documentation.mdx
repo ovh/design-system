@@ -122,4 +122,6 @@ Arrow keys (<Kbd>Arrow Up</Kbd> / <Kbd>Arrow Down</Kbd>) do not move between **A
 
 <Heading label="Accessibility" level={ 2 } />
 
-This component complies with the <ExternalLink href="https://www.w3.org/WAI/ARIA/apg/patterns/accordion">Accordion WAI-ARIA design pattern</ExternalLink>.
+This component follows the <ExternalLink href="https://www.w3.org/WAI/ARIA/apg/patterns/accordion">Accordion WAI-ARIA design pattern</ExternalLink> for its roles, states and keyboard interaction, but it does not wrap each header in the heading the pattern requires: screen reader users cannot reach the headers through heading navigation.
+
+The **AccordionTrigger** renders a button, which only accepts non-interactive phrasing content, such as text, `<span>` or `<strong>`: no `<div>`, link, button or `tabindex`. A heading inside it loses its role, so to give it a heading style, use `<Text as="span" preset="heading-4">`.

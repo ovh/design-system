@@ -4,7 +4,7 @@ slug: cart
 category: component
 type: documentation
 version: 20.0.0
-tokens: 1419
+tokens: 1479
 source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-cart--documentation.txt
 ---
 
@@ -150,3 +150,7 @@ return (
 ```
 
  Screen readers will inform users of product additions and removals through your status region, and of the new total through **CartTotal**.
+
+### Product group header
+
+The `details`, `label` and `price` of a **CartProductGroup** render inside the button that expands it: pass non-interactive phrasing content, such as text or a `<span>`, with no `<div>`, link, button or `tabindex`.

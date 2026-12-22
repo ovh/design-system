@@ -24,7 +24,7 @@ export const AnatomyTech: Story = {
       style={{ width: '100%' }}>
       <AccordionItem value="0">
         <AccordionTrigger>
-          <Text preset="paragraph">
+          <Text as="span" preset="paragraph">
             Item number 1
           </Text>
         </AccordionTrigger>
@@ -38,7 +38,7 @@ export const AnatomyTech: Story = {
       </AccordionItem>
       <AccordionItem value="1">
         <AccordionTrigger>
-          <Text preset="paragraph">
+          <Text as="span" preset="paragraph">
             Item number 2
           </Text>
         </AccordionTrigger>
@@ -88,7 +88,7 @@ export const Multiple: Story = {
       <Accordion>
         <AccordionItem value="1">
           <AccordionTrigger>
-            <Text preset="heading-4">Multiple</Text>
+            <Text as="span" preset="heading-4">Multiple</Text>
           </AccordionTrigger>
           <AccordionContent>
             <Text preset="paragraph">
@@ -98,7 +98,7 @@ export const Multiple: Story = {
         </AccordionItem>
         <AccordionItem value="2">
           <AccordionTrigger>
-            <Text preset="heading-4">Multiple</Text>
+            <Text as="span" preset="heading-4">Multiple</Text>
           </AccordionTrigger>
           <AccordionContent>
             <Text preset="paragraph">
@@ -111,7 +111,7 @@ export const Multiple: Story = {
       <Accordion multiple={ false }>
         <AccordionItem value="3">
           <AccordionTrigger>
-            <Text preset="heading-4">Non-multiple</Text>
+            <Text as="span" preset="heading-4">Non-multiple</Text>
           </AccordionTrigger>
           <AccordionContent>
             <Text preset="paragraph">
@@ -121,7 +121,7 @@ export const Multiple: Story = {
         </AccordionItem>
         <AccordionItem value="4">
           <AccordionTrigger>
-            <Text preset="heading-4">Non-multiple</Text>
+            <Text as="span" preset="heading-4">Non-multiple</Text>
           </AccordionTrigger>
           <AccordionContent>
             <Text preset="paragraph">
@@ -140,7 +140,7 @@ export const Overview: Story = {
     <Accordion>
       <AccordionItem value="0">
         <AccordionTrigger>
-          <Text preset="paragraph">
+          <Text as="span" preset="paragraph">
             Hello World!
           </Text>
         </AccordionTrigger>
@@ -353,7 +353,7 @@ export const ThemeGenerator: Story = {
         <Accordion defaultValue={ ['0'] } emphasis={ emphasis } key={ emphasis }>
           <AccordionItem value="0">
             <AccordionTrigger>
-              <Text preset="paragraph">{ `${String(emphasis)}: Hello World!` }</Text>
+              <Text as="span" preset="paragraph">{ `${String(emphasis)}: Hello World!` }</Text>
             </AccordionTrigger>
             <AccordionContent>
               <Text preset="paragraph">Lorem ipsum dolor sit amet.</Text>
@@ -361,7 +361,7 @@ export const ThemeGenerator: Story = {
           </AccordionItem>
           <AccordionItem value="1" disabled>
             <AccordionTrigger>
-              <Text preset="paragraph">Disabled item</Text>
+              <Text as="span" preset="paragraph">Disabled item</Text>
             </AccordionTrigger>
             <AccordionContent>
               <Text preset="paragraph">This item is disabled.</Text>

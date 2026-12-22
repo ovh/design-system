@@ -28,7 +28,7 @@
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 1693,
+          "tokens": 1810,
           "url": "./react-components-accordion--documentation.txt"
         },
         "technical-information": {
@@ -38,7 +38,7 @@
         },
         "examples": {
           "type": "examples",
-          "tokens": 1342,
+          "tokens": 1352,
           "url": "./react-components-accordion--examples.txt"
         }
       }
@@ -210,7 +210,7 @@
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 1419,
+          "tokens": 1479,
           "url": "./react-components-cart--documentation.txt"
         },
         "technical-information": {

@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{t}from"./react-C_39A_FD.js";var n=e(t(),1);function r(e){let t=(0,n.useContext)(e);if(!t)throw Error(`useContext must be used within a Provider`);return t}export{r as t};

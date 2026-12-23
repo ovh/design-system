@@ -1,0 +1,221 @@
+---
+title: "Phone Number"
+slug: phone-number
+category: component
+type: examples
+version: 20.1.0
+tokens: 801
+source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-phone-number--examples.txt
+---
+
+# Phone Number
+
+## Default
+
+```tsx
+<PhoneNumber>
+  <PhoneNumberControl />
+</PhoneNumber>
+```
+
+## Disabled
+
+```tsx
+<>
+  <PhoneNumber disabled>
+    <PhoneNumberControl />
+  </PhoneNumber>
+
+  <PhoneNumber disabled>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl />
+  </PhoneNumber>
+</>
+```
+
+## Readonly
+
+```tsx
+<>
+  <PhoneNumber readOnly>
+    <PhoneNumberControl />
+  </PhoneNumber>
+
+  <PhoneNumber readOnly>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl />
+  </PhoneNumber>
+</>
+```
+
+## Clearable
+
+```tsx
+<>
+  <PhoneNumber>
+    <PhoneNumberControl clearable />
+  </PhoneNumber>
+
+  <PhoneNumber>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl clearable />
+  </PhoneNumber>
+</>
+```
+
+## Loading
+
+```tsx
+<>
+  <PhoneNumber>
+    <PhoneNumberControl loading />
+  </PhoneNumber>
+
+  <PhoneNumber>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl loading />
+  </PhoneNumber>
+</>
+```
+
+## Locale
+
+```tsx
+<>
+  <span>Locale "fr"</span>
+  <PhoneNumber locale="fr">
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl />
+  </PhoneNumber>
+
+  <span>Locale "de"</span>
+  <PhoneNumber locale="de">
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl />
+  </PhoneNumber>
+</>
+```
+
+## Country List
+
+```tsx
+<>
+  <span>All countries</span>
+
+  <PhoneNumber>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl />
+  </PhoneNumber>
+
+  <span>Subset of countries</span>
+
+  <PhoneNumber countries={ ['de', 'fr', 'gb', 'it'] }>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl clearable />
+  </PhoneNumber>
+</>
+```
+
+## Controlled
+
+```tsx
+{
+    const [country, setCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+    return (
+      <>
+        <PhoneNumber
+          country={ country }
+          onCountryChange={ ({ value }) => setCountry(value) }>
+          <PhoneNumberCountryList />
+
+          <PhoneNumberControl />
+        </PhoneNumber>
+
+        <div style={{ marginTop: 8 }}>
+          <strong>Selected country:</strong> { country }
+        </div>
+      </>
+    );
+  }
+```
+
+## In Form Field
+
+```tsx
+<FormField>
+  <FormFieldLabel>
+    Phone number:
+  </FormFieldLabel>
+
+  <PhoneNumber>
+    <PhoneNumberControl />
+  </PhoneNumber>
+</FormField>
+```
+
+## Accessibility Label
+
+```tsx
+<FormField>
+  <FormFieldLabel>
+    Phone number:
+  </FormFieldLabel>
+
+  <PhoneNumber>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl />
+  </PhoneNumber>
+</FormField>
+```
+
+## Accessibility Form Field
+
+```tsx
+<FormField>
+  <FormFieldLabel>
+    Phone number:
+  </FormFieldLabel>
+
+  <PhoneNumber>
+    <PhoneNumberCountryList />
+
+    <PhoneNumberControl />
+  </PhoneNumber>
+</FormField>
+```
+
+## Accessibility I18n
+
+```tsx
+{
+    const [country, setCountry] = useState<PhoneNumberCountryIsoCode>('fr');
+    return (
+      <FormField>
+        <FormFieldLabel>
+          Phone number:
+        </FormFieldLabel>
+
+        <PhoneNumber
+          country={ country }
+          defaultValue="06 01 02 03 04"
+          i18n={{
+            [INPUT_I18N.clearButton]: 'Clear phone number',
+          }}
+          onCountryChange={ ({ value }) => setCountry(value) }>
+          <PhoneNumberCountryList />
+
+          <PhoneNumberControl clearable />
+        </PhoneNumber>
+      </FormField>
+    );
+  }
+```

@@ -1,0 +1,1 @@
+import{u as e}from"./runtime-sI6y9zvZ.js";var[t,n]=e({name:`FieldsetContext`,hookName:`useFieldsetContext`,providerName:`<FieldsetProvider />`,strict:!1});export{n as t};

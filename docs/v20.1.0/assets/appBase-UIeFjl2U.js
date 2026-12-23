@@ -1,0 +1,1 @@
+function e(){return new URL(`..`,``+import.meta.url)}var t=e(),n=t.pathname.replace(/\/$/,``);export{n,t};

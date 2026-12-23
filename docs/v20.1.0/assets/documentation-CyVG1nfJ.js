@@ -1,0 +1,38 @@
+import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{t}from"./jsx-runtime-DePvh3-m.js";import{y as n}from"./index-DR-n7r3P.js";var r=e(t());function i(e){let t={code:`code`,em:`em`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...n(),...e.components},{BestPractices:i,Canvas:a,DocLink:s,ExternalLink:c,Heading:l,IdentityCard:u,Kbd:d}=t;return i||o(`BestPractices`,!0),a||o(`Canvas`,!0),s||o(`DocLink`,!0),c||o(`ExternalLink`,!0),l||o(`Heading`,!0),u||o(`IdentityCard`,!0),d||o(`Kbd`,!0),(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(t.p,{children:(0,r.jsxs)(t.em,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` lets keyboard and screen reader users jump over the blocks repeated on every page, straight to a region of the page.`]})}),`
+`,(0,r.jsx)(a,{story:`Overview`,source:`none`}),`
+`,(0,r.jsx)(l,{label:`Overview`,level:2}),`
+`,(0,r.jsx)(u,{aliases:[`Skip Navigation`,`Bypass Block`,`Quick Access`],githubUrl:`https://github.com/ovh/design-system/tree/master/packages/ods-react/src/components/skip-link`,name:`Skip Link`,startingVersion:20,children:(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` renders a list of links to the regions of the page. It stays out of the screen until one of its links receives the focus, then shows all of them over the top of the page.`]})}),`
+`,(0,r.jsx)(l,{label:`Usage`,level:2}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` is used on every page whose content comes after blocks repeated from page to page, like a header and a main menu. Without it, a keyboard user goes through all of them on each page before reaching the content.`]}),`
+`,(0,r.jsx)(l,{label:`Dos & Don'ts`,level:3}),`
+`,(0,r.jsx)(i,{donts:[`- Don't link to a region that is not on the page: the link would lead nowhere`,`- Don't link to every region of the page, or to the ones users rarely need, like the footer: each link is one more stop before the content`,`- Don't place it after the header: it would no longer let users skip it`],dos:[`- Link the main content first: in most cases, this one link is enough`,`- Add only a few other links, to the regions users need often, like the main menu or the search`,`- Name each link after its destination, like "Skip to content" or "Skip to search"`,`- Keep the same links, in the same order, on every page`]}),`
+`,(0,r.jsx)(l,{label:`Placement`,level:2}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` is the first element of the page, before the header, so that it is the first element the `,(0,r.jsx)(d,{children:`Tab`}),` key reaches. The one exception is a cookie banner: it comes first, and `,(0,r.jsx)(t.strong,{children:`Skip Link`}),` right after it.`]}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` shows over the top start corner of the page, above every layer of the application, a sticky header included, and does not move the content when it appears.`]}),`
+`,(0,r.jsx)(l,{label:`Behavior`,level:2}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` takes no room in the layout while none of its links has the focus. When one of them receives it, the whole list shows, so that users see every destination while they move between them.`]}),`
+`,(0,r.jsx)(t.p,{children:`Following a link moves the focus to its target:`}),`
+`,(0,r.jsxs)(t.ul,{children:[`
+`,(0,r.jsxs)(t.li,{children:[`A region out of the `,(0,r.jsx)(d,{children:`Tab`}),` sequence, like a `,(0,r.jsx)(t.code,{children:`main`}),`, a `,(0,r.jsx)(t.code,{children:`section`}),` or a heading, receives the focus for this visit only, without a focus ring around the whole region. The next `,(0,r.jsx)(d,{children:`Tab`}),` goes to the first focusable element inside it. A focus style of the application outside any `,(0,r.jsx)(t.code,{children:`@layer`}),`, like a global `,(0,r.jsx)(t.code,{children:`:focus-visible`}),` outline, wins over the ODS styles and still draws that ring.`]}),`
+`,(0,r.jsx)(t.li,{children:`A focusable target, like a search input, receives the focus as usual.`}),`
+`]}),`
+`,(0,r.jsxs)(t.p,{children:[`The start of the target is then scrolled to the top of the page, as a regular link does. Under a sticky header, give the page a `,(0,r.jsx)(t.code,{children:`scroll-padding-top`}),` of the height of the header, so that the target does not end up under it.`]}),`
+`,(0,r.jsxs)(t.p,{children:[`The URL does not change, which keeps `,(0,r.jsx)(t.strong,{children:`Skip Link`}),` working in an application that routes with the URL hash. A link whose target is not on the page navigates like a regular link, a click with a modifier key keeps its usual behavior, like opening a new tab, and an `,(0,r.jsx)(t.code,{children:`onClick`}),` that calls `,(0,r.jsx)(t.code,{children:`preventDefault`}),` cancels the focus move.`]}),`
+`,(0,r.jsx)(a,{story:`Default`}),`
+`,(0,r.jsx)(l,{label:`Variation`,level:2}),`
+`,(0,r.jsx)(l,{label:`Several regions`,level:3}),`
+`,(0,r.jsx)(a,{story:`Regions`}),`
+`,(0,r.jsx)(l,{label:`Navigation`,level:2}),`
+`,(0,r.jsx)(l,{label:`Focus Management`,level:3}),`
+`,(0,r.jsxs)(t.p,{children:[`The links of `,(0,r.jsx)(t.strong,{children:`Skip Link`}),` are the first focusable elements of the page, in the order of the list. Once a link is followed, the focus moves to its target, and navigation goes on from there.`]}),`
+`,(0,r.jsx)(l,{label:`General Keyboard Shortcuts`,level:3}),`
+`,(0,r.jsxs)(t.ul,{children:[`
+`,(0,r.jsxs)(t.li,{children:[`Pressing `,(0,r.jsx)(d,{children:`Tab`}),` from the top of the page focuses the first link and shows the `,(0,r.jsx)(t.strong,{children:`Skip Link`})]}),`
+`,(0,r.jsxs)(t.li,{children:[`Pressing `,(0,r.jsx)(d,{children:`Tab`}),` or `,(0,r.jsx)(d,{children:`Shift`}),` + `,(0,r.jsx)(d,{children:`Tab`}),` moves the focus between the links`]}),`
+`,(0,r.jsxs)(t.li,{children:[`Pressing `,(0,r.jsx)(d,{children:`Enter`}),` on a link moves the focus to its target and hides the `,(0,r.jsx)(t.strong,{children:`Skip Link`})]}),`
+`]}),`
+`,(0,r.jsx)(l,{label:`Accessibility`,level:2}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` helps a page meet the `,(0,r.jsx)(c,{href:`https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html`,children:`WCAG Bypass Blocks success criterion (2.4.1)`}),`, which asks for a way to skip the blocks repeated on several pages.`]}),`
+`,(0,r.jsx)(l,{label:`Identifying the Skip Link with aria-label`,level:3}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` renders a navigation landmark. To tell it apart from the other navigation landmarks, it is named "Quick access" by default, in the language of its `,(0,r.jsx)(t.code,{children:`locale`}),`. Without a `,(0,r.jsx)(t.code,{children:`locale`}),`, the name follows the browser language, not the language of the page: set `,(0,r.jsx)(t.code,{children:`locale`}),` to the language of the page, so that screen readers announce the landmark in it. An `,(0,r.jsx)(c,{href:`https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label`,children:`aria-label`}),` or an `,(0,r.jsx)(t.code,{children:`aria-labelledby`}),` replaces that name.`]}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:`Skip Link`}),` links follow the same accessibility guidelines as a standard `,(0,r.jsx)(s,{to:`/components/link`,children:`Link`}),`.`]})]})}function a(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,r.jsx)(t,{...e,children:(0,r.jsx)(i,{...e})}):i(e)}function o(e,t){throw Error(`Expected `+(t?`component`:`object`)+" `"+e+"` to be defined: you likely forgot to import, pass, or provide it.")}export{a as default};

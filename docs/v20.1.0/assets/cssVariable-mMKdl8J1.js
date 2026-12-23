@@ -1,0 +1,1 @@
+var e={"--ods-skip-link-gap":`var(--ods-semantic-size-space-gap-inline)`,"--ods-skip-link-offset-block":`var(--ods-semantic-size-space-inset-block)`,"--ods-skip-link-offset-inline":`var(--ods-semantic-size-space-inset-inline)`};export{e as default};

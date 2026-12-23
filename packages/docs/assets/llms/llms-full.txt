@@ -26274,6 +26274,157 @@ In VS Code, install the [Tailwind CSS IntelliSense](https://marketplace.visualst
 
 *Release notes of the current major version, v20. Earlier versions are listed under [What's new in previous versions](https://ovh.github.io/design-system/v20.0.0/guides/whats-new-v19); the [Changelog](https://ovh.github.io/design-system/v20.0.0/guides/changelog) lists every change.*
 
+## v20.1.0
+
+### Behavior changes
+
+The API has no breaking change, but these fixes change what an application receives, styles or tests. Check them before you upgrade.
+
+**ButtonGroup**
+- In single selection mode, pressing the checked button again no longer unchecks it.
+
+**Combobox**
+- With a `name`, a form receives the values of the selected options instead of the text of the input. Text typed without selecting an option is no longer submitted.
+- `aria-selected="true"` marks the selected option. The option highlighted by the keyboard or the pointer carries `data-highlighted` instead.
+- Pressing Enter on the exact label of an option selects it and, in single selection mode, erasing the whole text deselects the option.
+- The [Migration 19.x to 20.x](https://ovh.github.io/design-system/v20.0.0/guides/migration-19-to-20) guide details what to change in your code.
+
+**DataTable**
+- The selection checkboxes, radios and column have an accessible name: the text content of a selectable row now starts with "Select row". An object typed `Record<DATA_TABLE_I18N, string>` needs the new keys `selectAllRows`, `selectRow` and `selectionColumn`.
+
+**Datepicker**
+- The date given to `onValueChange` and `dateFormatter` is the picked day at midnight in the local time zone, instead of midnight in Paris.
+- Without `locale`, the dates and the input format follow the browser language when ODS supports it, and English otherwise.
+
+**Select**
+- The options of a disabled group are disabled: they can no longer be selected, and a form no longer submits them.
+
+### New components
+
+**SkipLink**
+
+[See Documentation](https://ovh.github.io/design-system/v20.0.0/components/skip-link).
+
+**VisuallyHidden**
+
+[See Documentation](https://ovh.github.io/design-system/v20.0.0/components/visually-hidden).
+
+### New recipes
+
+**Checkbox Tile Group**
+
+[See Recipe](https://ovh.github.io/design-system/v20.0.0/recipes/checkbox-tile-group).
+
+**Password Field**
+
+[See Recipe](https://ovh.github.io/design-system/v20.0.0/recipes/password-field).
+
+**Radio Tile Group**
+
+[See Recipe](https://ovh.github.io/design-system/v20.0.0/recipes/radio-tile-group).
+
+### Feature updates
+
+**Themes**
+- New White label theme, a neutral look with no OVHcloud brand color, and its dark mode: `@ovhcloud/ods-themes/white-label/css` and `@ovhcloud/ods-themes/white-label-dark/css`. See [Themes](https://ovh.github.io/design-system/v20.0.0/guides/themes).
+
+**Tailwind CSS**
+- New preset for Tailwind CSS v3, to download from the documentation: it gives the same utilities as `@ovhcloud/ods-tailwind`, which requires Tailwind CSS v4. See [Tailwind CSS Integration](https://ovh.github.io/design-system/v20.0.0/guides/tailwind).
+
+**Breadcrumb**
+- The navigation has a translated accessible name by default.
+
+**Datepicker**
+- The names of the calendar, its buttons and its grids follow the locale. They can be overridden with the new `DATEPICKER_I18N` keys of the `i18n` attribute.
+
+**@ovhcloud/ods-migrate**
+- The Tailwind CSS key `ods-border-radius-lg` is renamed to `ods-pill` automatically.
+- An internal error writes a report, without your source code, and gives a link to open an issue.
+
+### Bug fixes
+
+**Components with an `asChild` trigger**
+- The trigger keeps its behavior when its child has its own event handler, and both receive their `ref`.
+
+**Accordion**
+- The trigger no longer renders a `div` inside its `button`, which is invalid HTML.
+
+**Cart**
+- Each remove button is named after its product.
+- Screen readers announce the total when it changes.
+
+**Checkbox**
+- In a FormField, the label names the group and each checkbox keeps its own id.
+
+**Checkbox, FileUpload and Toggle**
+- The hidden native input no longer makes the page taller and scrollable.
+
+**Clipboard and Code**
+- Screen readers announce a successful copy.
+
+**Code**
+- The Tailwind CSS v3 build of an application that imports `@ovhcloud/ods-react` no longer fails on `@layer base`.
+
+**Command**
+- The shadow follows the visible box when the list shrinks.
+
+**Datepicker**
+- `disabledWeekDays` disables the right days in the time zones west of Paris.
+- The `invalid` attribute marks the input as invalid for assistive technologies.
+- A regional locale, such as `fr-FR`, translates the calendar.
+- The days outside the month have a sufficient contrast.
+
+**Divider**
+- A vertical divider exposes its orientation.
+
+**Editable**
+- `onEditChange` is called once per change, and the field closes when it is controlled.
+- The triggers and the display keep their behavior when they have their own event handler.
+
+**FileThumbnail and Range**
+- The disabled state is exposed to assistive technologies.
+
+**FileUpload**
+- In a FormField, the label, the helper and the error name and describe the trigger.
+
+**Input**
+- A field with actions no longer exposes an unnamed group.
+
+**Link and Breadcrumb**
+- The published types compile with `skipLibCheck` off.
+
+**MessageBubble**
+- The error text has a sufficient contrast.
+
+**PhoneNumber**
+- The server and the browser render the same country at hydration.
+- A locale that the browser cannot parse no longer throws an error.
+
+**QueryFilter**
+- The clear button still clears the tags when it has its own `onClick`.
+
+**Select**
+- With a multiple selection, the options no longer hold an unnamed checkbox for screen readers.
+
+**Timepicker**
+- The server and the browser select the same time zone at hydration, and the browser time zone is matched exactly.
+- A new `timezone` value replaces the time zone picked by the user.
+
+**Toggle**
+- A click on the label of its FormField toggles it.
+
+**Tooltip**
+- The trigger keeps its description when TooltipContent has an `id`.
+
+**TreeView**
+- The tree takes its name and description from its FormField and its `aria-*` attributes.
+
+### Documentation improvements
+
+- The text of every page shows before the scripts load.
+- The recipe gallery can be filtered by tag.
+- A new [Website](https://ovh.github.io/design-system/v20.0.0/website/components) section presents the sections built with ODS for the OVHcloud websites: Rich Text, Hero, Faq and Text Media. They are not published on npm.
+
 ## v20.0.0
 
 v20 has breaking changes in the component API and in the theme. Follow the [Migration 19.x to 20.x](https://ovh.github.io/design-system/v20.0.0/guides/migration-19-to-20) guide before you upgrade: run `npx @ovhcloud/ods-migrate .` first, it applies most of the guide to your code.

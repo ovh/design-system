@@ -29,7 +29,7 @@
 - [Themes](./ovhcloud-design-system-customize-themes.txt) (~2184 tokens)
 - [Troubleshooting](./ovhcloud-design-system-troubleshooting.txt) (~1043 tokens)
 - [Welcome](./ovhcloud-design-system-welcome.txt) (~259 tokens)
-- [What's new](./ovhcloud-design-system-upgrade-what-s-new.txt) (~943 tokens)
+- [What's new](./ovhcloud-design-system-upgrade-what-s-new.txt) (~2466 tokens)
 - [What's new in v12 and earlier](./ovhcloud-design-system-upgrade-what-s-new-v12.txt) (~1397 tokens)
 - [What's new in v13](./ovhcloud-design-system-upgrade-what-s-new-v13.txt) (~345 tokens)
 - [What's new in v14](./ovhcloud-design-system-upgrade-what-s-new-v14.txt) (~831 tokens)

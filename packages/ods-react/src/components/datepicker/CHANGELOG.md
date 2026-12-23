@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **datepicker:** disable the right week days west of Paris ([80347b6](https://github.com/ovh/design-system/commit/80347b60ec2c56876a403b6bd974486703596220))
+* **datepicker:** emit the picked day at local midnight, not at midnight in Paris ([a8bb14d](https://github.com/ovh/design-system/commit/a8bb14dc44981de8e44bf75a10e67fcff48ebc76))
+* **datepicker:** give the calendar its own role description ([b71d6c8](https://github.com/ovh/design-system/commit/b71d6c82d99de610767cad28712737044c950c3a))
+* **datepicker:** mark the input invalid with the invalid prop ([4ebd5aa](https://github.com/ovh/design-system/commit/4ebd5aafaacd4a07e890b5a5d9ff3820d37d24d2))
+* **datepicker:** raise the contrast of the days outside the month ([f67a7b2](https://github.com/ovh/design-system/commit/f67a7b280d1b7a1bfd721b5b57bfcd13bf68922f))
+* **datepicker:** show the dates in the language of the calendar names without locale ([7460f29](https://github.com/ovh/design-system/commit/7460f29b80e4d4a578ea68da310e92f6660bb98a))
+* **datepicker:** translate the calendar in the language of a regional locale ([fc5a8b0](https://github.com/ovh/design-system/commit/fc5a8b07c90256f3de0183b506f3808edd34dda1))
+
+
+### Features
+
+* **datepicker:** translate the calendar names and name each grid ([d1dd4bf](https://github.com/ovh/design-system/commit/d1dd4bfb5132921ee0a977a348c64a99bbda532e))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

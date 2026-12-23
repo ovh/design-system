@@ -1,7 +1,7 @@
 {
   "name": "OVHcloud Design System",
-  "version": "20.0.0",
-  "baseUrl": "https://ovh.github.io/design-system/v20.0.0/llms",
+  "version": "20.1.0",
+  "baseUrl": "https://ovh.github.io/design-system/v20.1.0/llms",
   "generatedFrom": "ods-docs native build emit",
   "sets": {
     "full": {

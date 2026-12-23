@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **clipboard, code:** announce a copy made again while the confirmation is shown ([d342306](https://github.com/ovh/design-system/commit/d342306b462a1b78644ba83e600afd371e104d50))
+* **clipboard, code:** announce a successful copy to screen readers ([2353f9e](https://github.com/ovh/design-system/commit/2353f9e7f995dcc390b7a8c80a7253337e9caaaf))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

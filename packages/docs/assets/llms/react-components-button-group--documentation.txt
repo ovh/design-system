@@ -3,9 +3,9 @@ title: "Button Group"
 slug: button-group
 category: component
 type: documentation
-version: 20.0.0
+version: 20.1.0
 tokens: 1041
-source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-button-group--documentation.txt
+source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-button-group--documentation.txt
 ---
 
 # Button Group
@@ -135,4 +135,4 @@ In a **Button Group**, `Tab` lands on the first button and the arrow keys only m
 Give the group an accessible name with `aria-label` or `aria-labelledby`, so that screen readers announce what the choice is about.
 
 You also need to ensure that each of your items follows the
-[Button Accessibility Best Practices](https://ovh.github.io/design-system/v20.0.0/components/button).
+[Button Accessibility Best Practices](https://ovh.github.io/design-system/v20.1.0/components/button).

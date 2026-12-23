@@ -8,6 +8,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **select:** disable the options of a disabled group, hide the option checkboxes ([a1b8eef](https://github.com/ovh/design-system/commit/a1b8eefe1f3f094348b02c06f43b57eea493cbcb))
+
+
+
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
 # [20.0.0](https://ovh.github.io/design-system/v20.0.0/guides/changelog) (2026-11-12)
 [compare](/compare/v20.0.0-alpha.0...v20.0.0)
 

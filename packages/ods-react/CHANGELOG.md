@@ -8,6 +8,76 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **accordion, cart:** keep only phrasing content in the accordion trigger ([a3642ff](https://github.com/ovh/design-system/commit/a3642ff280acf38bfbd39aa600a6a1993188670a))
+* **breadcrumb, link:** publish types that compile with skipLibCheck off ([7cc661c](https://github.com/ovh/design-system/commit/7cc661c299938fed249c9b977a393931a10ad0cd))
+* **breadcrumb:** set aria-expanded on the ellipsis button instead of the navigation ([c26c2be](https://github.com/ovh/design-system/commit/c26c2bed3eae1b9ba4c44aeffa3b455e15f35775))
+* **button-group:** keep the checked button checked in a single selection ([5db40c5](https://github.com/ovh/design-system/commit/5db40c5244c1ba3a9283d3c26bdca3c285c24203))
+* **cart:** announce the total when it changes ([25f0d27](https://github.com/ovh/design-system/commit/25f0d27aa0c4fa060f3751776af99b888ec0a287))
+* **cart:** name each remove button after its product ([3c75fd1](https://github.com/ovh/design-system/commit/3c75fd1f9b71665bc06b3bd62158b26a8d959b14))
+* **checkbox, file-upload, toggle:** keep the hidden input from stretching the page ([66cc05e](https://github.com/ovh/design-system/commit/66cc05e58e7e7df58bae67a617439d8b70034235))
+* **checkbox, form-field:** name the checkbox group and give each checkbox its own id ([c590fd7](https://github.com/ovh/design-system/commit/c590fd7195fcf6d56e26ea953e87ec28ae8b9184))
+* **clipboard, code:** announce a copy made again while the confirmation is shown ([d342306](https://github.com/ovh/design-system/commit/d342306b462a1b78644ba83e600afd371e104d50))
+* **clipboard, code:** announce a successful copy to screen readers ([2353f9e](https://github.com/ovh/design-system/commit/2353f9e7f995dcc390b7a8c80a7253337e9caaaf))
+* **code:** render no role attribute when the code cannot be copied ([fa35cfc](https://github.com/ovh/design-system/commit/fa35cfc65b389a90227b1b9ab08b9a3ebf62e069))
+* **code:** stop shipping react-shiki's stylesheet, which breaks Tailwind CSS v3 builds ([3755601](https://github.com/ovh/design-system/commit/375560130a919bd1eeeacc98fc49e3900bc75b28))
+* **combobox:** deselect when the text of a single selection is erased ([77a986e](https://github.com/ovh/design-system/commit/77a986e56a40cd9fe55d76dfbe39956fbfe4d767))
+* **combobox:** do not submit with Enter a selection the field no longer shows ([fbc5543](https://github.com/ovh/design-system/commit/fbc5543f4ec782bcaf60453da4b4195952a6d148))
+* **combobox:** mark the selected options with aria-selected, not the highlighted one ([bc52e6b](https://github.com/ovh/design-system/commit/bc52e6b5dc1d9ca76da1644124b308dc22532c84))
+* **combobox:** select with Enter the option whose label is typed ([3e1072e](https://github.com/ovh/design-system/commit/3e1072eb745a2374215d87dd00ba4a905833a74f))
+* **combobox:** submit the selected values with the form ([cf64c24](https://github.com/ovh/design-system/commit/cf64c242d733fc3192a1794a5b29b23b98752adf))
+* **command:** draw the shadow around the visible box only ([24209e2](https://github.com/ovh/design-system/commit/24209e2b51532503923b48656a8c3a53ad97a24d))
+* **data-table:** name the selection checkboxes, radios and column ([411bd52](https://github.com/ovh/design-system/commit/411bd52c30c7230e45d98029cbb37e5a845ba24e))
+* **datepicker:** disable the right week days west of Paris ([80347b6](https://github.com/ovh/design-system/commit/80347b60ec2c56876a403b6bd974486703596220))
+* **datepicker:** emit the picked day at local midnight, not at midnight in Paris ([a8bb14d](https://github.com/ovh/design-system/commit/a8bb14dc44981de8e44bf75a10e67fcff48ebc76))
+* **datepicker:** give the calendar its own role description ([b71d6c8](https://github.com/ovh/design-system/commit/b71d6c82d99de610767cad28712737044c950c3a))
+* **datepicker:** mark the input invalid with the invalid prop ([4ebd5aa](https://github.com/ovh/design-system/commit/4ebd5aafaacd4a07e890b5a5d9ff3820d37d24d2))
+* **datepicker:** raise the contrast of the days outside the month ([f67a7b2](https://github.com/ovh/design-system/commit/f67a7b280d1b7a1bfd721b5b57bfcd13bf68922f))
+* **datepicker:** show the dates in the language of the calendar names without locale ([7460f29](https://github.com/ovh/design-system/commit/7460f29b80e4d4a578ea68da310e92f6660bb98a))
+* **datepicker:** translate the calendar in the language of a regional locale ([fc5a8b0](https://github.com/ovh/design-system/commit/fc5a8b07c90256f3de0183b506f3808edd34dda1))
+* **divider:** expose the orientation of a vertical divider ([0c241ae](https://github.com/ovh/design-system/commit/0c241ae44bda104d7babd45a3771209b4b163569))
+* **editable:** call onEditChange once, and close when controlled ([8706d76](https://github.com/ovh/design-system/commit/8706d76dd6a8206c1e5be7e2c3b918f5827f9cce))
+* **editable:** keep the behavior of a trigger that has its own onClick ([5ad1162](https://github.com/ovh/design-system/commit/5ad116209add4269e2558326a549d7f1f57147d3))
+* **editable:** open the field on double click when the display has its own handler ([a71ee6d](https://github.com/ovh/design-system/commit/a71ee6d7f9e8d1416852fe0f9d84d60143bb8a1a))
+* **file-thumbnail:** expose the disabled state ([799d8ca](https://github.com/ovh/design-system/commit/799d8ca381026c6201b2abe890e5e60b56844406))
+* **file-upload:** describe the trigger with the helper and error of its FormField ([78f054e](https://github.com/ovh/design-system/commit/78f054e982cf0bcaa574f9d5d4d8867021484d7f))
+* **file-upload:** name the trigger by the label of the form field ([46b7e1c](https://github.com/ovh/design-system/commit/46b7e1c13688da30eed5ad2c76967bef2ea8302a))
+* **input:** stop exposing an unnamed group when the field has actions ([7ddc794](https://github.com/ovh/design-system/commit/7ddc794b26bf6f10e82c4b73c45c0a08285ff2f4))
+* **message-bubble:** raise the contrast of the error text ([e6a8d70](https://github.com/ovh/design-system/commit/e6a8d70a573e7b05ee2172eb596b5a64f6c67a56))
+* **ods-react:** give the node to both refs of an asChild trigger and its child ([88df6b0](https://github.com/ovh/design-system/commit/88df6b0cde22272912a3933ce0f842ee37a5caa1))
+* **ods-react:** keep the behavior of an asChild trigger that has its own handler ([5e65269](https://github.com/ovh/design-system/commit/5e65269f92b7d5e84ffa9abbd2670a7007dd7401))
+* **ods-react:** run the asChild trigger handlers when the child calls them without an event ([bd8b75c](https://github.com/ovh/design-system/commit/bd8b75cdd8da52cbe846a523af7387130f291a70))
+* **phone-number:** render the same country on the server and at hydration ([c291608](https://github.com/ovh/design-system/commit/c291608839d81705729a80c99683568664083c77))
+* **phone-number:** render with a locale Intl cannot parse ([045733a](https://github.com/ovh/design-system/commit/045733a89e5bead5947cd4a458953fc75dac9a2d))
+* **query-filter:** clear the tags when the clear button has its own onClick ([7e6f5f1](https://github.com/ovh/design-system/commit/7e6f5f1d6158d24f0bfab1967cba143912ae49be))
+* **range:** expose the disabled state on its group ([437a48d](https://github.com/ovh/design-system/commit/437a48d5648d4bdd2db5fb27840e74d2be65aa18))
+* **select:** disable the options of a disabled group, hide the option checkboxes ([a1b8eef](https://github.com/ovh/design-system/commit/a1b8eefe1f3f094348b02c06f43b57eea493cbcb))
+* **timepicker:** let a new timezone prop replace the time zone the user picked ([8854bcb](https://github.com/ovh/design-system/commit/8854bcbba720daccb9d713f9223df3e28eedf42f))
+* **timepicker:** select the browser time zone, not one whose name holds it ([50f2d43](https://github.com/ovh/design-system/commit/50f2d435b547855d21374c31adc326d736881357))
+* **timepicker:** select the same time zone on the server and at hydration ([5c2f270](https://github.com/ovh/design-system/commit/5c2f270ce906229ff8d8b3922d17a7ce24f56998))
+* **toggle:** let the label of its FormField check it ([4548766](https://github.com/ovh/design-system/commit/4548766a12b25d9f66616868e3697665ac6010f0))
+* **tooltip:** keep the trigger described when the content has an id ([63d25c7](https://github.com/ovh/design-system/commit/63d25c7ff1891710d30b648f2738661fa38982db))
+* **tree-view:** name and describe the tree from its FormField and aria props ([e9c8035](https://github.com/ovh/design-system/commit/e9c8035964e34fd17c12f9bdd110e3e7a481c6b4))
+
+
+### Features
+
+* **breadcrumb:** name the navigation in the breadcrumb locale by default ([d64711a](https://github.com/ovh/design-system/commit/d64711adfa24c19c8a2e250b6c0c9a8567a1d2b8))
+* **datepicker:** translate the calendar names and name each grid ([d1dd4bf](https://github.com/ovh/design-system/commit/d1dd4bfb5132921ee0a977a348c64a99bbda532e))
+* **skip-link:** add a component to skip the blocks repeated on every page ([f8f6801](https://github.com/ovh/design-system/commit/f8f68010201608ac2e7b568a9c61a8ed997288fb))
+* **visually-hidden:** add a component that hides content from the screen only ([f15eb93](https://github.com/ovh/design-system/commit/f15eb9389b20e3a25bfecfb397ed828d91c2b70d))
+
+
+
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
 # [20.0.0](https://ovh.github.io/design-system/v20.0.0/guides/changelog) (2026-11-12)
 [compare](https://github.com/ovh/design-system/compare/v20.0.0-alpha.0...v20.0.0)
 

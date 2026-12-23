@@ -8,6 +8,21 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **phone-number:** render the same country on the server and at hydration ([c291608](https://github.com/ovh/design-system/commit/c291608839d81705729a80c99683568664083c77))
+* **phone-number:** render with a locale Intl cannot parse ([045733a](https://github.com/ovh/design-system/commit/045733a89e5bead5947cd4a458953fc75dac9a2d))
+
+
+
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
 # [20.0.0](https://ovh.github.io/design-system/v20.0.0/guides/changelog) (2026-11-12)
 [compare](/compare/v20.0.0-alpha.0...v20.0.0)
 

@@ -8,6 +8,26 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **datepicker:** raise the contrast of the days outside the month ([f67a7b2](https://github.com/ovh/design-system/commit/f67a7b280d1b7a1bfd721b5b57bfcd13bf68922f))
+* **ods-migrate:** list every link the Link hover property applies to ([b0b7c26](https://github.com/ovh/design-system/commit/b0b7c26300eedc72ff12df90e0741433cbbfa68c))
+
+
+### Features
+
+* **themes:** add the white label theme ([049ce12](https://github.com/ovh/design-system/commit/049ce12532297f8c2f3cbb6be1a15e57baed305e))
+
+
+
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
 # [20.0.0](https://ovh.github.io/design-system/v20.0.0/guides/changelog) (2026-11-12)
 [compare](https://github.com/ovh/design-system/compare/v20.0.0-alpha.0...v20.0.0)
 

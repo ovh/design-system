@@ -8,6 +8,37 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **recipes:** drop the website search tag, tag the media product card with media ([cb70291](https://github.com/ovh/design-system/commit/cb70291e339b10f2eff5743a4e3e5212c5a4ddd7))
+* **recipes:** generate the JSON when the script path goes through a symlink ([b7adb60](https://github.com/ovh/design-system/commit/b7adb60405c087ef21b5efccb821b59a2f99e22e))
+* **recipes:** import the JSON generator when argv[1] is not a file ([9da4dbd](https://github.com/ovh/design-system/commit/9da4dbd4d8c93630a11cb621fa290d3eee932c91))
+* **recipes:** keep an ODS import whose from starts a line ([9440082](https://github.com/ovh/design-system/commit/9440082bf3240145ad2f168b68b5d4724fefcf7a))
+* **recipes:** name the missing variant folders in the generator error ([a9cc6e8](https://github.com/ovh/design-system/commit/a9cc6e88d9786b948fff7f4243210bcc61a7adfb))
+* **recipes:** only accept a default example on a recipe without variants ([a40dd9f](https://github.com/ovh/design-system/commit/a40dd9fedfc947fa2c22dd65b14034edf035546f))
+* **recipes:** rate the Password Field on its length, below Fair until every rule is met ([790e2c1](https://github.com/ovh/design-system/commit/790e2c164638482097cfd512eecc07e9903e5f1f))
+* **recipes:** read every ODS import statement of a recipe file ([f296d41](https://github.com/ovh/design-system/commit/f296d410b3ddd3a848e6f0c06520d6732591e152))
+* **recipes:** reject a variant declared twice or put in the tailwind source ([eb88fa8](https://github.com/ovh/design-system/commit/eb88fa8cabaac847bfb38bc0ee20cdbd1f06ebe8))
+* **recipes:** require an example per variant, record the exported name of an aliased import ([e45774e](https://github.com/ovh/design-system/commit/e45774e88bc8c6a0426f33b8e24a4039deb1eda1))
+
+
+### Features
+
+* **recipes:** add the Checkbox Tile Group and Radio Tile Group recipes ([03928c4](https://github.com/ovh/design-system/commit/03928c4c9c5d5ededfb28118ac8a43d863f5f7e5))
+* **recipes:** add the Password Field recipe ([216cac6](https://github.com/ovh/design-system/commit/216cac66c0ef04236e87ace2fa85035c9c708cd8))
+* **recipes:** check that each example renders a declared variant or the default ([6bbecd4](https://github.com/ovh/design-system/commit/6bbecd46e584423e6f1ba190a0313e915fde15f2))
+* **recipes:** let a recipe declare variants and examples, add the website and media tags ([3b3fd21](https://github.com/ovh/design-system/commit/3b3fd21174e6264ddfb48a4705d5a1ec96f174ca))
+
+
+
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
 # [20.0.0](https://ovh.github.io/design-system/v20.0.0/guides/changelog) (2026-11-12)
 [compare](https://github.com/ovh/design-system/compare/v20.0.0-alpha.0...v20.0.0)
 

@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **accordion, cart:** keep only phrasing content in the accordion trigger ([a3642ff](https://github.com/ovh/design-system/commit/a3642ff280acf38bfbd39aa600a6a1993188670a))
+* **cart:** announce the total when it changes ([25f0d27](https://github.com/ovh/design-system/commit/25f0d27aa0c4fa060f3751776af99b888ec0a287))
+* **cart:** name each remove button after its product ([3c75fd1](https://github.com/ovh/design-system/commit/3c75fd1f9b71665bc06b3bd62158b26a8d959b14))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

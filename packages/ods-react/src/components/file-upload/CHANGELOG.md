@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **checkbox, file-upload, toggle:** keep the hidden input from stretching the page ([66cc05e](https://github.com/ovh/design-system/commit/66cc05e58e7e7df58bae67a617439d8b70034235))
+* **file-upload:** describe the trigger with the helper and error of its FormField ([78f054e](https://github.com/ovh/design-system/commit/78f054e982cf0bcaa574f9d5d4d8867021484d7f))
+* **file-upload:** name the trigger by the label of the form field ([46b7e1c](https://github.com/ovh/design-system/commit/46b7e1c13688da30eed5ad2c76967bef2ea8302a))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

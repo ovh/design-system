@@ -1,6 +1,6 @@
 {
   "name": "@ovhcloud/ods-website",
-  "version": "20.0.0",
+  "version": "20.1.0",
   "description": "ODS Website components and recipes",
   "author": "OVH SAS",
   "license": "Apache-2.0",

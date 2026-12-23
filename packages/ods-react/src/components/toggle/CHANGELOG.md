@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **checkbox, file-upload, toggle:** keep the hidden input from stretching the page ([66cc05e](https://github.com/ovh/design-system/commit/66cc05e58e7e7df58bae67a617439d8b70034235))
+* **toggle:** let the label of its FormField check it ([4548766](https://github.com/ovh/design-system/commit/4548766a12b25d9f66616868e3697665ac6010f0))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

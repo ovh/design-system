@@ -3,9 +3,9 @@ title: "Visually Hidden"
 slug: visually-hidden
 category: component
 type: documentation
-version: 20.0.0
+version: 20.1.0
 tokens: 828
-source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-visually-hidden--documentation.txt
+source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-visually-hidden--documentation.txt
 ---
 
 # Visually Hidden
@@ -26,7 +26,7 @@ _**Visually Hidden** hides content from the screen while keeping it available to
 
 **Visually Hidden** is used when the screen already conveys a piece of information visually, through an icon, a position or a color, and screen readers need it as text:
 
-- Give a meaningful icon its text, like a status icon next to a value. An icon-only button is named with an `aria-label` instead, see [Button](https://ovh.github.io/design-system/v20.0.0/components/button).
+- Give a meaningful icon its text, like a status icon next to a value. An icon-only button is named with an `aria-label` instead, see [Button](https://ovh.github.io/design-system/v20.1.0/components/button).
 - Complete a link or button text whose meaning depends on its surroundings, like "Read more".
 - Announce a change without moving the focus, with `role="status"`.
 

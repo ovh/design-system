@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **timepicker:** let a new timezone prop replace the time zone the user picked ([8854bcb](https://github.com/ovh/design-system/commit/8854bcbba720daccb9d713f9223df3e28eedf42f))
+* **timepicker:** select the browser time zone, not one whose name holds it ([50f2d43](https://github.com/ovh/design-system/commit/50f2d435b547855d21374c31adc326d736881357))
+* **timepicker:** select the same time zone on the server and at hydration ([5c2f270](https://github.com/ovh/design-system/commit/5c2f270ce906229ff8d8b3922d17a7ce24f56998))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

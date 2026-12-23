@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **combobox:** deselect when the text of a single selection is erased ([77a986e](https://github.com/ovh/design-system/commit/77a986e56a40cd9fe55d76dfbe39956fbfe4d767))
+* **combobox:** do not submit with Enter a selection the field no longer shows ([fbc5543](https://github.com/ovh/design-system/commit/fbc5543f4ec782bcaf60453da4b4195952a6d148))
+* **combobox:** mark the selected options with aria-selected, not the highlighted one ([bc52e6b](https://github.com/ovh/design-system/commit/bc52e6b5dc1d9ca76da1644124b308dc22532c84))
+* **combobox:** select with Enter the option whose label is typed ([3e1072e](https://github.com/ovh/design-system/commit/3e1072eb745a2374215d87dd00ba4a905833a74f))
+* **combobox:** submit the selected values with the form ([cf64c24](https://github.com/ovh/design-system/commit/cf64c242d733fc3192a1794a5b29b23b98752adf))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@ovhcloud/ods-recipes-checkbox-tile-group",
-  "version": "20.0.0",
+  "version": "20.1.0",
   "private": true,
   "description": "ODS Recipes CheckboxTileGroup",
   "type": "module",

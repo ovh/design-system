@@ -3,9 +3,9 @@ title: "Kbd"
 slug: kbd
 category: component
 type: overview
-version: 20.0.0
+version: 20.1.0
 tokens: 61
-source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-kbd.txt
+source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-kbd.txt
 ---
 
 # Kbd

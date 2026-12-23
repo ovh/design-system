@@ -8,6 +8,27 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **ods-migrate:** list every link the Link hover property applies to ([b0b7c26](https://github.com/ovh/design-system/commit/b0b7c26300eedc72ff12df90e0741433cbbfa68c))
+* **ods-migrate:** name the white label themes in the theme names hint ([a2e6960](https://github.com/ovh/design-system/commit/a2e6960603c38bd53f2a6760fedf1a4e1484f88a))
+* **ods-migrate:** rename ods-border-radius-lg to ods-pill, read the v20 Tailwind keys from the preset ([538a5d6](https://github.com/ovh/design-system/commit/538a5d6d0259ee19858ca0a3de06bba738d02ec5))
+
+
+### Features
+
+* **ods-migrate:** write a bug report on an internal error ([83f178b](https://github.com/ovh/design-system/commit/83f178bd46dc2d99e16488a1fe118277b144bd89))
+
+
+
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
 # [20.0.0](https://ovh.github.io/design-system/v20.0.0/guides/changelog) (2026-11-12)
 [compare](https://github.com/ovh/design-system/compare/v20.0.0-alpha.0...v20.0.0)
 

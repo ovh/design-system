@@ -3,9 +3,9 @@ title: "Skip Link"
 slug: skip-link
 category: component
 type: documentation
-version: 20.0.0
+version: 20.1.0
 tokens: 1305
-source: https://ovh.github.io/design-system/v20.0.0/llms/react-components-skip-link--documentation.txt
+source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-skip-link--documentation.txt
 ---
 
 # Skip Link
@@ -120,4 +120,4 @@ The links of **Skip Link** are the first focusable elements of the page, in the 
 
 **Skip Link** renders a navigation landmark. To tell it apart from the other navigation landmarks, it is named "Quick access" by default, in the language of its `locale`. Without a `locale`, the name follows the browser language, not the language of the page: set `locale` to the language of the page, so that screen readers announce the landmark in it. An [aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or an `aria-labelledby` replaces that name.
 
-**Skip Link** links follow the same accessibility guidelines as a standard [Link](https://ovh.github.io/design-system/v20.0.0/components/link).
+**Skip Link** links follow the same accessibility guidelines as a standard [Link](https://ovh.github.io/design-system/v20.1.0/components/link).

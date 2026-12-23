@@ -3,14 +3,14 @@ title: "Website Recipes"
 slug: website-recipes
 category: generic
 type: overview
-version: 20.0.0
+version: 20.1.0
 tokens: 592
-source: https://ovh.github.io/design-system/v20.0.0/llms/website-recipes.txt
+source: https://ovh.github.io/design-system/v20.1.0/llms/website-recipes.txt
 ---
 
 # Website Recipes
 
-Website components and recipes: the blocks of an OVHcloud website, built from ODS components. Each entry ships copyable source code in the online documentation: https://ovh.github.io/design-system/v20.0.0/website/recipes
+Website components and recipes: the blocks of an OVHcloud website, built from ODS components. Each entry ships copyable source code in the online documentation: https://ovh.github.io/design-system/v20.1.0/website/recipes
 
 ## Faq
 

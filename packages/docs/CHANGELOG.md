@@ -8,6 +8,73 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **accordion, cart:** keep only phrasing content in the accordion trigger ([a3642ff](https://github.com/ovh/design-system/commit/a3642ff280acf38bfbd39aa600a6a1993188670a))
+* **button-group:** keep the checked button checked in a single selection ([5db40c5](https://github.com/ovh/design-system/commit/5db40c5244c1ba3a9283d3c26bdca3c285c24203))
+* **cart:** announce the total when it changes ([25f0d27](https://github.com/ovh/design-system/commit/25f0d27aa0c4fa060f3751776af99b888ec0a287))
+* **clipboard, code:** announce a copy made again while the confirmation is shown ([d342306](https://github.com/ovh/design-system/commit/d342306b462a1b78644ba83e600afd371e104d50))
+* **clipboard, code:** announce a successful copy to screen readers ([2353f9e](https://github.com/ovh/design-system/commit/2353f9e7f995dcc390b7a8c80a7253337e9caaaf))
+* **combobox:** do not submit with Enter a selection the field no longer shows ([fbc5543](https://github.com/ovh/design-system/commit/fbc5543f4ec782bcaf60453da4b4195952a6d148))
+* **combobox:** submit the selected values with the form ([cf64c24](https://github.com/ovh/design-system/commit/cf64c242d733fc3192a1794a5b29b23b98752adf))
+* **data-table:** name the selection checkboxes, radios and column ([411bd52](https://github.com/ovh/design-system/commit/411bd52c30c7230e45d98029cbb37e5a845ba24e))
+* **datepicker:** show the dates in the language of the calendar names without locale ([7460f29](https://github.com/ovh/design-system/commit/7460f29b80e4d4a578ea68da310e92f6660bb98a))
+* **divider:** expose the orientation of a vertical divider ([0c241ae](https://github.com/ovh/design-system/commit/0c241ae44bda104d7babd45a3771209b4b163569))
+* **docs:** check that the target of a preview click is an element ([782bd7f](https://github.com/ovh/design-system/commit/782bd7f38fa804e52b39be2213fe6a70bd566584))
+* **docs:** count the llms copy of ods-react without the website documents ([5b7790b](https://github.com/ovh/design-system/commit/5b7790bc15577488a3da6e9267ce2f04607d5177))
+* **docs:** give each website variant tab its own tabpanel ([3fb31d3](https://github.com/ovh/design-system/commit/3fb31d3f73b38b4546be5492883c789bcb22f311))
+* **docs:** give the in-content links and the homepage tiles the deploy prefix ([08f1425](https://github.com/ovh/design-system/commit/08f1425eec0daa968c650e0416edee9da3032278))
+* **docs:** give the website galleries their Markdown link ([a0cf860](https://github.com/ovh/design-system/commit/a0cf860c2481ff6d57cc649678c99d465f7f137f))
+* **docs:** keep the website llms files out of the MCP bundle ([8bbb72a](https://github.com/ovh/design-system/commit/8bbb72a25bff6b068350858185449a14057bfe27))
+* **docs:** say in the name of the recipe tag filter that it matches all tags ([a6a0191](https://github.com/ovh/design-system/commit/a6a01919750ff94dc3adbeaeb737a35f73d4fd21))
+* **docs:** say when no recipe carries all the selected tags ([faae087](https://github.com/ovh/design-system/commit/faae087151bf25454e6bce20465aaa6cefc79a5d))
+* **docs:** show the recipe previews in the theme the reader picked ([6574ea3](https://github.com/ovh/design-system/commit/6574ea3d859c234040db2df0079dc097216a5b9b))
+* **file-thumbnail:** expose the disabled state ([799d8ca](https://github.com/ovh/design-system/commit/799d8ca381026c6201b2abe890e5e60b56844406))
+* **message-bubble:** raise the contrast of the error text ([e6a8d70](https://github.com/ovh/design-system/commit/e6a8d70a573e7b05ee2172eb596b5a64f6c67a56))
+* **select:** disable the options of a disabled group, hide the option checkboxes ([a1b8eef](https://github.com/ovh/design-system/commit/a1b8eefe1f3f094348b02c06f43b57eea493cbcb))
+* **tooltip:** keep the trigger described when the content has an id ([63d25c7](https://github.com/ovh/design-system/commit/63d25c7ff1891710d30b648f2738661fa38982db))
+* **tree-view:** name and describe the tree from its FormField and aria props ([e9c8035](https://github.com/ovh/design-system/commit/e9c8035964e34fd17c12f9bdd110e3e7a481c6b4))
+* **website:** fix the cascade of the layouts and the focused hero action ([a09b31a](https://github.com/ovh/design-system/commit/a09b31a1344278b70a98485abdc2064cf3f337b1))
+* **website:** give the hero breadcrumb and description the on-brand colours ([c1fb82e](https://github.com/ovh/design-system/commit/c1fb82e354b83dbd77074dbcfc66ca64c59a853d))
+* **website:** keep the colours of a badge nested in the hero breadcrumb or rich text ([20106c2](https://github.com/ovh/design-system/commit/20106c2adcf96d3b4d7a0112cef92a5a7f3d6c84))
+* **website:** keep the colours of a component that paints its own surface in the hero slots ([c16714c](https://github.com/ovh/design-system/commit/c16714c3c3692f79508ae8bd281070443f312424))
+* **website:** keep the sections within their container in the content-box model ([0993e22](https://github.com/ovh/design-system/commit/0993e226be1e176a34e04ebdb8665b574b5ce492))
+* **website:** name the search landmark of the hero ([fb9448c](https://github.com/ovh/design-system/commit/fb9448ca66e7b88474aee6cede0d372c91b36f96))
+* **website:** put the search button of the hero on its field ([53436d0](https://github.com/ovh/design-system/commit/53436d0c7c3b453422224da4824c0a359d90fcae))
+* **website:** space the rich text headings and style the faq answer links ([35ff7ae](https://github.com/ovh/design-system/commit/35ff7aea122f37e3c9f05676c0082d95a8388448))
+* **website:** wrap long words instead of widening a phone page ([ed35149](https://github.com/ovh/design-system/commit/ed35149df5635740c239a01d6fb5c772258cfcd2))
+
+
+### Features
+
+* **docs:** add the website section to the navigation ([92301c7](https://github.com/ovh/design-system/commit/92301c73e79ee4c44663cb5cee60117bae599aa5))
+* **docs:** document the website components and recipes ([2ff7f2b](https://github.com/ovh/design-system/commit/2ff7f2bcefd1a6e5b9dd0c2fd729ef59dd4dec52))
+* **docs:** filter the recipe gallery by tag ([6e3cf56](https://github.com/ovh/design-system/commit/6e3cf56609fc461da0d2184250850911dcd19ca3))
+* **docs:** index the website entries for search and llms ([0cd5f60](https://github.com/ovh/design-system/commit/0cd5f607ef370691524282fbb6deea8125851d62))
+* **docs:** offer the white label theme in the brand select ([abf5221](https://github.com/ovh/design-system/commit/abf52213b284e076c6183f0c2110be596b2cbc60))
+* **docs:** pre-render every page so that its text shows before the scripts ([f3393ca](https://github.com/ovh/design-system/commit/f3393caf21c82c3060f368a3fb2e47804e367ba0))
+* **docs:** shape the loading skeletons on the page they stand for ([ec38efb](https://github.com/ovh/design-system/commit/ec38efb5760f28091502156df6ed55690a455df0))
+* **docs:** show the tags of a recipe as links to the filtered gallery ([b113d2a](https://github.com/ovh/design-system/commit/b113d2acee54060c3f88b5bc63a08bfbe7a831f3))
+* **recipes:** add the Checkbox Tile Group and Radio Tile Group recipes ([03928c4](https://github.com/ovh/design-system/commit/03928c4c9c5d5ededfb28118ac8a43d863f5f7e5))
+* **recipes:** add the Password Field recipe ([216cac6](https://github.com/ovh/design-system/commit/216cac66c0ef04236e87ace2fa85035c9c708cd8))
+* **skip-link:** add a component to skip the blocks repeated on every page ([f8f6801](https://github.com/ovh/design-system/commit/f8f68010201608ac2e7b568a9c61a8ed997288fb))
+* **visually-hidden:** add a component that hides content from the screen only ([f15eb93](https://github.com/ovh/design-system/commit/f15eb9389b20e3a25bfecfb397ed828d91c2b70d))
+
+
+### Performance Improvements
+
+* **docs:** load every page ahead of the click ([afdd445](https://github.com/ovh/design-system/commit/afdd445632a962fc6eda003ec1f66102310929e8))
+
+
+
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
 # [20.0.0](https://ovh.github.io/design-system/v20.0.0/guides/changelog) (2026-11-12)
 [compare](https://github.com/ovh/design-system/compare/v20.0.0-alpha.0...v20.0.0)
 

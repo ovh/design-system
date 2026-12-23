@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **editable:** call onEditChange once, and close when controlled ([8706d76](https://github.com/ovh/design-system/commit/8706d76dd6a8206c1e5be7e2c3b918f5827f9cce))
+* **editable:** keep the behavior of a trigger that has its own onClick ([5ad1162](https://github.com/ovh/design-system/commit/5ad116209add4269e2558326a549d7f1f57147d3))
+* **editable:** open the field on double click when the display has its own handler ([a71ee6d](https://github.com/ovh/design-system/commit/a71ee6d7f9e8d1416852fe0f9d84d60143bb8a1a))
+* **ods-react:** keep the behavior of an asChild trigger that has its own handler ([5e65269](https://github.com/ovh/design-system/commit/5e65269f92b7d5e84ffa9abbd2670a7007dd7401))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

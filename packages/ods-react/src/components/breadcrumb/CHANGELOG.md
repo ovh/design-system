@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+
+
+[Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
+
+
+# [20.1.0](https://ovh.github.io/design-system/v20.1.0/guides/changelog) (2026-12-23)
+[compare](https://github.com/ovh/design-system/compare/v20.0.0...v20.1.0)
+
+### Bug Fixes
+
+* **breadcrumb, link:** publish types that compile with skipLibCheck off ([7cc661c](https://github.com/ovh/design-system/commit/7cc661c299938fed249c9b977a393931a10ad0cd))
+* **breadcrumb:** set aria-expanded on the ellipsis button instead of the navigation ([c26c2be](https://github.com/ovh/design-system/commit/c26c2bed3eae1b9ba4c44aeffa3b455e15f35775))
+
+
+### Features
+
+* **breadcrumb:** name the navigation in the breadcrumb locale by default ([d64711a](https://github.com/ovh/design-system/commit/d64711adfa24c19c8a2e250b6c0c9a8567a1d2b8))
+
+
+
 [Latest version](https://ovh.github.io/design-system/latest/?path=/docs/ovhcloud-design-system-what-s-new-changelog--docs)
 
 

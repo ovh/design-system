@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import { type ComponentPropsWithRef, type FC, type JSX, forwardRef, useEffect, useId, useMemo } from 'react';
 import { useI18n } from '../../../../../hooks/useI18n';
+import { isSupportedLocale } from '../../../../../utils/intl';
 import { Select, SelectContent, SelectControl, type SelectOptionItem, type SelectValueChangeDetail } from '../../../../select/src';
 import { type PhoneNumberCountryIsoCode } from '../../constants/phone-number-country-iso-code';
 import { PHONE_NUMBER_I18N, TRANSLATION } from '../../constants/phone-number-i18n';
@@ -11,14 +12,6 @@ import { PhoneNumberCountryOption } from '../phone-number-country-option/PhoneNu
 import style from './phoneNumberCountryList.module.scss';
 
 interface PhoneNumberCountryListProp extends Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> {}
-
-function safeSupportedLocales(locale: string): string[] {
-  try {
-    return Intl.DisplayNames.supportedLocalesOf(locale);
-  } catch {
-    return [];
-  }
-}
 
 const PhoneNumberCountryList: FC<PhoneNumberCountryListProp> = forwardRef(({
   children,
@@ -47,7 +40,7 @@ const PhoneNumberCountryList: FC<PhoneNumberCountryListProp> = forwardRef(({
     // The country names follow the locale, regional variants included. Intl.DisplayNames throws
     // on a malformed locale: one Intl cannot parse or does not support falls back to the locale
     // of the runtime, as when no locale is given.
-    const displayLocale = locale && safeSupportedLocales(locale).length ? locale : undefined;
+    const displayLocale = isSupportedLocale(Intl.DisplayNames, locale) ? locale : undefined;
     const regionLocalized = new Intl.DisplayNames(displayLocale, { type: 'region' });
 
     return getIsoCodeList(countries)

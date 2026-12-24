@@ -2,6 +2,7 @@ import { DatePicker, type DatePickerDateView, type DatePickerRootProps, type Dat
 import classNames from 'classnames';
 import { type ComponentPropsWithRef, type FC, type JSX, forwardRef, useCallback, useMemo } from 'react';
 import { useI18n } from '../../../../../hooks/useI18n';
+import { isSupportedLocale } from '../../../../../utils/intl';
 import { useFormField } from '../../../../form-field/src';
 import { DATEPICKER_I18N, TRANSLATION } from '../../constants/datepicker-i18n';
 import { DatepickerProvider , type DatepickerRootProp } from '../../contexts/useDatepicker';
@@ -121,8 +122,8 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
         id={ id || fieldContext?.id }
         invalid={ invalid || fieldContext?.invalid }
         isDateUnavailable={ isDateUnavailable }
-        // Without a locale, the dates follow the language of the translations.
-        locale={ locale || translationLocale }
+        // Without a valid locale, the dates follow the language of the translations.
+        locale={ isSupportedLocale(Intl.DateTimeFormat, locale) ? locale : translationLocale }
         max={ convertedMax }
         maxView={ maxView }
         min={ convertedMin }

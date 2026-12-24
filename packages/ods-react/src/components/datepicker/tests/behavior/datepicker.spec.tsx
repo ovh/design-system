@@ -81,3 +81,31 @@ describe('Datepicker controlled value', () => {
     expect(screen.getByRole<HTMLInputElement>('textbox').value).toBe('09/15/2026');
   });
 });
+
+describe('Datepicker locale', () => {
+  function renderLocale(locale?: string): { value: string, weekDays: (string | null)[] } {
+    const { container, unmount } = render(
+      <Datepicker defaultOpen defaultValue={ new Date(2026, 8, 15) } locale={ locale }>
+        <DatepickerControl />
+        <DatepickerContent createPortal={ false } />
+      </Datepicker>,
+    );
+    const rendered = {
+      value: screen.getByRole<HTMLInputElement>('textbox').value,
+      weekDays: [...container.querySelectorAll('[data-part="table-header"]')].map((header) => header.textContent),
+    };
+    unmount();
+
+    return rendered;
+  }
+
+  it('should format the dates in a regional locale', () => {
+    expect(renderLocale('fr-CA').value).toBe('2026-09-15');
+    expect(renderLocale('en-GB').value).toBe('15/09/2026');
+  });
+
+  // A malformed locale threw a RangeError from Intl.
+  it.each(['not a locale', 'fr_FR'])('should render with the invalid locale "%s" as without a locale', (locale) => {
+    expect(renderLocale(locale)).toEqual(renderLocale());
+  });
+});

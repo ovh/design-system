@@ -37,7 +37,11 @@ export const Disabled = () => (
     </FormFieldLabel>
 
     <FileUpload disabled>
-      <FileUploadList />
+      <FileUploadList>
+        <FileUploadItem
+          file={ file }
+          i18n={ i18n } />
+      </FileUploadList>
     </FileUpload>
   </FormField>
 );

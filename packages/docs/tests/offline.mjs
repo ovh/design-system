@@ -1,7 +1,7 @@
 // The suites that need neither the built site nor a browser, in seconds: CI runs them after the
 // packages are built (doc-imports checks the files their exports point at).
 // Usage: node tests/offline.mjs
-const SUITES = ['snippets', 'identity-links', 'doc-imports', 'component-outline'];
+const SUITES = ['snippets', 'identity-links', 'doc-imports', 'component-outline', 'recipe-variants'];
 
 let failed = 0;
 for (const name of SUITES) {

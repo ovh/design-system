@@ -23,8 +23,9 @@ interface RecipeEntry {
   name: string,
   odsComponents: string[],
   reactTag: string,
-  source: Record<string, unknown>,
+  source: Record<string, string | Record<string, string>>,
   tags: string[],
+  variantSource?: Record<string, Record<string, string>>,
 }
 
 interface SearchHit {
@@ -184,6 +185,17 @@ function scoreEntry(terms: string[], title: string, body: string): { at: number,
   score += terms.reduce((res, t) => res + Math.min(lowerBody.split(t).length - 1, 10), 0);
   const first = terms.find((t) => lowerBody.includes(t));
   return { at: first ? lowerBody.indexOf(first) : 0, score };
+}
+
+function recipeFiles(files: Record<string, string>, variantSource?: RecipeEntry['variantSource']): string {
+  const entries = Object.entries(files);
+  // Keep the paths relative to index.tsx so its variant imports resolve.
+  for (const [name, sources] of Object.entries(variantSource ?? {})) {
+    for (const [file, code] of Object.entries(sources)) {
+      entries.push([`variants/${name}/${file}`, code]);
+    }
+  }
+  return entries.map(([file, code]) => `### ${file}\n\`\`\`\n${code}\n\`\`\``).join('\n\n');
 }
 
 async function registerTools(server: McpServer): Promise<void> {
@@ -406,11 +418,11 @@ async function registerTools(server: McpServer): Promise<void> {
       return fail(`Unknown recipe "${name}". Available: ${Object.keys(data.component).join(', ')}.`);
     }
     const [, recipe] = entry;
-    const sources = Object.entries(recipe.source).map(([variant, files]) => {
+    const sources = Object.entries(recipe.source).map(([kind, files]) => {
       const parts = typeof files === 'string'
         ? files
-        : Object.entries(files as Record<string, string>).map(([file, code]) => `### ${file}\n\`\`\`\n${code}\n\`\`\``).join('\n\n');
-      return `## ${variant}\n${parts}`;
+        : recipeFiles(files, kind === 'css-modules' ? recipe.variantSource : undefined);
+      return `## ${kind}\n${parts}`;
     });
     return text(`# Recipe: ${recipe.name} (<${recipe.reactTag}>)\nODS components used: ${recipe.odsComponents.join(', ')}\n\n${sources.join('\n\n')}`);
   });

@@ -1,3 +1,4 @@
+import { type ComponentVariant } from '@ovhcloud/ods-recipes';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -580,6 +581,7 @@ interface RecipeData {
   odsComponents: string[];
   source: Record<string, unknown>;
   tags: string[];
+  variants?: ComponentVariant[];
 }
 
 function readRecipes(): Record<string, RecipeData> | null {
@@ -598,6 +600,7 @@ function recipesDoc(): Doc | null {
     `## ${recipe.name}`,
     recipe.description ?? '',
     recipe.tags?.length ? `Tags: ${recipe.tags.join(', ')}` : '',
+    recipe.variants?.length ? ['Variants:', ...recipe.variants.map((variant) => `- ${variant.name}: ${variant.description}`)].join('\n') : '',
     recipe.odsComponents?.length ? `ODS components used: ${componentNames(recipe.odsComponents).join(', ')}` : '',
   ].filter(Boolean).join('\n\n'));
   return makeDoc({

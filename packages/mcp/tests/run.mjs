@@ -4,6 +4,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkRecipeVariants } from './recipe-variants.mjs';
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // The harness tests what is built: it never builds itself (see build:ci).
@@ -154,6 +155,7 @@ check('get_recipe chat carries source code', /Recipe: Chat/.test(recipe) && /```
 check('source resolves to project node_modules', /_source: project node_modules/.test(overview), overview.split('\n')[0]);
 
 await client.close();
+await checkRecipeVariants(PKG, check);
 
 // …and an installed ods-react WITHOUT dist/llms (every 19.x published before
 // the docs platform) must fall through to the bundled snapshot, not crash.

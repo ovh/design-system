@@ -28,11 +28,6 @@ const config: StorybookConfig = {
       css: {
         modules: {
           generateScopedName: ((name, filename, css) => {
-            // Prevent css modules class renaming in case of tailwind implementation
-            if (/\/tailwind\//.test(filename)) {
-              return name;
-            }
-
             // Generate same as original library (see https://github.com/madyankin/postcss-modules/blob/bfd40605f25a518feee5b62d69277b1f23c0e0e8/src/scoping.js#L36)
             const i = css.indexOf(`.${name}`);
             const lineNumber = css.substr(0, i).split(/[\r\n]/).length;

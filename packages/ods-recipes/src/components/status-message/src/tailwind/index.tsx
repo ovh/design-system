@@ -1,6 +1,5 @@
 import { BUTTON_EMPHASIS, BUTTON_SIZE, BUTTON_STATUS, Button, ICON_NAME, MESSAGE_STATUS, Message, MessageBody, MessageIcon } from '@ovhcloud/ods-react';
 import { type JSX } from 'react';
-import './index.module.css';
 
 const StatusMessage = (): JSX.Element => {
   return (

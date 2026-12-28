@@ -1,6 +1,5 @@
 import { INPUT_TYPE, Input, Range, type RangeValueChangeDetail } from '@ovhcloud/ods-react';
 import { type ChangeEvent, type JSX, useState } from 'react';
-import './index.module.css';
 
 const MAX = 100;
 const MIN = 0;

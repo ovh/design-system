@@ -491,22 +491,22 @@
       "pages": {
         "overview": {
           "type": "overview",
-          "tokens": 299,
+          "tokens": 322,
           "url": "./react-components-file-thumbnail.txt"
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 806,
+          "tokens": 887,
           "url": "./react-components-file-thumbnail--documentation.txt"
         },
         "technical-information": {
           "type": "technical-information",
-          "tokens": 365,
+          "tokens": 385,
           "url": "./react-components-file-thumbnail--technical-information.txt"
         },
         "examples": {
           "type": "examples",
-          "tokens": 255,
+          "tokens": 304,
           "url": "./react-components-file-thumbnail--examples.txt"
         }
       }

@@ -5,6 +5,7 @@ describe('FileThumbnail accessibility', () => {
   it.each([
     ['default', null],
     ['disabled', 'true'],
+    ['read-only', null],
   ])('should set role="group" and the matching aria-disabled in the %s story', async(story, ariaDisabled) => {
     await gotoStory(page, `accessibility/${story}`);
 
@@ -19,6 +20,7 @@ describe('FileThumbnail accessibility', () => {
       'disabled',
       'error',
       'progress',
+      'read-only',
     ])('should have no violation on the %s story', async(story) => {
       await gotoStory(page, `accessibility/${story}`);
       await page.waitForSelector('[data-ods="file-thumbnail"]');

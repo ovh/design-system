@@ -4,7 +4,7 @@ slug: file-thumbnail
 category: component
 type: overview
 version: 20.1.0
-tokens: 299
+tokens: 322
 source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-file-thumbnail.txt
 ---
 
@@ -22,6 +22,7 @@ source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-file-t
 | `locale` | `'de' | 'en' | 'es' | 'fr' | 'it' | 'nl' | 'pl' | 'pt'` | No | undefined | The locale used for size formatting and the translation of the internal elements. |
 | `onFileRemove` | `(detail: FileThumbnailRemoveDetail) => void` | No | undefined | Callback fired when the file is removed. |
 | `progress` | `number` | No | undefined | The file upload progress. |
+| `readOnly` | `boolean` | No | undefined | Whether the component is readonly. |
 
 ## Examples
 
@@ -30,6 +31,7 @@ source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-file-t
 - Disabled
 - Non Dismissible
 - Error
+- Read Only
 
 ## Documentation pages
 

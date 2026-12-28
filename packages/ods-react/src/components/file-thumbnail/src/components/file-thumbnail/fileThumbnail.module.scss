@@ -8,7 +8,9 @@
     --ods-file-thumbnail-preview-size: 32px;
 
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
     column-gap: var(--ods-semantic-size-space-gap-inline);
     border: solid var(--ods-semantic-border-thickness) var(--ods-file-thumbnail-border-color);
     border-radius: var(--ods-semantic-size-radius-container);
@@ -16,6 +18,15 @@
 
     &--disabled {
       @include state.ods-is-disabled();
+    }
+
+    &--read-only {
+      @include state.ods-is-readonly();
+
+      // The progress track has the color of the read-only background in most themes.
+      .file-thumbnail__file__progress__bar {
+        outline: var(--ods-semantic-border-thickness) solid var(--ods-semantic-color-border-accent);
+      }
     }
 
     &--error {

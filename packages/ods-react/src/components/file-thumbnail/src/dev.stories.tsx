@@ -30,6 +30,29 @@ export const Error = () => (
     file={ fakeFile } />
 );
 
+export const Readonly = () => (
+  <>
+    <FileThumbnail
+      file={ fakeFile }
+      readOnly />
+    <p>Disabled & Readonly</p>
+    <FileThumbnail
+      disabled
+      file={ fakeFile }
+      readOnly />
+    <p>Readonly & Progress</p>
+    <FileThumbnail
+      file={ fakeFile }
+      progress={ 45 }
+      readOnly />
+    <p>Readonly & Error</p>
+    <FileThumbnail
+      error="Something went wrong"
+      file={ fakeFile }
+      readOnly />
+  </>
+);
+
 export const RealFile = () => {
   const [file, setFile] = useState<File>();
 

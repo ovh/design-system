@@ -44,3 +44,13 @@ export const Progress = () => (
     </div>
   </div>
 );
+
+export const ReadOnly = () => (
+  <div role="list">
+    <div role="listitem">
+      <FileThumbnail
+        file={ file }
+        readOnly />
+    </div>
+  </div>
+);

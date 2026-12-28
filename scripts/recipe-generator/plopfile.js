@@ -90,6 +90,17 @@ module.exports = function (plop) {
         globOptions: { dot: true },
         destination: `${componentsPath}/{{name}}/src`,
       },
+      // --- Add the tailwind entry point of the dev storybook if selected
+      {
+        skip({ sources }) {
+          if (!sources?.length || sources.indexOf(IMPLEMENTATION.tailwind) < 0) {
+            return 'Skip tailwind storybook setup';
+          }
+        },
+        type: 'add',
+        path: `${componentsPath}/{{name}}/.storybook/tailwind.css`,
+        templateFile: 'templates/component-storybook/tailwind.css',
+      },
       // --- Add the component to the export list
       {
         type: 'append',

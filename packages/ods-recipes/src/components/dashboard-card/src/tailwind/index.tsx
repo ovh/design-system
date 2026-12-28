@@ -1,6 +1,5 @@
 import { BADGE_STATUS, BUTTON_EMPHASIS, BUTTON_SIZE, BUTTON_STATUS, Badge, Button, CARD_STATUS, Card, Clipboard, ClipboardControl, ClipboardTrigger, Divider, Editable, EditableActions, EditableDisplay, EditableDisplayEmpty, EditableInput, ICON_NAME, Icon, Input, Link, Menu, MenuContent, MenuItem, MenuTrigger, TEXT_PRESET, Text, Tooltip, TooltipContent, TooltipTrigger } from '@ovhcloud/ods-react';
 import { type JSX, useRef, useState } from 'react';
-import './index.module.css';
 
 const DashboardCard = (): JSX.Element => {
   const [clusterName, setClusterName] = useState('MyCluster');

@@ -4,7 +4,7 @@ slug: file-thumbnail
 category: component
 type: documentation
 version: 20.1.0
-tokens: 806
+tokens: 887
 source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-file-thumbnail--documentation.txt
 ---
 
@@ -55,7 +55,7 @@ File Metadata:
 - File size, displayed in human-readable format (e.g., 340 KB, 1.2 MB, 3.4 GB).
 
 Remove Action:
-- A remove button always visible.
+- A remove button, unless the thumbnail is read-only or `dismissible` is `false`. When both `disabled` and `readOnly` are set, `disabled` wins: a dismissible thumbnail keeps its button, disabled.
 - Clicking remove should either:
   - Immediately removes the component with a brief undo toast.
   - Triggers an inline confirmation step before removal.
@@ -63,7 +63,8 @@ Remove Action:
 ### States
 
 - Default: Thumbnail or fallback icon displayed with full metadata and remove button.
-- Disabled: Thumbnail dimmed and removal button disabled. To keep a file readable without letting users remove it, set `dismissible` to `false` instead.
+- Disabled: Thumbnail dimmed and removal button disabled. To keep a file readable without letting users remove it, use the read-only state instead.
+- Read-only: Details stay readable on the read-only background of the form controls, without a remove button. To only hide the button, set `dismissible` to `false`.
 - Loading: Progress Bar shown in place of file size while file uploads.
 - Error: Error icon shown with a short error message (e.g., "Preview unavailable" or "Upload failed"); file name and extension remain visible.
 

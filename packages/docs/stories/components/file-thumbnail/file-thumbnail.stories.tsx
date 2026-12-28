@@ -142,6 +142,27 @@ export const Error: Story = {
   },
 };
 
+export const ReadOnly: Story = {
+  globals: {
+    imports: `import { FileThumbnail } from '@ovhcloud/ods-react';`,
+  },
+  parameters: {
+    docs: {
+      source: { ...staticSourceRenderConfig() },
+    },
+  },
+  tags: ['!dev'],
+  render: ({}) => {
+    const fakeFile = new File(['foo'], 'foo.txt', { type: 'text/plain' });
+
+    return (
+      <FileThumbnail
+        file={ fakeFile }
+        readOnly />
+    );
+  },
+};
+
 export const ThemeGenerator: Story = {
   parameters: {
     docs: {

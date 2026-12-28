@@ -2536,6 +2536,10 @@ interface FileThumbnailProp extends ComponentPropsWithRef<'div'> {
      * The file upload progress.
      */
     progress?: number;
+    /**
+     * Whether the component is readonly.
+     */
+    readOnly?: boolean;
 }
 declare const FileThumbnail: FC<FileThumbnailProp>;
 export { FileThumbnail, type FileThumbnailProp, type FileThumbnailRemoveDetail, };

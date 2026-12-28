@@ -48,6 +48,10 @@ interface FileThumbnailProp extends ComponentPropsWithRef<'div'> {
    * The file upload progress.
    */
   progress?: number,
+  /**
+   * Whether the component is readonly.
+   */
+  readOnly?: boolean,
 }
 
 const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
@@ -60,6 +64,7 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
   locale,
   onFileRemove,
   progress,
+  readOnly,
   ...props
 }, ref): JSX.Element => {
   const { translate } = useI18n(TRANSLATION_FILE, locale, i18n);
@@ -74,6 +79,7 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
     }
   }, [file]);
   const isInProgress = isUploading(progress);
+  const isReadOnly = readOnly && !disabled;
 
   // Exposing the disabled state makes the dimmed texts part of an inactive component, which WCAG 1.4.3 exempts.
   return (
@@ -82,6 +88,7 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
       className={ classNames(
         style['file-thumbnail'],
         { [ style[ 'file-thumbnail--disabled' ] ]: disabled },
+        { [ style[ 'file-thumbnail--read-only' ] ]: isReadOnly },
         { [ style[ 'file-thumbnail--error' ] ]: !!error },
         className,
       )}
@@ -121,6 +128,7 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
               role="status">
               <ProgressBar
                 aria-label={ `${translate(FILE_THUMBNAIL_I18N.progressBar)} - ${progress}%` }
+                className={ style['file-thumbnail__file__progress__bar'] }
                 max={ 100 }
                 value={ progress }/>
               <Text preset={ TEXT_PRESET.caption }>
@@ -146,7 +154,7 @@ const FileThumbnail: FC<FileThumbnailProp> = forwardRef(({
         }
       </div>
 
-      { dismissible &&
+      { dismissible && !isReadOnly &&
         <Button
           aria-label={ isInProgress ? translate(FILE_THUMBNAIL_I18N.cancelButton) : translate(FILE_THUMBNAIL_I18N.deleteButton) }
           className={ style['file-thumbnail__delete'] }

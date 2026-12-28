@@ -20,7 +20,7 @@ describe('the Tailwind sources', () => {
   for (const directory of directories) {
     it(`${path.relative(root, directory)} has no Tailwind entry point`, () => {
       const entries = fs.readdirSync(directory, { recursive: true })
-        .filter((file) => /\.(css|scss)$/.test(file))
+        .filter((file) => /\.(css|scss)(\.hbs)?$/.test(file))
         .filter((file) => /@tailwind\s|@import\s+['"]tailwindcss/.test(fs.readFileSync(path.join(directory, file), 'utf8')));
 
       assert.deepEqual(entries, []);

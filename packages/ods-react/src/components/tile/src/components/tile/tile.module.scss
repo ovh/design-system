@@ -1,3 +1,4 @@
+@use '../../../../../style/focus';
 @use '../../../../../style/state';
 
 @layer ods-atoms {
@@ -28,6 +29,10 @@
       border-color: var( --ods-tile-border-color-selected);
       box-shadow: 0 0 0 var(--ods-semantic-border-thickness) var(--ods-tile-border-color-selected), var(--ods-semantic-shadow-raised);
       background-color: var(--ods-tile-background-color-selected);
+
+      &:focus-visible, &:has(:focus-visible) {
+        @include focus.ods-focus();
+      }
     }
 
     &--disabled {

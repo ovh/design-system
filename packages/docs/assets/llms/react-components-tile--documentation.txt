@@ -4,7 +4,7 @@ slug: tile
 category: component
 type: documentation
 version: 20.1.0
-tokens: 633
+tokens: 659
 source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-tile--documentation.txt
 ---
 
@@ -67,6 +67,8 @@ When disabled, **Tile** does not respond to user interaction and cannot be selec
 ### Focus Management
 
 **Tile** follows standard keyboard navigation patterns defined by its usage context.
+
+A selected **Tile** displays the focus ring when it, or a control inside it, receives keyboard focus.
 
 ## Accessibility
 

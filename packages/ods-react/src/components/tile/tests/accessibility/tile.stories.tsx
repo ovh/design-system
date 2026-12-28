@@ -19,6 +19,14 @@ export const Disabled = () => (
   </Tile>
 );
 
+export const FocusableRoot = () => (
+  <Tile
+    selected
+    tabIndex={ 0 }>
+    Focusable tile
+  </Tile>
+);
+
 export const WithCheckbox = () => (
   <Tile selected>
     <Checkbox defaultChecked>

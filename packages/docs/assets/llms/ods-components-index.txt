@@ -370,7 +370,7 @@
 ## Tile
 
 - [Overview](./react-components-tile.txt) (~139 tokens)
-- [Documentation](./react-components-tile--documentation.txt) (~633 tokens)
+- [Documentation](./react-components-tile--documentation.txt) (~659 tokens)
 - [Technical Information](./react-components-tile--technical-information.txt) (~276 tokens)
 - [Examples](./react-components-tile--examples.txt) (~443 tokens)
 

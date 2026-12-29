@@ -4,6 +4,7 @@ import { type INPUT_I18N } from '../../../input/src';
 import { type DATEPICKER_DAY } from '../constants/datepicker-day';
 import { type DATEPICKER_I18N } from '../constants/datepicker-i18n';
 import { type DatepickerView } from '../constants/datepicker-view';
+import { type DateFormat } from '../controller/datepicker';
 
 interface DatepickerFormatterArg {
   date: Date,
@@ -22,6 +23,7 @@ interface DatepickerValueChangeDetail {
 interface DatepickerRootProp {
   /**
    * Format the date to display in the input.
+   * When it writes the day, the month and the year in digits, the date is typed in the same format.
    */
   dateFormatter?: (arg: DatepickerFormatterArg) => string,
   /**
@@ -129,6 +131,7 @@ interface DatepickerRootProp {
 
 interface DatepickerProviderProp extends Pick<DatepickerRootProp, 'i18n' | 'invalid' | 'locale' | 'positionerStyle' | 'required'> {
   children: ReactNode,
+  dateFormat?: DateFormat,
 }
 
 type DatepickerContextType = Omit<DatepickerProviderProp, 'children'>
@@ -137,6 +140,7 @@ const DatepickerContext = createContext<DatepickerContextType | undefined>(undef
 
 function DatepickerProvider({
   children,
+  dateFormat,
   i18n,
   invalid,
   locale,
@@ -145,6 +149,7 @@ function DatepickerProvider({
 }: DatepickerProviderProp): JSX.Element {
   return (
     <DatepickerContext.Provider value={{
+      dateFormat,
       i18n,
       invalid,
       locale,

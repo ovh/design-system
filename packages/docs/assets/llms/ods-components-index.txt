@@ -103,10 +103,10 @@
 
 ## Datepicker
 
-- [Overview](./react-components-datepicker.txt) (~831 tokens)
-- [Documentation](./react-components-datepicker--documentation.txt) (~2114 tokens)
-- [Technical Information](./react-components-datepicker--technical-information.txt) (~1221 tokens)
-- [Examples](./react-components-datepicker--examples.txt) (~590 tokens)
+- [Overview](./react-components-datepicker.txt) (~855 tokens)
+- [Documentation](./react-components-datepicker--documentation.txt) (~2158 tokens)
+- [Technical Information](./react-components-datepicker--technical-information.txt) (~1245 tokens)
+- [Examples](./react-components-datepicker--examples.txt) (~635 tokens)
 
 ## Divider
 

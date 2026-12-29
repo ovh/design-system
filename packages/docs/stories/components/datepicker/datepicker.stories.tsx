@@ -226,13 +226,23 @@ export const AccessibilityDateFormat: Story = {
     imports: `import { TEXT_PRESET, Datepicker, DatepickerContent, DatepickerControl, FormField, FormFieldHelper, FormFieldLabel, Text } from '@ovhcloud/ods-react';`,
   },
   tags: ['!dev'],
+  parameters: {
+    docs: {
+      source: { ...staticSourceRenderConfig() },
+    },
+  },
   render: ({}) => (
     <FormField>
       <FormFieldLabel>
         Start date:
       </FormFieldLabel>
 
-      <Datepicker>
+      <Datepicker
+        dateFormatter={ ({ date }) => [
+          String(date.getDate()).padStart(2, '0'),
+          String(date.getMonth() + 1).padStart(2, '0'),
+          date.getFullYear(),
+        ].join('-') }>
         <DatepickerControl placeholder="DD-MM-YYYY" />
 
         <DatepickerContent />

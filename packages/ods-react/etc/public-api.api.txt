@@ -1984,6 +1984,7 @@ import { INPUT_I18N } from '../../../input/src';
 import { DATEPICKER_DAY } from '../constants/datepicker-day';
 import { DATEPICKER_I18N } from '../constants/datepicker-i18n';
 import { DatepickerView } from '../constants/datepicker-view';
+import { DateFormat } from '../controller/datepicker';
 interface DatepickerFormatterArg {
     date: Date;
     locale: string;
@@ -1998,6 +1999,7 @@ interface DatepickerValueChangeDetail {
 interface DatepickerRootProp {
     /**
      * Format the date to display in the input.
+     * When it writes the day, the month and the year in digits, the date is typed in the same format.
      */
     dateFormatter?: (arg: DatepickerFormatterArg) => string;
     /**
@@ -2104,21 +2106,30 @@ interface DatepickerRootProp {
 }
 interface DatepickerProviderProp extends Pick<DatepickerRootProp, 'i18n' | 'invalid' | 'locale' | 'positionerStyle' | 'required'> {
     children: ReactNode;
+    dateFormat?: DateFormat;
 }
 type DatepickerContextType = Omit<DatepickerProviderProp, 'children'>;
-declare function DatepickerProvider({ children, i18n, invalid, locale, positionerStyle, required, }: DatepickerProviderProp): JSX.Element;
+declare function DatepickerProvider({ children, dateFormat, i18n, invalid, locale, positionerStyle, required, }: DatepickerProviderProp): JSX.Element;
 declare function useDatepicker(): DatepickerContextType;
 export { type DatepickerContextType, type DatepickerFormatterArg, type DatepickerOpenChangeDetail, DatepickerProvider, type DatepickerRootProp, type DatepickerValueChangeDetail, useDatepicker, };
 
 // ==================== components/datepicker/src/controller/datepicker.d.ts ====================
 import { DateValue } from '@ark-ui/react/date-picker';
 import { DatepickerView } from '../constants/datepicker-view';
+type DatePart = 'day' | 'month' | 'year';
+interface DateFormat {
+    order: DatePart[];
+    separators: string;
+}
+declare function getDateFormat(formatter: (date: Date) => string): DateFormat | undefined;
 declare function getDefaultView(defaultView?: DatepickerView, maxView?: DatepickerView, minView?: DatepickerView): DatepickerView | undefined;
 declare function getWeekDay(value: DateValue): number;
 declare function isSameAsDateValue(date: Date, dateValue: DateValue): boolean;
+declare function isTypeable(text: string, { separators }: DateFormat): boolean;
+declare function parseFormattedDate(value: string, { order }: DateFormat): DateValue | undefined;
 declare function toDate(value: DateValue): Date;
 declare function toDateValue(value?: Date | string | null): DateValue | null | undefined;
-export { getDefaultView, getWeekDay, isSameAsDateValue, toDate, toDateValue, };
+export { type DateFormat, getDateFormat, getDefaultView, getWeekDay, isSameAsDateValue, isTypeable, parseFormattedDate, toDate, toDateValue, };
 
 // ==================== components/datepicker/src/index.d.ts ====================
 import { DatepickerProp } from './components/datepicker/Datepicker';
@@ -7354,6 +7365,13 @@ export { formatPrice, formatRelativeTime, };
 // ==================== utils/index.d.ts ====================
 export { formatPrice, formatRelativeTime } from './format';
 export { LOCALE, LOCALES, type Locale } from './locales';
+
+// ==================== utils/intl.d.ts ====================
+interface IntlConstructor {
+    supportedLocalesOf: (locale: string) => string[];
+}
+declare function isSupportedLocale(intlConstructor: IntlConstructor, locale?: string): locale is string;
+export { isSupportedLocale, };
 
 // ==================== utils/locales.d.ts ====================
 declare enum LOCALE {

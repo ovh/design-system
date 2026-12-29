@@ -4,7 +4,7 @@ slug: datepicker
 category: component
 type: overview
 version: 20.1.0
-tokens: 831
+tokens: 855
 source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-datepicker.txt
 ---
 
@@ -16,7 +16,7 @@ _A **Datepicker** component is used to allow users to select a date. They can na
 
 | Property | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `dateFormatter` | `(arg: DatepickerFormatterArg) => string` | No | undefined | Format the date to display in the input. |
+| `dateFormatter` | `(arg: DatepickerFormatterArg) => string` | No | undefined | Format the date to display in the input. When it writes the day, the month and the year in digits, the date is typed in the same format. |
 | `defaultOpen` | `boolean` | No | undefined | The initial open state of the datepicker. Use when you don't need to control the open state of the datepicker. |
 | `defaultValue` | `string | Date` | No | undefined | The initial selected date. Use when you don't need to control the selected date of the datepicker. |
 | `defaultView` | `'month' | 'day' | 'year'` | No | undefined | The default view of the calendar (day, month, year). |

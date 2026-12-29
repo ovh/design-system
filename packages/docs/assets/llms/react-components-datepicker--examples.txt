@@ -4,7 +4,7 @@ slug: datepicker
 category: component
 type: examples
 version: 20.1.0
-tokens: 590
+tokens: 635
 source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-datepicker--examples.txt
 ---
 
@@ -144,7 +144,12 @@ source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-datepi
     Start date:
   </FormFieldLabel>
 
-  <Datepicker>
+  <Datepicker
+    dateFormatter={ ({ date }) => [
+      String(date.getDate()).padStart(2, '0'),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      date.getFullYear(),
+    ].join('-') }>
     <DatepickerControl placeholder="DD-MM-YYYY" />
 
     <DatepickerContent />

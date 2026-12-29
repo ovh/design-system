@@ -6,7 +6,7 @@ import { isSupportedLocale } from '../../../../../utils/intl';
 import { useFormField } from '../../../../form-field/src';
 import { DATEPICKER_I18N, TRANSLATION } from '../../constants/datepicker-i18n';
 import { DatepickerProvider , type DatepickerRootProp } from '../../contexts/useDatepicker';
-import { getDefaultView, getWeekDay, isSameAsDateValue, toDate, toDateValue } from '../../controller/datepicker';
+import { getDateFormat, getDefaultView, getWeekDay, isSameAsDateValue, parseFormattedDate, toDate, toDateValue } from '../../controller/datepicker';
 import style from './datepicker.module.scss';
 
 interface DatepickerProp extends Omit<ComponentPropsWithRef<'div'>, 'defaultValue'>, DatepickerRootProp {}
@@ -44,6 +44,9 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
 }, ref): JSX.Element => {
   const fieldContext = useFormField();
   const { locale: translationLocale, translate } = useI18n(TRANSLATION, locale, i18n);
+  // Without a valid locale, the dates follow the language of the translations.
+  const dateLocale = isSupportedLocale(Intl.DateTimeFormat, locale) ? locale : translationLocale;
+  const dateFormat = dateFormatter && getDateFormat((date) => dateFormatter({ date, locale: dateLocale }));
   const translations = useMemo((): DatePickerRootProps['translations'] => {
     const nextButton: Record<DatePickerDateView, DATEPICKER_I18N> = {
       day: DATEPICKER_I18N.nextMonthButton,
@@ -105,6 +108,7 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
 
   return (
     <DatepickerProvider
+      dateFormat={ dateFormat }
       i18n={ i18n }
       invalid={ invalid }
       locale={ locale }
@@ -122,8 +126,7 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
         id={ id || fieldContext?.id }
         invalid={ invalid || fieldContext?.invalid }
         isDateUnavailable={ isDateUnavailable }
-        // Without a valid locale, the dates follow the language of the translations.
-        locale={ isSupportedLocale(Intl.DateTimeFormat, locale) ? locale : translationLocale }
+        locale={ dateLocale }
         max={ convertedMax }
         maxView={ maxView }
         min={ convertedMin }
@@ -133,6 +136,7 @@ const Datepicker: FC<DatepickerProp> = forwardRef(({
         onValueChange={ onChange }
         open={ open }
         outsideDaySelectable={ true }
+        parse={ dateFormat ? (value): DateValue | undefined => parseFormattedDate(value, dateFormat) : undefined }
         placeholder={ placeholder }
         positioning={{
           flip: overlayConfig?.flip,

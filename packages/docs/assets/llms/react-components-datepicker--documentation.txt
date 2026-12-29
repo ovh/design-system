@@ -4,7 +4,7 @@ slug: datepicker
 category: component
 type: documentation
 version: 20.1.0
-tokens: 2114
+tokens: 2158
 source: https://ovh.github.io/design-system/v20.1.0/llms/react-components-datepicker--documentation.txt
 ---
 
@@ -186,7 +186,12 @@ Since screen readers can only interact with the **Datepicker** input field, itâ€
     Start date:
   </FormFieldLabel>
 
-  <Datepicker>
+  <Datepicker
+    dateFormatter={ ({ date }) => [
+      String(date.getDate()).padStart(2, '0'),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      date.getFullYear(),
+    ].join('-') }>
     <DatepickerControl placeholder="DD-MM-YYYY" />
 
     <DatepickerContent />

@@ -1,8 +1,46 @@
 import { parseDate } from '@ark-ui/react/date-picker';
 import { DATEPICKER_VIEW } from '../../src/constants/datepicker-view';
-import { getDefaultView, getWeekDay } from '../../src/controller/datepicker';
+import { getDateFormat, getDefaultView, getWeekDay, isTypeable, parseFormattedDate } from '../../src/controller/datepicker';
 
 describe('Datepicker controller', () => {
+  describe('getDateFormat', () => {
+    it('should read the order and the separators', () => {
+      expect(getDateFormat((date) => date.toLocaleDateString('nl'))).toEqual({ order: ['day', 'month', 'year'], separators: '--' });
+      expect(getDateFormat((date) => date.toLocaleDateString('en-US'))).toEqual({ order: ['month', 'day', 'year'], separators: '//' });
+      expect(getDateFormat((date) => date.toLocaleDateString('en-GB', { dateStyle: 'short' }))?.order).toEqual(['day', 'month', 'year']);
+      expect(getDateFormat(() => '00.11.25')).toEqual({ order: ['year', 'month', 'day'], separators: '..' });
+    });
+
+    it('should ignore a format that is not a full date in digits', () => {
+      expect(getDateFormat((date) => `${date.getFullYear()}`)).toBeUndefined();
+      expect(getDateFormat((date) => date.toLocaleDateString('en', { dateStyle: 'long' }))).toBeUndefined();
+      expect(getDateFormat(() => 'Sat 25/11/2000')).toBeUndefined();
+      expect(getDateFormat(() => '20001125')).toBeUndefined();
+      expect(getDateFormat(() => '')).toBeUndefined();
+    });
+  });
+
+  describe('typed format', () => {
+    const format = getDateFormat(() => '25-11-2000')!;
+
+    it('should only accept digits and the separators', () => {
+      expect(isTypeable('1', format)).toBe(true);
+      expect(isTypeable('-', format)).toBe(true);
+      expect(isTypeable('/', format)).toBe(false);
+      expect(isTypeable('a', format)).toBe(false);
+    });
+
+    it('should parse the date in the order of the format', () => {
+      expect(parseFormattedDate('03-04-2026', format)?.toString()).toBe('2026-04-03');
+      expect(parseFormattedDate('3-4-26', format)?.toString()).toBe('2026-04-03');
+      expect(parseFormattedDate('31-02-2026', format)?.toString()).toBe('2026-02-28');
+    });
+
+    it.each(['', '-', '32-01-2026', '01-13-2026', '01-01-202', '1-2-2026-4'])('should not parse "%s"', (value) => {
+      expect(parseFormattedDate(value, format)).toBeUndefined();
+    });
+  });
+
   describe('getDefaultView', () => {
     describe('with only one arg defined', () => {
       it('should return undefined if none are set', () => {

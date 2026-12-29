@@ -387,22 +387,22 @@
       "pages": {
         "overview": {
           "type": "overview",
-          "tokens": 831,
+          "tokens": 855,
           "url": "./react-components-datepicker.txt"
         },
         "documentation": {
           "type": "documentation",
-          "tokens": 2114,
+          "tokens": 2158,
           "url": "./react-components-datepicker--documentation.txt"
         },
         "technical-information": {
           "type": "technical-information",
-          "tokens": 1221,
+          "tokens": 1245,
           "url": "./react-components-datepicker--technical-information.txt"
         },
         "examples": {
           "type": "examples",
-          "tokens": 590,
+          "tokens": 635,
           "url": "./react-components-datepicker--examples.txt"
         }
       }

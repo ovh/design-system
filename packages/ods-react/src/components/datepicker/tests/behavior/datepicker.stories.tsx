@@ -23,6 +23,19 @@ export const TypeAndBlur = () => (
   </Datepicker>
 );
 
+export const DateFormatter = () => (
+  <Datepicker
+    dateFormatter={ ({ date }) => [
+      String(date.getDate()).padStart(2, '0'),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      date.getFullYear(),
+    ].join('-') }
+    locale="en">
+    <DatepickerControl clearable />
+    <DatepickerContent />
+  </Datepicker>
+);
+
 export const ClearableControlled = () => {
   const [value, setValue] = useState<Date | null>(new Date());
 

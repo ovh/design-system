@@ -108,7 +108,8 @@ module.exports = function (plop) {
       {
         type: 'append',
         path: `${componentsPath}/{{ suffix-join prefix "${componentsBaseDirName}" }}/index.ts`,
-        template: "export * from './{{name}}/src';",
+        separator: '',
+        template: "export * from './{{name}}/src';\n",
       },
       // --- Add the component stories to the docs app
       {

@@ -105,7 +105,8 @@ module.exports = function (plop) {
       {
         type: 'append',
         path: `${componentsPath}/index.ts`,
-        template: "export * from './{{name}}/src';",
+        separator: '',
+        template: "export * from './{{name}}/src';\n",
       },
       // --- Link the new package to the workspace
       {

@@ -16,24 +16,27 @@ describe('FileUpload rendering', () => {
     await page.addStyleTag({ path: require.resolve('@ovhcloud/ods-themes/aluminium-dark/css') });
     await page.addStyleTag({ content: ':root { --ods-semantic-color-border-drag-over: rgb(12, 34, 56); }' });
 
-    // CSS Modules append generated identifiers to these class names.
-    const zoneSelector = '[class*="file-upload-dropzone__zone"]';
-    const draggingZoneSelector = '[class*="file-upload-dropzone__zone--dragging"]';
+    const dropzoneSelector = '[data-scope="file-upload"][data-part="dropzone"]';
+    const zoneSelector = `${dropzoneSelector} > div > div`;
+    const expectedBorder = 'rgb(12, 34, 56)';
     const initialBorder = await page.$eval(zoneSelector, (el: Element) => getComputedStyle(el).borderTopColor);
 
-    await page.$eval('[data-scope="file-upload"][data-part="dropzone"]', (el: Element) => {
+    await page.$eval(dropzoneSelector, (el: Element) => {
       const transfer = new DataTransfer();
       transfer.items.add(new File(['content'], 'file.txt', { type: 'text/plain' }));
       el.dispatchEvent(new DragEvent('dragenter', { bubbles: true, cancelable: true, dataTransfer: transfer }));
       el.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: transfer }));
     });
 
-    await page.waitForSelector(draggingZoneSelector);
+    await page.waitForFunction((selector, color) => {
+      const zone = document.querySelector(selector);
+      return zone !== null && getComputedStyle(zone).borderTopColor === color;
+    }, {}, zoneSelector, expectedBorder);
 
     const draggingBorder = await page.$eval(zoneSelector, (el: Element) => getComputedStyle(el).borderTopColor);
 
-    expect(initialBorder).not.toBe('rgb(12, 34, 56)');
-    expect(draggingBorder).toBe('rgb(12, 34, 56)');
+    expect(initialBorder).not.toBe(expectedBorder);
+    expect(draggingBorder).toBe(expectedBorder);
   });
 
   describe('error hover', () => {

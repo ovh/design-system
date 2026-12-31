@@ -32,6 +32,7 @@
 
       &--dragging {
         background-color: var(--ods-semantic-color-surface-drag-over);
+        border-color: var(--ods-semantic-color-border-drag-over);
       }
 
       &--disabled {

@@ -37,7 +37,8 @@ $ods-button-size-md: var(--ods-semantic-size-block-size-lg);
   --ods-button-background-color-critical-high: var(--ods-semantic-color-surface-critical);
   --ods-button-background-color-critical-high-hover: var(--ods-semantic-color-interaction-critical-hover);
   --ods-button-background-color-critical-high-active: var(--ods-semantic-color-interaction-critical-active);
-  --ods-button-border-color-critical-high: var(--ods-semantic-color-border-critical);
+  // Not border-critical: a dark theme lightens it for the fields, and the border must stay on the fill.
+  --ods-button-border-color-critical-high: var(--ods-semantic-color-surface-critical);
   --ods-button-border-color-critical-high-hover: var(--ods-semantic-color-interaction-critical-hover);
   --ods-button-border-color-critical-high-active: var(--ods-semantic-color-interaction-critical-active);
   --ods-button-text-color-critical-high: var(--ods-semantic-color-content-on-critical-solid);

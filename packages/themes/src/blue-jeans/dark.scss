@@ -185,11 +185,6 @@
 
 @layer ods-atoms {
   // Same as in ods-quarks above.
-  :root [data-ods='button'] {
-    // border-critical moves to red-400 for the fields: the solid critical Button keeps its edge on its fill.
-    --ods-button-border-color-critical-high: var(--ods-semantic-color-surface-critical);
-  }
-
   :root [data-ods='meter'] {
     // surface-success and surface-critical keep their blue-jeans values: 2.76:1 and 2.13:1 on the navy-700 track.
     --ods-meter-background-color-critical: var(--ods-palette-red-300);

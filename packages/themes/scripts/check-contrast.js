@@ -83,6 +83,8 @@ const CONTRAST_PAIRS = [
   { fg: 'content-critical', bg: 'surface-selected', min: 4.5 },
   { fg: 'content-warning', bg: 'surface-header', min: 4.5 },
   { fg: 'border-control', bg: 'surface-control', min: 3 },
+  // The invalid control in a selected Tile.
+  { fg: 'border-critical', bg: 'surface-selected-subtle', min: 3 },
   { fg: 'surface-brand', bg: 'surface-page', min: 3 },
   { fg: 'surface-control-solid', bg: 'surface-page', min: 3 },
   { fg: 'border-brand-minor', bg: 'surface-page', min: 3 },

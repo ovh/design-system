@@ -50,7 +50,8 @@ every ODS component. Its look is graphite on slate: the primary (`brand`) is nea
 near-white in dark, the page is white and the other neutrals (text, borders, header, muted areas,
 selection) carry a faint blue-gray tint. The status colors are those of Aluminium in light; in dark,
 the critical ink is red-200 (Aluminium dark uses red-300, which is under 4.5:1 on a selected row
-here), and a hovered FileUpload row takes red-100. The focus
+here), the critical border is red-400 (Aluminium dark uses red-500, which is under 3:1 on a selected
+Tile here), and a hovered FileUpload row takes red-100. The focus
 ring is blue, `blue-600` in light and `blue-400` in dark: in dark, a white ring would be 1.12:1 next
 to the near-white primary.
 

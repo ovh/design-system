@@ -14,7 +14,7 @@
   --ods-semantic-color-surface-code: var(--ods-palette-black);
 
   /* Surfaces - selection */
-  --ods-semantic-color-surface-selected-subtle: var(--ods-palette-accent-800);
+  --ods-semantic-color-surface-selected-subtle: var(--ods-palette-accent-700);
   --ods-semantic-color-surface-selected: var(--ods-palette-accent-700);
   --ods-semantic-color-surface-selected-solid: var(--ods-palette-brand-100);
 
@@ -106,6 +106,8 @@
   --ods-semantic-color-border-warning-subtle: var(--ods-palette-orange-600);
   --ods-semantic-color-border-warning: var(--ods-palette-orange-500);
   --ods-semantic-color-border-critical-subtle: var(--ods-palette-red-600);
+  // The invalid cue of the fields: red-500 is 2.27:1 on the accent-700 of a selected Tile, under 3:1.
+  --ods-semantic-color-border-critical: var(--ods-palette-red-400);
 
   /* Borders - states */
   --ods-semantic-color-border-drag-over: var(--ods-palette-brand-400);
@@ -189,6 +191,12 @@
     --ods-badge-text-color-success-low: var(--ods-semantic-color-content-on-success);
     --ods-badge-text-color-warning-medium: var(--ods-semantic-color-content-on-warning);
     --ods-badge-text-color-warning-low: var(--ods-semantic-color-content-on-warning);
+  }
+
+  :root [data-ods='tile-alt-container'] {
+    // Its default, surface-selected, is the accent-700 that fills the selected Tile around it. One step down, not up:
+    // content-critical falls under 4.5:1 on accent-600.
+    --ods-tile-alt-container-background-color-selected: var(--ods-semantic-color-surface-raised);
   }
 }
 

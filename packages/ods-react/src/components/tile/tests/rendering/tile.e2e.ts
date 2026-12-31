@@ -18,4 +18,24 @@ describe('Tile rendering', () => {
       expect(height).toBe(42);
     });
   });
+
+  describe('selected', () => {
+    it.each(['aluminium-dark', 'white-label-dark'])('should tell the selected tile and its alt container by their background in %s', async(theme) => {
+      await gotoStory(page, 'rendering/selected');
+
+      const getBackground = (testId: string): Promise<string> => page.$eval(`[data-testid="${testId}"]`, (el: Element) => getComputedStyle(el).backgroundColor);
+      const lightUnselected = await getBackground('unselected');
+
+      await page.addStyleTag({ path: require.resolve(`@ovhcloud/ods-themes/${theme}/css`) });
+
+      const unselected = await getBackground('unselected');
+      const selected = await getBackground('selected');
+      const altContainer = await getBackground('selected-alt-container');
+
+      expect(unselected).not.toBe(lightUnselected);
+      expect([unselected, selected, altContainer]).not.toContain('rgba(0, 0, 0, 0)');
+      expect(selected).not.toBe(unselected);
+      expect(selected).not.toBe(altContainer);
+    });
+  });
 });

@@ -11,6 +11,34 @@ describe('FileUpload rendering', () => {
     expect(await page.waitForSelector('[data-ods="file-upload-list"]')).not.toBeNull();
   });
 
+  it('should show the drag-over border token while dragging a file in a dark theme', async() => {
+    await gotoStory(page, 'rendering/render');
+    await page.addStyleTag({ path: require.resolve('@ovhcloud/ods-themes/aluminium-dark/css') });
+    await page.addStyleTag({ content: ':root { --ods-semantic-color-border-drag-over: rgb(12, 34, 56); }' });
+
+    const dropzoneSelector = '[data-scope="file-upload"][data-part="dropzone"]';
+    const zoneSelector = `${dropzoneSelector} > div > div`;
+    const expectedBorder = 'rgb(12, 34, 56)';
+    const initialBorder = await page.$eval(zoneSelector, (el: Element) => getComputedStyle(el).borderTopColor);
+
+    await page.$eval(dropzoneSelector, (el: Element) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File(['content'], 'file.txt', { type: 'text/plain' }));
+      el.dispatchEvent(new DragEvent('dragenter', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      el.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    });
+
+    await page.waitForFunction((selector, color) => {
+      const zone = document.querySelector(selector);
+      return zone !== null && getComputedStyle(zone).borderTopColor === color;
+    }, {}, zoneSelector, expectedBorder);
+
+    const draggingBorder = await page.$eval(zoneSelector, (el: Element) => getComputedStyle(el).borderTopColor);
+
+    expect(initialBorder).not.toBe(expectedBorder);
+    expect(draggingBorder).toBe(expectedBorder);
+  });
+
   describe('error hover', () => {
     const getErrorInks = (): Promise<string[]> => page.$$eval(
       '[data-testid="error-hover"] [data-part="item-name"], [data-testid="error-hover"] [role="alert"]',

@@ -13,7 +13,7 @@
   --ods-semantic-color-surface-code: var(--ods-palette-black);
 
   /* Surfaces - selection */
-  --ods-semantic-color-surface-selected-subtle: var(--ods-palette-accent-800);
+  --ods-semantic-color-surface-selected-subtle: var(--ods-palette-accent-700);
   --ods-semantic-color-surface-selected: var(--ods-palette-accent-700);
   --ods-semantic-color-surface-selected-solid: var(--ods-palette-accent-100);
 
@@ -165,6 +165,12 @@
     --ods-badge-text-color-success-low: var(--ods-semantic-color-content-on-success);
     --ods-badge-text-color-warning-medium: var(--ods-semantic-color-content-on-warning);
     --ods-badge-text-color-warning-low: var(--ods-semantic-color-content-on-warning);
+  }
+
+  :root [data-ods='tile-alt-container'] {
+    // Its default, surface-selected, is the accent-700 that fills the selected Tile around it. One step down, not up:
+    // content-critical falls under 4.5:1 on accent-600.
+    --ods-tile-alt-container-background-color-selected: var(--ods-semantic-color-surface-raised);
   }
 }
 

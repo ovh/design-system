@@ -169,7 +169,7 @@ describe('Button rendering', () => {
       expect(await getStatusStyle(page, 'emphasis-none')).toBe(await getStatusStyle(page, 'emphasis-brand-medium'));
     });
 
-    it.each(['blue-jeans-dark'])('should keep the border of a critical high button on its fill in %s', async(theme) => {
+    it.each(['blue-jeans-dark', 'white-label-dark'])('should keep the border of a critical high button on its fill in %s', async(theme) => {
       await gotoStory(page, 'rendering/emphases');
       await page.addStyleTag({ path: require.resolve(`@ovhcloud/ods-themes/${theme}/css`) });
 

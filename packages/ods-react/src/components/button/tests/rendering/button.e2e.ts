@@ -17,7 +17,7 @@ const VARIANT_ROLES: Record<'brand' | 'critical' | 'neutral', Record<Variant, (s
     outline: ['surface-control', 'border-brand-minor', 'content-brand-minor'],
   },
   critical: {
-    default: ['surface-critical', 'border-critical', 'content-on-critical-solid'],
+    default: ['surface-critical', 'surface-critical', 'content-on-critical-solid'],
     ghost: [null, null, 'content-critical'],
     outline: ['surface-control', 'border-critical', 'content-critical'],
   },
@@ -167,6 +167,24 @@ describe('Button rendering', () => {
 
       expect(await getStatusStyle(page, 'emphasis-none')).toBe(await getVariantStyle(page, 'brand', 'outline'));
       expect(await getStatusStyle(page, 'emphasis-none')).toBe(await getStatusStyle(page, 'emphasis-brand-medium'));
+    });
+
+    it.each(['blue-jeans-dark'])('should keep the border of a critical high button on its fill in %s', async(theme) => {
+      await gotoStory(page, 'rendering/emphases');
+      await page.addStyleTag({ path: require.resolve(`@ovhcloud/ods-themes/${theme}/css`) });
+
+      const getColors = (emphasis: string): Promise<{ background: string, border: string }> => page.$eval(`[data-testid="emphasis-critical-${emphasis}"]`, (el: Element) => ({
+        background: getComputedStyle(el).backgroundColor,
+        border: getComputedStyle(el).borderTopColor,
+      }));
+
+      const high = await getColors('high');
+      const medium = await getColors('medium');
+
+      expect(high.background).toBe(await getTokenColor(page, '--ods-semantic-color-surface-critical'));
+      expect(high.border).toBe(high.background);
+      expect(medium.border).not.toBe(high.border);
+      expect(medium.border).toBe(await getTokenColor(page, '--ods-semantic-color-border-critical'));
     });
 
     it('should fall back to medium for an unknown emphasis', async() => {

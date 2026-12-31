@@ -41,7 +41,7 @@
         background-color: var(--ods-semantic-color-surface-critical);
 
         &::before {
-          background-color: var(--ods-semantic-color-content-on-critical-solid);
+          border-color: var(--ods-semantic-color-content-on-critical-solid);
         }
       }
     }

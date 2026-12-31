@@ -12,11 +12,13 @@ $ods-radio-size: 16px;
   cursor: pointer;
 
   &::before {
+    box-sizing: border-box;
     transform: scale(0);
     transition: var(--ods-semantic-motion-duration-fast) all var(--ods-semantic-motion-easing);
     margin: auto;
+    // The dot is a border, not a background: forced colors give a border the color of the text.
+    border: solid 2px var(--ods-semantic-color-content-on-control-solid);
     border-radius: var(--ods-semantic-size-radius-full);
-    background-color: var(--ods-semantic-color-content-on-control-solid);
     width: 4px;
     height: 4px;
     content: "";

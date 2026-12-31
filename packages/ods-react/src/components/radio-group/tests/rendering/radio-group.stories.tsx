@@ -15,3 +15,14 @@ export const checked = () => (
   </RadioGroup>
 );
 
+export const checkedInvalid = () => (
+  <RadioGroup defaultValue="checked-invalid">
+    <Radio
+      invalid
+      value="checked-invalid">
+      <RadioControl data-testid="checked-invalid" />
+
+      <RadioLabel>Checked invalid</RadioLabel>
+    </Radio>
+  </RadioGroup>
+);

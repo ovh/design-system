@@ -50,7 +50,7 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",
     "@vitejs/plugin-react": "5.2.0",
-    "glob": "14.0.6",
+    "glob": "15.0.14",
     "jsdom": "29.1.1",
     "postcss": "8.5.26",
     "postcss-scss": "4.0.9",
